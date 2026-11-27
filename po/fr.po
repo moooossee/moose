@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
 "POT-Creation-Date: 2026-11-26 21:48-0600\n"
-"PO-Revision-Date: 2026-11-26 18:51+0000\n"
+"PO-Revision-Date: 2026-11-28 19:51+0000\n"
 "Last-Translator: \"David D.\" <dadu042@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/moose/moose/fr/>\n"
 "Language: fr\n"
@@ -835,18 +835,16 @@ msgstr ""
 "Reconnaissance de texte, avant de reconnaître le texte."
 
 #: src/attachments/ocr.rs
-#, fuzzy
 msgid "Some selected OCR languages are unavailable"
-msgstr "Cette langue d’OCR n’est pas disponible"
+msgstr "Certaines langues OCR sélectionnées ne sont pas disponibles"
 
 #: src/attachments/ocr.rs
-#, fuzzy
 msgid ""
 "The OCR language {language} is missing or damaged. Reinstall it in "
 "Preferences → Text Recognition."
 msgstr ""
-"Sélectionnez les langues installées dans les préférences → Reconnaissance de "
-"texte"
+"La langue d'OCR {language} est manquante ou endommagée. Réinstallez-la dans "
+"Préférences → Reconnaissance de texte."
 
 #: src/attachments/ocr.rs
 msgid "Text extraction stopped unexpectedly"
@@ -857,34 +855,28 @@ msgid "Some text detected in embedded images could not be added safely"
 msgstr ""
 
 #: src/attachments/ocr.rs src/ui/window/attachments/recognition.rs
-#, fuzzy
 msgid "This region is unavailable"
-msgstr "Cet outil n’est pas disponible."
+msgstr "Cette région est indisponible"
 
 #: src/attachments/ocr.rs
-#, fuzzy
 msgid "Documents must contain between 1 and 1,000 pages"
-msgstr "Les fichiers PDF doivent contenir entre 1 et 1000 pages"
+msgstr "Les documents doivent contenir entre 1 et 1000 pages"
 
 #: src/attachments/ocr.rs src/storage/attachment_repository.rs
-#, fuzzy
 msgid "This page is not available in the document"
-msgstr "Cette page n’est pas disponible dans le PDF"
+msgstr "Cette page n’est pas disponible dans le document"
 
 #: src/attachments/ocr.rs
-#, fuzzy
 msgid "Embedded images could not be inspected for text"
-msgstr "Des fichiers n’ont pas pu être sélectionnés : {error}"
+msgstr "Les images incorporées n’ont pas pu être inspectées pour le texte"
 
 #: src/attachments/ocr.rs
-#, fuzzy
 msgid "Page geometry could not be read"
-msgstr "La page n’a pas pu être lue."
+msgstr "La géométrie de la page n’a pas pu être lue"
 
 #: src/attachments/ocr.rs
-#, fuzzy
 msgid "This page could not be rendered"
-msgstr "Cette image n’a pas pu être préparée"
+msgstr "Cette page n’a pas pu être affichée"
 
 #: src/attachments/ocr/languages.rs
 msgid "Download canceled"
@@ -899,9 +891,8 @@ msgid "This OCR language is unavailable"
 msgstr "Cette langue d’OCR n’est pas disponible"
 
 #: src/attachments/ocr/languages.rs
-#, fuzzy
 msgid "The OCR language could not be verified"
-msgstr "La page n’a pas pu être lue."
+msgstr "La langue d'OCR n’a pas pu être vérifiée"
 
 #: src/attachments/ocr/languages.rs
 msgid "The OCR language directory is unavailable"
@@ -1816,7 +1807,7 @@ msgstr "impossible de lire les entrées d’archive : {error}"
 
 #: src/ollama/manager.rs
 msgid "could not read archive entry: {error}"
-msgstr ""
+msgstr "impossible de lire l’entrée d’archive : {error}"
 
 #: src/ollama/manager.rs
 msgid "invalid archive path: {error}"
@@ -1824,11 +1815,11 @@ msgstr "chemin d’archive non valide : {error}"
 
 #: src/ollama/manager.rs
 msgid "duplicate archive entry {arg1}"
-msgstr ""
+msgstr "entrée d’archive en double {arg1}"
 
 #: src/ollama/manager.rs
 msgid "unsupported archive entry type {arg1_formatted} for {arg2}"
-msgstr ""
+msgstr "type d’entrée d’archive non pris en charge {arg1_formatted} pour {arg2}"
 
 #: src/ollama/manager.rs
 msgid "archive entry has no parent directory"
@@ -2710,6 +2701,7 @@ msgstr ""
 #: src/tools/web/mod.rs
 msgid "The Brave Search key is invalid. Replace it in Preferences → Web."
 msgstr ""
+"La clé Brave Search n’est pas valide. Remplacez-la dans Préférences → Web."
 
 #: src/tools/web/mod.rs
 msgid "The search provider could not be reached."
@@ -2720,6 +2712,8 @@ msgid ""
 "Brave Search rejected the API key. Check the key and its Search API "
 "subscription in Preferences → Web."
 msgstr ""
+"Brave Search a rejeté la clé API. Vérifiez la clé et son abonnement à l’API "
+"de recherche dans Préférences → Web."
 
 #: src/tools/web/mod.rs
 msgid ""
@@ -2900,18 +2894,16 @@ msgid "This file is empty"
 msgstr "Ce fichier est vide"
 
 #: src/ui/window/attachments/import.rs
-#, fuzzy
 msgid "This file is not a supported image"
-msgstr "Ce fichier n’est pas un document texte pris en charge"
+msgstr "Ce fichier n’est pas une image prise en charge"
 
 #: src/ui/window/attachments/import.rs
 msgid "This file is not a valid PDF"
 msgstr "Ce fichier n’est pas un PDF valide"
 
 #: src/ui/window/attachments/import.rs
-#, fuzzy
 msgid "This image could not be decoded with the installed image codecs."
-msgstr "Cette image n’a pas pu être décodée. Utilisez PNG, JPEG ou WebP."
+msgstr "Cette image n’a pas pu être décodée avec les codecs d’images installés."
 
 #: src/ui/window/attachments/import.rs
 msgid "This image is incomplete or damaged"
@@ -3074,11 +3066,11 @@ msgstr "Optionnel"
 
 #: src/ui/window/attachments/language_manager.rs
 msgid "Upgrade"
-msgstr ""
+msgstr "Mise à niveau"
 
 #: src/ui/window/attachments/language_manager.rs
 msgid "Download the higher-accuracy model · {size}"
-msgstr ""
+msgstr "Télécharger le modèle de plus grande précision · {size}"
 
 #: src/ui/window/attachments/language_manager.rs
 msgid "Remove {name}"
@@ -3536,9 +3528,8 @@ msgid "Recognition incomplete: {error}"
 msgstr "Reconnaissance incomplète : {error}"
 
 #: src/ui/window/attachments/recognition.rs
-#, fuzzy
 msgid "Recognized text · {language} · OCR score {confidence}/100"
-msgstr "Texte reconnu · {langue} · Confiance {confiance} %"
+msgstr "Texte reconnu · {langue} · Score OCR {confiance}/100"
 
 #: src/ui/window/attachments/recognition.rs
 msgid "Recognized text · {language}"
@@ -3550,25 +3541,23 @@ msgstr "Texte extrait"
 
 #: src/ui/window/attachments/recognition.rs
 msgid "{value} / {alternative} · OCR passes disagree"
-msgstr ""
+msgstr "{value} / {alternative} · Les passages OCR ne sont pas acceptés"
 
 #: src/ui/window/attachments/recognition.rs
 msgid "{value} · OCR score {score}/100"
-msgstr ""
+msgstr "{value} · Score OCR {score}/100"
 
 #: src/ui/window/attachments/recognition.rs
-#, fuzzy
 msgid "Loading source region…"
-msgstr "En attente de réponse …"
+msgstr "Chargement région source …"
 
 #: src/ui/window/attachments/recognition.rs
-#, fuzzy
 msgid "This region could not be displayed"
-msgstr "Cette image n’a pas pu être affichée"
+msgstr "Cette région n’a pas pu être affichée"
 
 #: src/ui/window/attachments/recognition.rs
 msgid "Review uncertain numbers"
-msgstr ""
+msgstr "Examiner des chiffres incertains"
 
 #: src/ui/window/attachments/recognition.rs
 msgid "No readable text was found"
@@ -3588,28 +3577,27 @@ msgstr "Automatique"
 
 #: src/ui/window/attachments/recognition.rs
 msgid "Rotate 90° clockwise"
-msgstr ""
+msgstr "Rotation 90° sens horaire"
 
 #: src/ui/window/attachments/recognition.rs
 msgid "Rotate 180°"
-msgstr ""
+msgstr "Rotation 180°"
 
 #: src/ui/window/attachments/recognition.rs
 msgid "Rotate 90° counterclockwise"
-msgstr ""
+msgstr "Rotation 90° sens anti horaire"
 
 #: src/ui/window/attachments/recognition.rs
 msgid "Flip horizontally"
-msgstr ""
+msgstr "Retourner horizontalement"
 
 #: src/ui/window/attachments/recognition.rs
 msgid "Flip vertically"
-msgstr ""
+msgstr "Retourner verticalement"
 
 #: src/ui/window/attachments/recognition.rs
-#, fuzzy
 msgid "Orientation"
-msgstr "Présentations"
+msgstr "Orientation"
 
 #: src/ui/window/attachments/recognition.rs
 msgid "All Pages"
@@ -7210,17 +7198,19 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Modern 24B Mistral instruction model"
-msgstr ""
+msgstr "Modèle d’instruction moderne 24B de Mistral"
 
 #: src/ui/window/model_manager.rs
 msgid ""
 "A newer 24B Mistral model for stronger general chat when you have enough "
 "memory."
 msgstr ""
+"Un nouveau modèle 24B de Mistral pour du tchat général plus fort lorsque "
+"vous avez suffisamment de mémoire."
 
 #: src/ui/window/model_manager.rs
 msgid "Default 24B instruction model."
-msgstr ""
+msgstr "Modèle d’instruction 24B par défaut."
 
 #: src/ui/window/model_manager.rs
 msgid "Recent 128B flagship Mistral model"
@@ -7574,7 +7564,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Smaller vision-capable Llama model."
-msgstr ""
+msgstr "Modèle Llama plus petit et doté d’une bonne vision."
 
 #: src/ui/window/model_manager.rs
 msgid "Large vision-capable Llama model."
@@ -7589,6 +7579,9 @@ msgid ""
 "Vision-language Qwen variants with instruct and thinking tags. Useful for "
 "multimodal workflows once the UI supports image input."
 msgstr ""
+"Variantes de Qwen avec langage et vision et avec des balises d’instruction "
+"et de réflexion. Utile pour les flux de travail multimodaux une fois que "
+"l’interface utilisateur prend en charge la saisie d’images."
 
 #: src/ui/window/model_manager.rs
 msgid "Small vision-language variant."
@@ -7637,6 +7630,9 @@ msgid ""
 "One of the most pulled multimodal model families in Ollama. Useful for users "
 "who want broad compatibility with older vision workflows."
 msgstr ""
+"L’une des familles de modèles multimodaux les plus utilisées chez Ollama. "
+"Utile pour les utilisateurs souhaitant une compatibilité étendue avec "
+"d’anciens flux de vision."
 
 #: src/ui/window/model_manager.rs
 msgid "Small LLaVA vision model."
@@ -7652,13 +7648,15 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Popular compact multimodal model"
-msgstr ""
+msgstr "Populaire modèle multimodal compact"
 
 #: src/ui/window/model_manager.rs
 msgid ""
 "A popular vision-language model designed for multimodal understanding in a "
 "comparatively compact size."
 msgstr ""
+"Un modèle de langage de vision populaire conçu pour la compréhension "
+"multimodale et dans une taille comparativement compacte."
 
 #: src/ui/window/model_manager.rs
 msgid "Default MiniCPM-V local tag."
@@ -7673,14 +7671,17 @@ msgid ""
 "A compact multimodal model designed for efficient image understanding. "
 "Useful for questions about images and screenshots on lower-memory systems."
 msgstr ""
+"Un modèle multimodal compact conçu pour une compréhension efficace des "
+"images. Utile pour les questions sur les images et les captures d’écran sur "
+"les systèmes à faible mémoire."
 
 #: src/ui/window/model_manager.rs
 msgid "Lightweight model for image questions and visual understanding."
-msgstr ""
+msgstr "Modèle léger pour les questions d’image et de compréhension visuelle."
 
 #: src/ui/window/model_manager.rs
 msgid "Local vision model for chat and image questions"
-msgstr ""
+msgstr "Modèle de vision locale pour les questions de tchat et d’image"
 
 #: src/ui/window/model_manager.rs
 msgid ""
@@ -7691,7 +7692,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Balanced local model for chat and image understanding."
-msgstr ""
+msgstr "Modèle local équilibré pour la compréhension du tchat et de l’image."
 
 #: src/ui/window/model_manager.rs
 msgid "Fully open 7B and 13B models"
@@ -7717,7 +7718,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Popular Mistral mixture-of-experts models"
-msgstr ""
+msgstr "Populaires modèles de mélange d’experts de Mistral"
 
 #: src/ui/window/model_manager.rs
 msgid ""
@@ -7729,15 +7730,15 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Classic Mixtral MoE model."
-msgstr ""
+msgstr "Modèle classique Mixtral MoE."
 
 #: src/ui/window/model_manager.rs
 msgid "Large Mixtral MoE model."
-msgstr ""
+msgstr "Grand modèle Mixtral MoE."
 
 #: src/ui/window/model_manager.rs
 msgid "Mixture-of-experts model for reasoning and coding"
-msgstr ""
+msgstr "Modèle de mélange d’experts pour le raisonnement et le codage"
 
 #: src/ui/window/model_manager.rs
 msgid ""
@@ -7770,7 +7771,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Very large MoE model for remote providers"
-msgstr ""
+msgstr "Très grand modèle MoE pour les prestataires à distance"
 
 #: src/ui/window/model_manager.rs
 msgid ""
@@ -7821,13 +7822,16 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Recent hybrid model for on-device deployment"
-msgstr ""
+msgstr "Modèle hybride récent pour le déploiement sur appareil"
 
 #: src/ui/window/model_manager.rs
 msgid ""
 "A newer hybrid model family shown in Ollama's recent list. The 24B A2B tag "
 "offers an efficient active-parameter path."
 msgstr ""
+"Une famille de modèles hybrides plus récente affichée dans la liste récente "
+"d’Ollama. La balise 24B A2B offre un chemin efficace pour les paramètres "
+"actifs."
 
 #: src/ui/window/model_manager.rs
 msgid "Default efficient LFM2 tag."
@@ -7835,11 +7839,11 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized LFM2 variant."
-msgstr ""
+msgstr "Variante quantifiée de LFM2."
 
 #: src/ui/window/model_manager.rs
 msgid "Efficient local assistant from Liquid AI"
-msgstr ""
+msgstr "Assistant local efficace de Liquid AI"
 
 #: src/ui/window/model_manager.rs
 msgid ""
@@ -7850,7 +7854,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Efficient local assistant model with reasoning support."
-msgstr ""
+msgstr "Modèle d’assistant local efficace avec support de raisonnement."
 
 #: src/ui/window/model_manager.rs
 msgid "Lightweight multilingual reasoning model"
@@ -7868,17 +7872,19 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Compact reasoning model for lightweight local use."
-msgstr ""
+msgstr "Modèle de raisonnement compact pour une utilisation locale légère."
 
 #: src/ui/window/model_manager.rs
 msgid "Recent NVIDIA 120B MoE model"
-msgstr ""
+msgstr "Modèle de MoE NVIDIA 120B récent"
 
 #: src/ui/window/model_manager.rs
 msgid ""
 "A recent NVIDIA MoE model. Exposed for remote Ollama providers and high-"
 "memory systems."
 msgstr ""
+"Un modèle NVIDIA MoE récent. Exposé pour les fournisseurs d’Ollama à "
+"distance et les systèmes à haute mémoire."
 
 #: src/ui/window/model_manager.rs
 msgid "Default Nemotron 3 Super MoE tag."
@@ -7908,7 +7914,7 @@ msgstr "Très petit modèle local."
 
 #: src/ui/window/model_manager.rs
 msgid "Small instruction model."
-msgstr ""
+msgstr "Petit modèle d’instruction."
 
 #: src/ui/window/model_manager.rs
 msgid "Add Model…"
@@ -8093,7 +8099,7 @@ msgstr "Chargement modèles"
 
 #: src/ui/window/model_manager.rs
 msgid "Filters ({extra_count} active)"
-msgstr ""
+msgstr "Filtres ({extra_count} actifs)"
 
 #: src/ui/window/model_manager.rs
 msgid "Memory guidance is unavailable for this connection."
