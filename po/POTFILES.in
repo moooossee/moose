@@ -15,6 +15,11 @@ src/documents/opendocument.rs
 src/documents/presentation.rs
 src/documents/render.rs
 src/i18n.rs
+src/local_images/catalog.rs
+src/local_images/engine.rs
+src/local_images/install.rs
+src/local_images/models.rs
+src/local_images/mod.rs
 src/logging.rs
 src/models/reference.rs
 src/ollama/manager/download.rs

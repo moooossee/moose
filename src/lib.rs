@@ -17,6 +17,9 @@ pub mod tools;
 pub(crate) mod i18n;
 
 #[cfg(feature = "gui")]
+pub(crate) mod local_images;
+
+#[cfg(feature = "gui")]
 pub mod ui;
 
 pub const APPLICATION_ID: &str = "io.github.moooossee.Moose";
