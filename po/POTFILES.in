@@ -37,6 +37,7 @@ src/providers/stream.rs
 src/providers/wire.rs
 src/storage/attachment_repository.rs
 src/storage/document_repository.rs
+src/storage/image_repository.rs
 src/storage/migrations.rs
 src/storage/privacy.rs
 src/storage/provider_repository.rs

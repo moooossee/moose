@@ -46,6 +46,7 @@ pub enum FileEntry {
     },
 }
 
+#[derive(Clone)]
 pub struct ImportedAsset {
     pub name: String,
     pub kind: String,

@@ -63,13 +63,21 @@ impl ConversationRepository {
         conversation: Option<&str>,
         source_uri: Option<&str>,
     ) -> Result<Asset> {
+        let transaction = self.connection.unchecked_transaction()?;
+        let library = imported.kind != "image" || conversation.is_none();
+        let asset = self.store_asset(imported, library)?;
+        self.link_asset(&asset.id, conversation, source_uri)?;
+        transaction.commit()?;
+        self.asset(&asset.id)
+    }
+
+    pub(super) fn store_asset(&self, imported: ImportedAsset, library: bool) -> Result<Asset> {
         let digest = asset_digest(imported.original.as_deref().unwrap_or(&imported.payload));
         let legacy_digest = imported
             .original
             .as_ref()
             .map(|_| asset_digest(&imported.payload));
-        let transaction = self.connection.unchecked_transaction()?;
-        let existing: Option<String> = transaction
+        let existing: Option<String> = self.connection
             .query_row(
                 "SELECT id FROM assets WHERE digest = ?1 OR (digest = ?2 AND NOT EXISTS(SELECT 1 FROM asset_originals WHERE asset_id = assets.id)) ORDER BY digest = ?1 DESC LIMIT 1",
                 params![digest, legacy_digest],
@@ -77,9 +85,8 @@ impl ConversationRepository {
             )
             .optional()?;
         let id = existing.clone().unwrap_or_else(crate::core::new_id);
-        let library = imported.kind != "image" || conversation.is_none();
         if existing.is_none() {
-            transaction.execute(
+            self.connection.execute(
                 "INSERT INTO assets VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
                 params![
                     id,
@@ -95,18 +102,18 @@ impl ConversationRepository {
                 ],
             )?;
         } else {
-            transaction.execute(
+            self.connection.execute(
                 "UPDATE assets SET digest = ?2 WHERE id = ?1",
                 params![id, digest],
             )?;
         }
         if let Some(original) = imported.original {
-            transaction.execute(
+            self.connection.execute(
                 "INSERT OR IGNORE INTO asset_originals VALUES (?1, ?2)",
                 params![id, original],
             )?;
         }
-        let indexed: bool = transaction.query_row(
+        let indexed: bool = self.connection.query_row(
             "SELECT EXISTS(SELECT 1 FROM asset_pages WHERE asset_id = ?1)",
             [&id],
             |row| row.get(0),
@@ -114,8 +121,6 @@ impl ConversationRepository {
         if !imported.pages.is_empty() && !indexed {
             self.store_asset_pages(&id, &imported.pages, None)?;
         }
-        self.link_asset(&id, conversation, source_uri)?;
-        transaction.commit()?;
         self.asset(&id)
     }
 
@@ -198,7 +203,10 @@ impl ConversationRepository {
                 OR ({content_match}))
              AND (?3 = 'all' OR (?3 = 'library' AND a.in_library = 1)
                 OR (?3 = 'documents' AND a.kind != 'image')
-                OR (?3 = 'images' AND a.kind = 'image'))
+                OR (?3 = 'images' AND a.kind = 'image')
+                OR (?3 = 'generated' AND EXISTS (
+                    SELECT 1 FROM message_assets ma JOIN image_requests ir ON ir.message_id = ma.message_id WHERE ma.asset_id = a.id
+                )))
              UNION ALL
              SELECT d.id, d.title, 'generated', '', length(d.payload), 0, 0, 0,
                     d.created_at, d.message_id, d.format, c.title
@@ -261,6 +269,9 @@ impl ConversationRepository {
                 UNION
                 SELECT m.conversation_id FROM messages m
                 JOIN response_sources s ON s.message_id = m.id WHERE s.asset_id = ?1
+                UNION
+                SELECT m.conversation_id FROM messages m
+                JOIN image_requests r ON r.message_id = m.id WHERE r.source_id = ?1
              ) ORDER BY c.updated_at DESC, c.id DESC",
         )?;
         Ok(statement
@@ -431,7 +442,7 @@ impl ConversationRepository {
     }
 
     pub fn collect_unused_assets(&self) -> Result<()> {
-        self.connection.execute("DELETE FROM assets WHERE in_library = 0 AND NOT EXISTS(SELECT 1 FROM draft_assets WHERE asset_id = assets.id) AND NOT EXISTS(SELECT 1 FROM message_assets WHERE asset_id = assets.id) AND NOT EXISTS(SELECT 1 FROM response_sources WHERE asset_id = assets.id)", [])?;
+        self.connection.execute("DELETE FROM assets WHERE in_library = 0 AND NOT EXISTS(SELECT 1 FROM draft_assets WHERE asset_id = assets.id) AND NOT EXISTS(SELECT 1 FROM message_assets WHERE asset_id = assets.id) AND NOT EXISTS(SELECT 1 FROM response_sources WHERE asset_id = assets.id) AND NOT EXISTS(SELECT 1 FROM image_requests WHERE source_id = assets.id)", [])?;
         Ok(())
     }
 

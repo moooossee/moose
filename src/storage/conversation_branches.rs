@@ -181,6 +181,11 @@ impl ConversationRepository {
             self.connection.execute("INSERT INTO message_assets SELECT ?1, asset_id, position, text_only FROM message_assets WHERE message_id = ?2", params![copied.id, original_id])?;
             self.connection.execute("INSERT INTO response_sources SELECT ?1, number, asset_id, name, page, content FROM response_sources WHERE message_id = ?2", params![copied.id, original_id])?;
             self.copy_documents(&original_id, &copied.id)?;
+            self.connection.execute(
+                "INSERT INTO image_requests (message_id, model_id, model_name, source_id, options)
+                 SELECT ?1, model_id, model_name, source_id, options FROM image_requests WHERE message_id = ?2",
+                params![copied.id, original_id],
+            )?;
             parent_id = Some(copied.id);
             if is_last {
                 break;
@@ -226,7 +231,7 @@ impl ConversationRepository {
         ).optional().map_err(Into::into)
     }
 
-    fn parent_id(&self, id: &str) -> Result<Option<String>> {
+    pub(super) fn parent_id(&self, id: &str) -> Result<Option<String>> {
         self.connection
             .query_row(
                 "SELECT parent_id FROM messages WHERE id = ?1",

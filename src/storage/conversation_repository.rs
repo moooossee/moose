@@ -22,6 +22,11 @@ mod folders;
 mod attachments;
 #[path = "document_repository.rs"]
 mod documents;
+#[cfg(feature = "gui")]
+#[path = "image_repository.rs"]
+mod images;
+#[cfg(feature = "gui")]
+pub(crate) use images::ImageRequest;
 #[path = "tool_repository.rs"]
 mod tools;
 #[path = "conversation_workspace.rs"]
