@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
 "POT-Creation-Date: 2026-11-26 21:48-0600\n"
-"PO-Revision-Date: 2026-11-15 02:16+0000\n"
-"Last-Translator: Fill read-only add-on <noreply-addon-fill@weblate.org>\n"
+"PO-Revision-Date: 2026-11-30 08:51+0000\n"
+"Last-Translator: moooseee <moooseee@proton.me>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/moose/moose/zh_Hans/>\n"
 "Language: zh_Hans\n"
@@ -27,7 +27,7 @@ msgstr "Moose"
 #: data/io.github.moooossee.Moose.desktop
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Chat with local and cloud AI"
-msgstr ""
+msgstr "与本地和云端 AI 聊天"
 
 #: data/io.github.moooossee.Moose.desktop
 msgid ""
@@ -47,6 +47,9 @@ msgid ""
 "OpenRouter with your own key. Browse models for the things you want to do, "
 "or download compatible models from Hugging Face."
 msgstr ""
+"提出问题、辅助写作或获取编程帮助。通过 Ollama 与在您电脑上运行的 AI 聊天，或"
+"使用自己的 API 密钥访问 OpenRouter 等在线服务。浏览适合不同任务的模型，或从 "
+"Hugging Face 下载兼容的模型。"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -57,6 +60,10 @@ msgid ""
 "Pictures need a model that can understand them, and PDFs need text you can "
 "select."
 msgstr ""
+"将照片、PDF 和文本文件添加到对话中。您上传的附件和创建的文档都集中存放在「文"
+"件」中，您可以预览文件、搜索文件库，以及返回相关对话。AI 的回答可以引用文档中"
+"的原文片段，方便您核实信息来源。图片需要支持视觉理解的模型，而 PDF 则需要包含"
+"可选中的文本。"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -66,6 +73,9 @@ msgid ""
 "Your documents stay with the answer, so you can preview them, open them in "
 "another application or save a copy whenever you need."
 msgstr ""
+"让 Moose 撰写报告、制定预算或准备演示文稿。描述您的需求，或使用已有的回答，然"
+"后选择 PDF、Word、Excel、PowerPoint、OpenDocument 或其他文本或数据格式。生成"
+"的文档会与回答一同保存，方便您随时预览、使用其他应用程序打开或另存副本。"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -73,6 +83,8 @@ msgid ""
 "an answer reaches its limit, you can ask it to continue. Drafts save as you "
 "go, and code and math are formatted to make them easier to read."
 msgstr ""
+"编辑消息、尝试不同的回答，或返回之前的版本。如果回答达到长度限制，您可以让它"
+"继续生成。草稿会自动保存，代码和数学公式也会自动排版，方便阅读。"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -80,6 +92,8 @@ msgid ""
 "Calculator with a compatible Ollama or Ollama Cloud model. You can read the "
 "sources and see what the tools did alongside the answer."
 msgstr ""
+"需要查找信息或核对计算结果时，可以在兼容的 Ollama 或 Ollama Cloud 模型中启用"
+"网络搜索或计算器。您可以在回答旁查看信息来源和工具的执行过程。"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -92,22 +106,28 @@ msgid ""
 "uses only Ollama managed by Moose and turns off web tools. Keys for online "
 "services are kept in your desktop's secure key storage."
 msgstr ""
+"您的对话、草稿和文档库均保存在您的设备上。您可以自行决定是否允许将消息或文件"
+"共享给在线服务，并在「隐私」设置中分别重置这些权限。网络搜索需要单独授权：搜"
+"索服务会接收您的搜索内容，网站会接收您所浏览页面的访问请求，搜索结果则会共享"
+"给当前回答您问题的模型。您共享的信息受相应服务的隐私政策约束。「仅本地」模式"
+"仅使用由 Moose 管理的 Ollama，并禁用网络工具。在线服务的密钥保存在桌面环境的"
+"安全密钥存储中。"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "AI"
-msgstr ""
+msgstr "AI"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Artificial intelligence"
-msgstr ""
+msgstr "人工智能"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Local AI"
-msgstr ""
+msgstr "本地 AI"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Cloud AI"
-msgstr ""
+msgstr "云端 AI"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Ollama"
@@ -127,17 +147,17 @@ msgstr "GGUF"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "LLM"
-msgstr ""
+msgstr "LLM"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Chatbot"
-msgstr ""
+msgstr "聊天机器人"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 #: src/ui/window/custom_provider.rs src/ui/window/model_manager.rs
 #: src/ui/window/preferences/shortcuts.rs src/ui/window.rs
 msgid "Models"
-msgstr ""
+msgstr "模型"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "PDF"
@@ -146,15 +166,15 @@ msgstr "PDF"
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 #: src/ui/window/attachments/library.rs src/ui/window/model_manager.rs
 msgid "Documents"
-msgstr ""
+msgstr "文档"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Spreadsheets"
-msgstr ""
+msgstr "电子表格"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Presentations"
-msgstr ""
+msgstr "演示文稿"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "OpenDocument"
@@ -162,40 +182,40 @@ msgstr "OpenDocument"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Vision"
-msgstr ""
+msgstr "视觉"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in src/i18n.rs
 #: src/ui/window/chat_view.rs src/ui/window/model_manager/discovery.rs
 msgid "Reasoning"
-msgstr ""
+msgstr "推理"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Web search"
-msgstr ""
+msgstr "网络搜索"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Chat with AI models and read formatted answers"
-msgstr ""
+msgstr "与 AI 模型聊天，阅读经过排版的回答"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Ask questions about images with vision models"
-msgstr ""
+msgstr "使用视觉模型针对图片提问"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Browse, search and filter attachments in Files"
-msgstr ""
+msgstr "在「文件」中浏览、搜索和筛选附件"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Explore math with clear, formatted explanations"
-msgstr ""
+msgstr "通过清晰、规范排版的讲解探索数学"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Review and approve context shared with cloud providers"
-msgstr ""
+msgstr "审核并批准与云端服务提供商共享的上下文"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Control remote connections and reset sharing permissions"
-msgstr ""
+msgstr "管理远程连接并重置共享权限"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -206,6 +226,10 @@ msgid ""
 "Your finished files stay with the answer, so you can come back to preview, "
 "open or save them later."
 msgstr ""
+"现在，您可以直接在对话中让 Moose 撰写报告、制定预算或制作演示文稿。使用「创建"
+"文档」功能描述您的需求，或将已有的回答转换为文件。支持 PDF、Word、Excel、"
+"PowerPoint、OpenDocument，以及 Markdown、纯文本、CSV、HTML、JSON 和 XML 格式"
+"。生成的文件会与回答一同保存，方便您日后随时预览、打开或保存。"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -215,6 +239,10 @@ msgid ""
 "behind a document. When you export a chat, JSON includes copies of the "
 "files, while Markdown and plain text include their names."
 msgstr ""
+"您也可以在「文件」中找到这些文档。新增的「已生成」筛选器可帮助您筛选生成的文"
+"件，还可以按文件名、内容或对话标题进行搜索。我们优化了界面布局，让浏览更加便"
+"捷。「打开对话」功能可直接跳转到生成该文档的回答。导出对话时，JSON 格式会包含"
+"文件副本，而 Markdown 和纯文本格式则会包含文件名称。"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -225,6 +253,11 @@ msgid ""
 "buttons and arrow keys to browse the other images in that message. We also "
 "fixed a freeze when pasting images on X11."
 msgstr ""
+"现在，您可以在对话中的模型选择器和「对话设置」中搜索模型。附件布局经过优化，"
+"为输入内容留出了更多空间。文档附件会在打开前显示文件类型、大小及 PDF 页数。查"
+"看图片时，您可以将图片缩放至适合窗口的大小、按原始尺寸查看，或使用按钮和方向"
+"键浏览同一条消息中的其他图片。我们还修复了在 X11 环境下粘贴图片时应用程序卡死"
+"的问题。"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -236,6 +269,12 @@ msgid ""
 "Local Only mode. Sources and tool results stay with your chats when you "
 "return to them, export them or continue in a new chat."
 msgstr ""
+"现在，您无需离开对话即可搜索网络信息和核对计算结果。使用兼容的 Ollama 或 "
+"Ollama Cloud 模型时，可以在「对话设置」中启用网络搜索或计算器，也可以输入 /"
+"web 或 /calculator 命令。网络搜索默认使用 DuckDuckGo，无需搜索服务账户，您也"
+"可以在「首选项」中选择其他搜索服务。网络搜索会在使用前请求授权，并在「仅本地"
+"」模式下保持禁用。信息来源和工具执行结果会随对话一同保存，无论您重新打开对话"
+"、导出对话，还是在新对话中继续交流，都能保留这些信息。"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -246,6 +285,10 @@ msgid ""
 "computer. You can start a chat with an installed model right away, and "
 "progress messages make downloads and removals easier to follow."
 msgstr ""
+"重新设计的「模型」视图可以帮助您找到适合日常问答、编程、图片或文档处理的模型"
+"。您可以通过筛选器缩小选择范围，并在模型详情中查看下载大小以及预计的内存和存"
+"储空间需求。如果 Ollama 由 Moose 管理，模型推荐还会考虑您电脑的可用内存。您可"
+"以直接使用已安装的模型开始对话，并通过进度提示轻松了解模型的下载和移除状态。"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -254,6 +297,9 @@ msgid ""
 "made it easier to switch between services and find your chat settings. Chat "
 "titles now better reflect your topic and language."
 msgstr ""
+"现在，您还可以通过 OpenRouter 进行对话。添加您的密钥并选择模型，即可使用模型"
+"支持的图片理解和推理功能。我们还简化了服务切换操作，让您更轻松地找到对话设置"
+"。对话标题现在也能更准确地反映您的话题和所使用的语言。"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -263,6 +309,10 @@ msgid ""
 "preference, with reasoning off by default where supported. We've also "
 "improved message spacing to make conversations easier to read."
 msgstr ""
+"现在，使用 Ollama 进行较长的对话时，会为回答预留更多空间。如果回答因达到长度"
+"限制而停止，已生成的内容会保留，您可以选择「继续」，从中断处接着生成。Moose "
+"会记住您的推理偏好，对于支持推理的模型，默认关闭推理功能。我们还优化了消息间"
+"距，让对话更加易于阅读。"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
