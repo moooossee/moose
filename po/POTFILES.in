@@ -76,6 +76,8 @@ src/ui/window/folders/dialogs.rs
 src/ui/window/folders.rs
 src/ui/window/generation.rs
 src/ui/window/header.rs
+src/ui/window/local_images/managed_engine.rs
+src/ui/window/local_images/models.rs
 src/ui/window/managed_install.rs
 src/ui/window/managed_runtime.rs
 src/ui/window/markdown_view/table_view.rs
