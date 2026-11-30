@@ -25,7 +25,7 @@ pub(super) fn settings_group(ui: &Rc<WindowUi>, backend: &Rc<Backend>) -> adw::P
     let row = adw::SwitchRow::builder()
         .title(gettext("Local Only"))
         .subtitle(
-            gettext("Only use Ollama managed by Moose. Web tools, cloud and external Ollama connections are blocked."),
+            gettext("Run inference on this device using Moose-managed engines. Cloud providers, external connections and web tools are blocked."),
         )
         .active(backend.network_policy.local_only())
         .build();
