@@ -8,6 +8,7 @@ enum Action {
     Chats,
     Folder,
     Attach,
+    EditImage,
     Recognize,
     Remove,
 }
@@ -54,6 +55,11 @@ pub(super) fn menu(ui: &Rc<WindowUi>, backend: &Rc<Backend>, asset: &Asset) -> g
             gettext_noop("Attach to Current Chat"),
         ),
         (
+            Action::EditImage,
+            "document-edit-symbolic",
+            gettext_noop("Edit Image"),
+        ),
+        (
             Action::Recognize,
             "insert-text-symbolic",
             gettext_noop("Recognize Text…"),
@@ -64,6 +70,9 @@ pub(super) fn menu(ui: &Rc<WindowUi>, backend: &Rc<Backend>, asset: &Asset) -> g
             gettext_noop("Remove from Library"),
         ),
     ] {
+        if matches!(action, Action::EditImage) && asset.kind != "image" {
+            continue;
+        }
         if matches!(action, Action::Recognize) && !asset.supports_ocr() {
             continue;
         }
@@ -104,6 +113,9 @@ pub(super) fn menu(ui: &Rc<WindowUi>, backend: &Rc<Backend>, asset: &Asset) -> g
                 Action::Chats => show_chats(&ui, &target_backend, &target_asset),
                 Action::Folder => show_folder(&ui, &target_backend, &target_asset),
                 Action::Attach => attach(&ui, &target_backend, &target_asset),
+                Action::EditImage => {
+                    super::super::local_images::edit_asset(&ui, &target_backend, &target_asset)
+                }
                 Action::Recognize => recognition::show(&ui, &target_backend, &target_asset),
                 Action::Remove => remove(&ui, &target_backend, &target_asset),
             }
