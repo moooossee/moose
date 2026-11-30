@@ -22,6 +22,7 @@ pub(super) struct ModelManager {
     pub(super) root: gtk::Box,
     pub(super) pull_button: gtk::Button,
     pub(super) download_jobs_button: gtk::Button,
+    pub(super) image_models_button: gtk::Button,
     pub(super) refresh_button: gtk::Button,
     pub(super) search_entry: gtk::SearchEntry,
     pub(super) task_filter: adw::ToggleGroup,
@@ -1815,7 +1816,11 @@ pub(super) fn build() -> ModelManager {
         .css_classes(["flat"])
         .build();
 
+    let image_models_button = gtk::Button::builder()
+        .label(gettext("Image Models"))
+        .build();
     title_row.append(&title);
+    actions.append(&image_models_button);
     actions.append(&pull_button);
     actions.append(&options_button);
     title_row.append(&actions);
@@ -2143,6 +2148,7 @@ pub(super) fn build() -> ModelManager {
         root,
         pull_button,
         download_jobs_button,
+        image_models_button,
         refresh_button,
         search_entry,
         task_filter,

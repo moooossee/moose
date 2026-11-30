@@ -1,5 +1,6 @@
 use std::cell::Cell;
 
+use adw::prelude::BinExt;
 use gtk::{gdk, glib, prelude::*, subclass::prelude::*};
 
 mod imp {
@@ -58,21 +59,7 @@ glib::wrapper! {
 }
 
 pub(super) fn preview(texture: &gdk::Texture, name: &str, frame: Option<(i32, i32)>) -> adw::Bin {
-    let size = frame.unwrap_or_else(|| {
-        let width = f64::from(texture.width().max(1));
-        let height = f64::from(texture.height().max(1));
-        let scale = (96.0 / width)
-            .max(72.0 / height)
-            .max(1.0)
-            .min(180.0 / width)
-            .min(144.0 / height);
-        (
-            (width * scale).round().max(1.0) as i32,
-            (height * scale).round().max(1.0) as i32,
-        )
-    });
-    let layout = glib::Object::new::<ImageLayout>();
-    layout.imp().size.set(size);
+    let size = frame.unwrap_or_else(|| preview_size(texture.width(), texture.height()));
     let picture = gtk::Picture::builder()
         .paintable(texture)
         .content_fit(gtk::ContentFit::Contain)
@@ -80,10 +67,38 @@ pub(super) fn preview(texture: &gdk::Texture, name: &str, frame: Option<(i32, i3
         .can_target(false)
         .alternative_text(name)
         .build();
+    let frame = image_frame(size);
+    frame.set_child(Some(&picture));
+    frame.add_css_class("moose-sent-image-preview");
+    frame
+}
+
+pub(in crate::ui::window) fn placeholder(width: i32, height: i32) -> adw::Bin {
+    let frame = image_frame(preview_size(width, height));
+    frame.add_css_class("moose-image-placeholder");
+    frame.set_halign(gtk::Align::Start);
+    frame
+}
+
+fn preview_size(width: i32, height: i32) -> (i32, i32) {
+    let width = f64::from(width.max(1));
+    let height = f64::from(height.max(1));
+    let scale = (96.0 / width)
+        .max(72.0 / height)
+        .max(1.0)
+        .min(180.0 / width)
+        .min(144.0 / height);
+    (
+        (width * scale).round().max(1.0) as i32,
+        (height * scale).round().max(1.0) as i32,
+    )
+}
+
+fn image_frame(size: (i32, i32)) -> adw::Bin {
+    let layout = glib::Object::new::<ImageLayout>();
+    layout.imp().size.set(size);
     adw::Bin::builder()
-        .child(&picture)
         .layout_manager(&layout)
         .overflow(gtk::Overflow::Hidden)
-        .css_classes(["moose-sent-image-preview"])
         .build()
 }

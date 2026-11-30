@@ -139,7 +139,7 @@ pub(super) fn provider_matches(backend: &Backend) -> bool {
 
 pub(super) fn sync_provider(ui: &Rc<WindowUi>, backend: &Rc<Backend>) {
     if provider_matches(backend)
-        || backend.active_generation.borrow().is_some()
+        || backend.has_generation()
         || backend.active_model_pull.borrow().is_some()
         || backend.active_model_delete.borrow().is_some()
     {

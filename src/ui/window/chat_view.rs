@@ -34,6 +34,7 @@ pub(super) struct Chat {
     pub(super) send_button: gtk::Button,
     pub(super) stop_button: gtk::Button,
     pub(super) create_document_button: gtk::Button,
+    pub(super) create_image_button: gtk::Button,
     pub(super) draft_label: gtk::Label,
     pub(super) context_usage: super::context_usage::Controls,
     pub(super) thinking_picker: gtk::DropDown,
@@ -246,6 +247,8 @@ pub(super) fn build() -> Chat {
     create_document_button.add_css_class("flat");
     create_document_button.add_css_class("moose-create-document-button");
     composer_actions.append(&create_document_button);
+    let create_image_button = icon_button("image-x-generic-symbolic", &gettext("Create Image"));
+    composer_actions.append(&create_image_button);
     composer_actions.append(&feedback_revealer);
     composer_actions.append(&action_stack);
     let focus = gtk::EventControllerFocus::new();
@@ -453,6 +456,7 @@ pub(super) fn build() -> Chat {
         send_button,
         stop_button,
         create_document_button,
+        create_image_button,
         draft_label,
         context_usage,
         thinking_picker,
@@ -461,23 +465,20 @@ pub(super) fn build() -> Chat {
     }
 }
 
-pub(super) fn append_stored_message(
-    messages: &gtk::Box,
-    message: &Message,
-    model: Option<&str>,
-) -> gtk::Box {
+pub(super) fn append_stored_message(messages: &gtk::Box, message: &Message) -> gtk::Box {
     let content = stored_message_content(message);
-    let row = append_message(
+    append_message(
         messages,
         message_role_label(&message.role),
         &content,
         Some(&message.created_at),
-    );
-    if message.role == MessageRole::Assistant
-        && let Some(model) = model.filter(|model| !model.is_empty())
-        && let Some(label) = row.first_child().and_downcast::<gtk::Label>()
-    {
-        label.set_text(&message_header_label(model, Some(&message.created_at)));
+    )
+}
+
+pub(super) fn append_image_message(messages: &gtk::Box, message: &Message) -> gtk::Box {
+    let row = append_message(messages, "Assistant", "", Some(&message.created_at));
+    if let Some(content) = row.last_child() {
+        content.set_visible(false);
     }
     row
 }
@@ -563,20 +564,21 @@ pub(super) fn append_message(
     role_label.add_css_class("dim-label");
     role_label.add_css_class("moose-message-meta");
     if is_user {
-        role_label.set_xalign(1.0);
-        role_label.set_justify(gtk::Justification::Right);
-        markdown_view::constrain_width(&content_view, 72);
-
-        let bubble = bubble::new(&content_view);
-        bubble.add_css_class("moose-message-user-bubble");
-        bubble.set_visible(!content.trim().is_empty());
-        let group = gtk::Box::new(Orientation::Vertical, 8);
-        group.add_css_class("moose-message-user-group");
-        group.append(&bubble);
+        role_label.set_height_request(-1);
+        role_label.set_width_chars(-1);
         role_label.add_css_class("moose-message-user-meta");
-        content_view.add_css_class("moose-message-user-content");
-        row.append(&role_label);
-        row.append(&bubble::new(&group));
+        if content.trim().is_empty() {
+            row.append(&role_label);
+        } else {
+            markdown_view::constrain_width(&content_view, 72);
+            content_view.add_css_class("moose-message-user-content");
+            let group = gtk::Box::new(Orientation::Vertical, 5);
+            group.append(&role_label);
+            group.append(&content_view);
+            let bubble = bubble::new(&group);
+            bubble.add_css_class("moose-message-user-bubble");
+            row.append(&bubble);
+        }
     } else {
         row.append(&role_label);
         row.append(&content_view);
@@ -587,7 +589,6 @@ pub(super) fn append_message(
 
 pub(super) fn append_streaming_message(
     messages: &gtk::Box,
-    model: &str,
     created_at: Option<&str>,
 ) -> StreamingMessage {
     let row = gtk::Box::builder()
@@ -599,7 +600,7 @@ pub(super) fn append_streaming_message(
         .valign(Align::Start)
         .build();
     let role_label = gtk::Label::builder()
-        .label(message_header_label(model, created_at))
+        .label(message_header_label(&gettext("Assistant"), created_at))
         .height_request(24)
         .hexpand(true)
         .halign(Align::Fill)
@@ -972,16 +973,29 @@ pub(super) fn append_details(row: &gtk::Box, details: &crate::storage::MessageDe
         )));
         row.insert_child_after(&expander, row.first_child().as_ref());
     }
+}
+
+pub(super) fn append_response_footer(row: &gtk::Box, model: &str, elapsed_seconds: Option<i64>) {
+    let mut text = model.to_owned();
+    if let Some(seconds) = elapsed_seconds {
+        if !text.is_empty() {
+            text.push_str(" · ");
+        }
+        text.push_str(&gettext_f(
+            "{duration}s",
+            &[("duration", &seconds.to_string())],
+        ));
+    }
+    if text.is_empty() {
+        return;
+    }
     let label = gtk::Label::builder()
-        .label(format!(
-            "{} · {}s",
-            details.model,
-            details.elapsed_ms / 1000
-        ))
+        .label(text)
         .xalign(0.0)
+        .wrap(true)
+        .wrap_mode(gtk::pango::WrapMode::WordChar)
+        .css_classes(["caption", "dim-label"])
         .build();
-    label.add_css_class("caption");
-    label.add_css_class("dim-label");
     row.append(&label);
 }
 

@@ -61,6 +61,7 @@ mod first_run;
 mod folders;
 mod generation;
 mod header;
+mod local_images;
 mod managed_install;
 mod managed_runtime;
 mod markdown_live;
@@ -176,6 +177,7 @@ fn build_ui(app: &adw::Application) -> Rc<WindowUi> {
         send_button: chat.send_button,
         stop_button: chat.stop_button,
         create_document_button: chat.create_document_button,
+        create_image_button: chat.create_image_button,
         draft_label: chat.draft_label,
         context_usage: chat.context_usage,
         thinking_picker: chat.thinking_picker,
@@ -216,6 +218,7 @@ pub fn build(app: &adw::Application) -> adw::ApplicationWindow {
             bind_global_shortcuts(&ui, &backend);
             message_actions::bind(&ui, &backend);
             document_creation::bind(&ui, &backend);
+            local_images::bind(&ui, &backend);
             workspace::bind(&ui, &backend);
             reasoning::bind(&ui, &backend);
             attachments::bind(&ui, &backend);
@@ -245,6 +248,8 @@ pub fn build(app: &adw::Application) -> adw::ApplicationWindow {
             crate::logging::record("ERROR", "storage.open", &error.to_string());
             ui.send_button.set_sensitive(false);
             ui.stop_button.set_sensitive(false);
+            ui.create_image_button.set_sensitive(false);
+            ui.model_manager.image_models_button.set_sensitive(false);
             ui.provider_switcher.refresh_button.set_sensitive(false);
             ui.model_manager.refresh_button.set_sensitive(false);
             ui.model_manager.download_jobs_button.set_sensitive(false);
@@ -278,6 +283,7 @@ struct Backend {
     capturing_shortcut: RefCell<bool>,
     runtime: tokio::runtime::Runtime,
     active_generation: RefCell<Option<tokio::task::JoinHandle<()>>>,
+    local_images: local_images::State,
     active_model_pull: RefCell<Option<ActiveModelPull>>,
     active_model_delete: RefCell<Option<tokio::task::JoinHandle<()>>>,
     active_conversation_id: RefCell<Option<String>>,
@@ -318,6 +324,7 @@ struct WindowUi {
     send_button: gtk::Button,
     stop_button: gtk::Button,
     create_document_button: gtk::Button,
+    create_image_button: gtk::Button,
     draft_label: gtk::Label,
     context_usage: context_usage::Controls,
     thinking_picker: gtk::DropDown,
@@ -405,6 +412,7 @@ impl Backend {
     fn new() -> Result<Self> {
         let paths = AppPaths::new("moose")?;
         paths.create_all()?;
+        crate::local_images::clean_interrupted(paths.data_dir(), paths.cache_dir());
         let connection = Rc::new(open_database(paths.database_path())?);
         let repository = ProviderRepository::new(Rc::clone(&connection));
         let conversation_repository = ConversationRepository::new(Rc::clone(&connection));
@@ -452,6 +460,7 @@ impl Backend {
             capturing_shortcut: RefCell::new(false),
             runtime,
             active_generation: RefCell::new(None),
+            local_images: local_images::State::default(),
             active_model_pull: RefCell::new(None),
             active_model_delete: RefCell::new(None),
             active_conversation_id: RefCell::new(None),
@@ -459,6 +468,16 @@ impl Backend {
             active_assistant_content: RefCell::new(String::new()),
             generation_context: RefCell::new(generation::Context::default()),
         })
+    }
+
+    fn has_generation(&self) -> bool {
+        self.active_generation.borrow().is_some() || self.local_images.is_running()
+    }
+
+    fn is_generating_in(&self, conversation: &str) -> bool {
+        (self.active_generation.borrow().is_some()
+            && self.generation_context.borrow().conversation_id == conversation)
+            || self.local_images.conversation().as_deref() == Some(conversation)
     }
 
     fn cancel_generation(&self) -> Result<bool> {
@@ -505,6 +524,7 @@ impl Backend {
     }
 
     fn shutdown(&self) {
+        self.local_images.shutdown();
         if let Some(cancellation) = self.runtime_install.borrow().as_ref() {
             cancellation.cancel();
         }
@@ -965,6 +985,9 @@ fn show_preferences_action(
 }
 
 fn stop_generation_action(ui: &Rc<WindowUi>, backend: &Rc<Backend>, notify_inactive: bool) -> bool {
+    if backend.local_images.cancel() {
+        return true;
+    }
     let assistant_id = backend.active_assistant_message_id.borrow().clone();
     match backend.cancel_generation() {
         Ok(true) => {
@@ -1090,7 +1113,7 @@ fn provider_change_is_blocked(ui: &Rc<WindowUi>, backend: &Rc<Backend>) -> bool 
         )));
         return true;
     }
-    if backend.active_generation.borrow().is_some() {
+    if backend.has_generation() {
         ui.toast_overlay.add_toast(adw::Toast::new(&gettext(
             "Finish the active generation first",
         )));
@@ -1440,7 +1463,7 @@ fn submit_message_with_document(
         )));
         return false;
     }
-    if backend.active_generation.borrow().is_some() {
+    if backend.has_generation() {
         ui.toast_overlay
             .add_toast(adw::Toast::new(&gettext("Generation is already running")));
         return false;
@@ -1675,7 +1698,7 @@ fn start_authorized_chat(ui: &Rc<WindowUi>, backend: &Rc<Backend>, pending: Pend
         should_generate_title,
     } = pending;
     if backend.credential_operation.get()
-        || backend.active_generation.borrow().is_some()
+        || backend.has_generation()
         || backend.active_model_delete.borrow().is_some()
         || active_provider(backend).is_none_or(|p| {
             p.id != provider.id
@@ -1779,7 +1802,7 @@ fn model_context_window(
 }
 
 fn show_chat_settings(ui: &Rc<WindowUi>, backend: &Rc<Backend>) {
-    if backend.active_generation.borrow().is_some() {
+    if backend.has_generation() {
         ui.toast_overlay.add_toast(adw::Toast::new(&gettext(
             "Finish the active generation first",
         )));

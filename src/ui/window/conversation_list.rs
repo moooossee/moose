@@ -154,8 +154,7 @@ fn set(ui: &Rc<WindowUi>, backend: &Rc<Backend>, summaries: Vec<ConversationSumm
 
 fn row(summary: &ConversationSummary, ui: &Rc<WindowUi>, backend: &Rc<Backend>) -> gtk::ListBoxRow {
     let row = gtk::ListBoxRow::new();
-    let is_generating = backend.active_generation.borrow().is_some()
-        && backend.generation_context.borrow().conversation_id == summary.conversation.id;
+    let is_generating = backend.is_generating_in(&summary.conversation.id);
     let content = conversation_row_content(
         &crate::i18n::conversation_title(&summary.conversation.title),
         summary.conversation.pinned_at.is_some(),
@@ -495,9 +494,7 @@ fn set_pinned(ui: &Rc<WindowUi>, backend: &Rc<Backend>, conversation_id: &str, p
 }
 
 fn set_archived(ui: &Rc<WindowUi>, backend: &Rc<Backend>, conversation_id: &str, archived: bool) {
-    if backend.active_generation.borrow().is_some()
-        && backend.generation_context.borrow().conversation_id == conversation_id
-    {
+    if backend.is_generating_in(conversation_id) {
         ui.toast_overlay.add_toast(adw::Toast::new(&gettext(
             "Stop this response before archiving the chat",
         )));
@@ -546,9 +543,7 @@ fn set_archived(ui: &Rc<WindowUi>, backend: &Rc<Backend>, conversation_id: &str,
 }
 
 fn confirm_delete(ui: &Rc<WindowUi>, backend: &Rc<Backend>, conversation_id: &str) {
-    if backend.active_generation.borrow().is_some()
-        && backend.generation_context.borrow().conversation_id == conversation_id
-    {
+    if backend.is_generating_in(conversation_id) {
         ui.toast_overlay.add_toast(adw::Toast::new(&gettext(
             "Finish the active generation first",
         )));
@@ -595,9 +590,7 @@ fn confirm_delete(ui: &Rc<WindowUi>, backend: &Rc<Backend>, conversation_id: &st
 }
 
 fn delete(ui: &Rc<WindowUi>, backend: &Rc<Backend>, conversation_id: &str) {
-    if backend.active_generation.borrow().is_some()
-        && backend.generation_context.borrow().conversation_id == conversation_id
-    {
+    if backend.is_generating_in(conversation_id) {
         ui.toast_overlay.add_toast(adw::Toast::new(&gettext(
             "Stop this response before deleting the chat",
         )));

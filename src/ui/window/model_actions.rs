@@ -679,7 +679,7 @@ pub(super) fn confirm_model_delete(
         }
     };
 
-    if backend.active_generation.borrow().is_some() {
+    if backend.has_generation() {
         ui.toast_overlay.add_toast(adw::Toast::new(&gettext(
             "Finish the active generation first",
         )));
@@ -743,7 +743,7 @@ fn start_model_delete(ui: &Rc<WindowUi>, backend: &Rc<Backend>, model: String) {
     if !can_manage_models(ui, backend) {
         return;
     }
-    if backend.active_generation.borrow().is_some() {
+    if backend.has_generation() {
         ui.toast_overlay.add_toast(adw::Toast::new(&gettext(
             "Finish the active generation first",
         )));

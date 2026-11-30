@@ -102,15 +102,28 @@ pub(super) fn context_usage(backend: &Backend) -> Option<crate::chat::context::C
 }
 
 pub(super) fn sync_controls(ui: &WindowUi, backend: &Backend) {
-    let running = backend.active_generation.borrow().is_some();
-    let visible =
-        is_visible(backend) && ui.content_stack.visible_child_name().as_deref() == Some("chat");
-    ui.stop_button.set_sensitive(running);
-    ui.stop_button.set_tooltip_text(Some(&gettext(if visible {
-        gettext_noop("Stop Response")
+    let running = backend.has_generation();
+    let image_conversation = backend.local_images.conversation();
+    let visible = (if let Some(conversation) = image_conversation.as_deref() {
+        backend.active_conversation_id.borrow().as_deref() == Some(conversation)
     } else {
-        gettext_noop("Stop Background Response")
-    })));
+        is_visible(backend)
+    }) && ui.content_stack.visible_child_name().as_deref() == Some("chat");
+    ui.stop_button.set_sensitive(running);
+    ui.stop_button
+        .set_tooltip_text(Some(&gettext(if image_conversation.is_some() {
+            gettext_noop("Stop Image Generation")
+        } else if visible {
+            gettext_noop("Stop Response")
+        } else {
+            gettext_noop("Stop Background Response")
+        })));
+    ui.generation_banner
+        .set_title(&gettext(if image_conversation.is_some() {
+            gettext_noop("An image is being generated in another chat")
+        } else {
+            gettext_noop("A response is being generated in another chat")
+        }));
     ui.generation_banner.set_revealed(running && !visible);
     message_actions::set_enabled(ui, !running);
     ui.send_button.set_tooltip_text(Some(&gettext(if running {
@@ -121,6 +134,7 @@ pub(super) fn sync_controls(ui: &WindowUi, backend: &Backend) {
     update_send_button(ui);
     composer_commands::refresh(ui, backend);
     document_creation::sync_controls(ui, backend);
+    super::local_images::sync_controls(ui, backend);
     super::context_usage::refresh(ui, backend);
 }
 
@@ -133,10 +147,15 @@ pub(super) fn bind(ui: &Rc<WindowUi>, backend: &Rc<Backend>) {
     let target_backend = Rc::clone(backend);
     ui.generation_banner.connect_button_clicked(move |_| {
         let id = target_backend
-            .generation_context
-            .borrow()
-            .conversation_id
-            .clone();
+            .local_images
+            .conversation()
+            .unwrap_or_else(|| {
+                target_backend
+                    .generation_context
+                    .borrow()
+                    .conversation_id
+                    .clone()
+            });
         open(&target_ui, &target_backend, &id);
     });
     let action = gio::SimpleAction::new("open-conversation", Some(gtk::glib::VariantTy::STRING));
@@ -197,8 +216,7 @@ pub(super) fn persist(backend: &Backend, status: &str) -> Result<()> {
 }
 
 pub(super) fn append_live(ui: &WindowUi, backend: &Backend, message: &Message) {
-    let model = backend.generation_context.borrow().model.clone();
-    let live = chat_view::append_streaming_message(&ui.messages, &model, Some(&message.created_at));
+    let live = chat_view::append_streaming_message(&ui.messages, Some(&message.created_at));
     if let Some(row) = ui.messages.last_child() {
         row.set_widget_name(&message.id);
         if let Some(row) = row.downcast_ref::<gtk::Box>()
@@ -537,8 +555,10 @@ pub(super) fn start(
     });
 }
 
-fn notify(ui: &Rc<WindowUi>, backend: &Rc<Backend>, conversation_id: &str, title: &str) {
-    if !is_visible(backend) || ui.content_stack.visible_child_name().as_deref() != Some("chat") {
+pub(super) fn notify(ui: &Rc<WindowUi>, backend: &Rc<Backend>, conversation_id: &str, title: &str) {
+    if backend.active_conversation_id.borrow().as_deref() != Some(conversation_id)
+        || ui.content_stack.visible_child_name().as_deref() != Some("chat")
+    {
         let toast = adw::Toast::builder()
             .title(title)
             .button_label(gettext("Open"))

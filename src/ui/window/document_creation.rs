@@ -68,7 +68,7 @@ pub(super) fn bind(ui: &Rc<WindowUi>, backend: &Rc<Backend>) {
 }
 
 pub(super) fn sync_controls(ui: &WindowUi, backend: &Backend) {
-    let running = backend.active_generation.borrow().is_some();
+    let running = backend.has_generation();
     ui.create_document_button
         .set_sensitive(!running && active_provider(backend).is_some());
     ui.create_document_button
@@ -161,7 +161,7 @@ fn show_dialog(ui: &Rc<WindowUi>, backend: &Rc<Backend>, message: Option<String>
         if require_active_provider(ui, backend).is_none() {
             return;
         }
-        if backend.active_generation.borrow().is_some() {
+        if backend.has_generation() {
             toast(
                 ui,
                 &gettext("Finish or stop the current response to create a document."),
@@ -700,7 +700,7 @@ fn open_chat(ui: &Rc<WindowUi>, backend: &Rc<Backend>, document: &CreatedDocumen
             .iter()
             .any(|item| item.id == message.id)
         {
-            if backend.active_generation.borrow().is_some() {
+            if backend.has_generation() {
                 return Err(crate::attachments::error(gettext(
                     "Finish or stop the current response before opening another response version.",
                 )));

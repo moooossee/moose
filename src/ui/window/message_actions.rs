@@ -6,6 +6,7 @@ use adw::prelude::*;
 use gtk::{Align, Orientation, gio, glib};
 
 use crate::{
+    attachments::Asset,
     conversations::{Message, MessageRole, MessageStatus},
     error::{MooseError, Result},
 };
@@ -29,7 +30,7 @@ pub(super) fn bind(ui: &Rc<WindowUi>, backend: &Rc<Backend>) {
             ) else {
                 return;
             };
-            if backend.active_generation.borrow().is_some() {
+            if backend.has_generation() {
                 return;
             }
             let result = match name {
@@ -156,19 +157,65 @@ fn append_row(
     let details = backend
         .conversation_repository
         .message_details(&message.id)?;
-    let row = chat_view::append_stored_message(
-        &ui.messages,
-        message,
-        details.as_ref().map(|details| details.model.as_str()),
-    );
-    if let Some(details) = details {
-        chat_view::append_details(&row, &details);
+    let request = backend.conversation_repository.image_request(&message.id)?;
+    let image_response = if message.role == MessageRole::User {
+        backend
+            .conversation_repository
+            .image_response_id(&message.id)?
+    } else {
+        None
+    };
+    let row = if request.is_some() {
+        chat_view::append_image_message(&ui.messages, message)
+    } else {
+        chat_view::append_stored_message(&ui.messages, message)
+    };
+    if let Some(details) = &details {
+        chat_view::append_details(&row, details);
     }
-    super::attachments::append_stored(ui, backend, &row, &message.id)?;
-    super::document_creation::append(backend, &row, message)?;
-    append_toolbar(&row, message, versions);
+    let assets = super::attachments::append_stored(ui, backend, &row, &message.id)?;
+    if let Some(response) = image_response.as_deref()
+        && let Some(reference) = backend.conversation_repository.image_request(response)?
+        && let Some(id) = reference.source_id.as_deref()
+    {
+        let source = backend.conversation_repository.asset(id)?;
+        super::attachments::append_message_assets(ui, backend, &row, &[source]);
+    }
+    if let Some(request) = request.as_ref() {
+        super::local_images::append_job_status(backend, &row, message, request);
+    } else {
+        super::document_creation::append(backend, &row, message)?;
+    }
+    if message.status.is_finished() {
+        if let Some(request) = request.as_ref() {
+            chat_view::append_response_footer(
+                &row,
+                &request.model_name,
+                recorded_duration(message),
+            );
+        } else if let Some(details) = details {
+            chat_view::append_response_footer(
+                &row,
+                &details.model,
+                Some(details.elapsed_ms / 1000),
+            );
+        }
+    }
+    append_toolbar(
+        &row,
+        message,
+        versions,
+        request.as_ref().map(|_| assets.as_slice()),
+        image_response.as_deref(),
+    );
     row.set_widget_name(&message.id);
     Ok(row)
+}
+
+fn recorded_duration(message: &Message) -> Option<i64> {
+    let completed = glib::DateTime::from_iso8601(message.completed_at.as_deref()?, None).ok()?;
+    let created = glib::DateTime::from_iso8601(&message.created_at, None).ok()?;
+    Some(completed.difference(&created).as_seconds().max(0))
 }
 
 pub(super) fn refresh_message(ui: &WindowUi, backend: &Backend, id: &str) {
@@ -262,7 +309,16 @@ pub(super) fn refresh_message(ui: &WindowUi, backend: &Backend, id: &str) {
     }
 }
 
-fn append_toolbar(row: &gtk::Box, message: &Message, versions: Option<&Vec<String>>) {
+fn append_toolbar(
+    row: &gtk::Box,
+    message: &Message,
+    versions: Option<&Vec<String>>,
+    image_assets: Option<&[Asset]>,
+    image_response: Option<&str>,
+) {
+    if image_assets.is_some() && !message.status.is_finished() {
+        return;
+    }
     let toolbar = gtk::Box::builder()
         .orientation(Orientation::Horizontal)
         .spacing(4)
@@ -273,30 +329,26 @@ fn append_toolbar(row: &gtk::Box, message: &Message, versions: Option<&Vec<Strin
         })
         .build();
     toolbar.add_css_class("moose-message-actions");
-    let copy = widgets::icon_button("edit-copy-symbolic", &gettext("Copy Message"));
-    copy.set_sensitive(!message.content.is_empty());
-    let content = message.content.clone();
-    copy.connect_clicked(move |button| {
-        button.clipboard().set_text(&content);
-        button.set_icon_name("object-select-symbolic");
-        button.set_tooltip_text(Some(&gettext("Copied")));
-        let weak = button.downgrade();
-        glib::timeout_add_local_once(Duration::from_millis(1600), move || {
-            if let Some(button) = weak.upgrade() {
-                button.set_icon_name("edit-copy-symbolic");
-                button.set_tooltip_text(Some(&gettext("Copy Message")));
-            }
-        });
-    });
-    toolbar.append(&copy);
+    if let Some(assets) = image_assets {
+        append_image_actions(&toolbar, message, assets);
+    } else {
+        toolbar.append(&copy_button(message));
+    }
     if message.role == MessageRole::User {
         toolbar.append(&action_button(
             "document-edit-symbolic",
             &gettext("Edit Message"),
-            "edit",
-            &message.id,
+            if image_response.is_some() {
+                "edit-image-prompt"
+            } else {
+                "edit"
+            },
+            image_response.unwrap_or(&message.id),
         ));
-    } else if message.role == MessageRole::Assistant && message.status.is_finished() {
+    } else if message.role == MessageRole::Assistant
+        && message.status.is_finished()
+        && image_assets.is_none()
+    {
         if message.status == MessageStatus::Complete && !message.content.trim().is_empty() {
             toolbar.append(&action_button(
                 "document-new-symbolic",
@@ -377,7 +429,18 @@ fn append_toolbar(row: &gtk::Box, message: &Message, versions: Option<&Vec<Strin
         toolbar.append(&next);
     }
     let menu = gio::Menu::new();
-    if message.role == MessageRole::Assistant
+    if let Some(asset) =
+        image_assets.and_then(|assets| assets.iter().find(|asset| asset.kind == "image"))
+    {
+        let item = gio::MenuItem::new(Some(&gettext("Increase Resolution…")), None);
+        item.set_action_and_target_value(
+            Some("message.upscale-image"),
+            Some(&asset.id.to_variant()),
+        );
+        menu.append_item(&item);
+    }
+    if image_assets.is_none()
+        && message.role == MessageRole::Assistant
         && message.status.is_finished()
         && message.status != MessageStatus::Incomplete
         && !message.content.trim().is_empty()
@@ -397,6 +460,67 @@ fn append_toolbar(row: &gtk::Box, message: &Message, versions: Option<&Vec<Strin
     more.add_css_class("flat");
     toolbar.append(&more);
     row.append(&toolbar);
+}
+
+fn copy_button(message: &Message) -> gtk::Button {
+    let copy = widgets::icon_button("edit-copy-symbolic", &gettext("Copy Message"));
+    copy.set_sensitive(!message.content.is_empty());
+    let content = message.content.clone();
+    copy.connect_clicked(move |button| {
+        button.clipboard().set_text(&content);
+        button.set_icon_name("object-select-symbolic");
+        button.set_tooltip_text(Some(&gettext("Copied")));
+        let weak = button.downgrade();
+        glib::timeout_add_local_once(Duration::from_millis(1600), move || {
+            if let Some(button) = weak.upgrade() {
+                button.set_icon_name("edit-copy-symbolic");
+                button.set_tooltip_text(Some(&gettext("Copy Message")));
+            }
+        });
+    });
+    copy
+}
+
+fn append_image_actions(toolbar: &gtk::Box, message: &Message, assets: &[Asset]) {
+    for asset in assets.iter().filter(|asset| asset.kind == "image") {
+        toolbar.append(&action_button(
+            "document-save-symbolic",
+            &gettext("Save Image…"),
+            "save-image",
+            &asset.id,
+        ));
+    }
+    let retry = message.status != MessageStatus::Complete;
+    let button = action_button(
+        "view-refresh-symbolic",
+        &gettext(if retry {
+            gettext_noop("Retry Image")
+        } else {
+            gettext_noop("Generate Again")
+        }),
+        "regenerate-image",
+        &message.id,
+    );
+    if retry {
+        button.set_child(Some(
+            &adw::ButtonContent::builder()
+                .icon_name("view-refresh-symbolic")
+                .label(gettext("Retry"))
+                .build(),
+        ));
+    }
+    toolbar.append(&button);
+}
+
+pub(super) fn edit_image_button(id: &str) -> gtk::Button {
+    let label = gettext("Edit with AI");
+    let button = action_button("document-edit-symbolic", &label, "edit-image", id);
+    button.remove_css_class("flat");
+    button.add_css_class("osd");
+    button.add_css_class("circular");
+    button.add_css_class("moose-image-edit-button");
+    button.update_property(&[gtk::accessible::Property::Label(&label)]);
+    button
 }
 
 fn action_button(icon: &str, tooltip: &str, action: &str, id: &str) -> gtk::Button {

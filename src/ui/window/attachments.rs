@@ -8,7 +8,7 @@ use gtk::{gdk, glib};
 mod clipboard;
 mod composer;
 mod document;
-mod image;
+pub(super) mod image;
 mod import;
 mod language_manager;
 pub(super) mod library;
@@ -269,7 +269,7 @@ async fn import_step<T>(
     }
 }
 
-async fn read_file(file: &gio::File) -> Result<Vec<u8>> {
+pub(super) async fn read_file(file: &gio::File) -> Result<Vec<u8>> {
     let stream = file
         .read_future(glib::Priority::DEFAULT)
         .await
@@ -292,6 +292,14 @@ async fn read_file(file: &gio::File) -> Result<Vec<u8>> {
         }
         bytes.extend_from_slice(chunk.as_ref());
     }
+}
+
+pub(super) fn prepare_image(
+    name: String,
+    bytes: Vec<u8>,
+    job: &ocr::Job,
+) -> Result<crate::attachments::ImportedAsset> {
+    import::image(name, bytes, job)
 }
 
 fn import_files(
@@ -834,7 +842,6 @@ fn sent_image_widget(
     let button = gtk::Button::new();
     button.add_css_class("flat");
     button.add_css_class("moose-sent-image");
-    button.set_halign(gtk::Align::Center);
     button.set_child(Some(&viewport));
     button.set_cursor_from_name(Some("zoom-in"));
     button.set_tooltip_text(Some(&gettext_f(
@@ -844,6 +851,7 @@ fn sent_image_widget(
     let text_only = asset.text_only;
     let repository = backend.conversation_repository.clone();
     let parent = ui.window.clone();
+    let edit = super::message_actions::edit_image_button(&asset.id);
     let asset = asset.clone();
     let images = assets
         .iter()
@@ -851,9 +859,19 @@ fn sent_image_widget(
         .cloned()
         .collect::<Vec<_>>();
     button.connect_clicked(move |_| library::preview_images(&parent, &repository, &asset, &images));
+    let preview = gtk::Overlay::builder()
+        .child(&button)
+        .halign(gtk::Align::Center)
+        .build();
+    edit.set_halign(gtk::Align::End);
+    edit.set_valign(gtk::Align::End);
+    edit.set_margin_end(6);
+    edit.set_margin_bottom(6);
+    preview.add_overlay(&edit);
+    preview.set_measure_overlay(&edit, true);
     let card = gtk::Box::new(gtk::Orientation::Vertical, 0);
     card.set_valign(gtk::Align::Start);
-    card.append(&button);
+    card.append(&preview);
     if text_only {
         let caption = gtk::Label::new(Some(&gettext("Recognized text")));
         caption.add_css_class("caption");
@@ -863,7 +881,12 @@ fn sent_image_widget(
     Ok(card)
 }
 
-fn append_message_assets(ui: &WindowUi, backend: &Backend, row: &gtk::Box, assets: &[Asset]) {
+pub(super) fn append_message_assets(
+    ui: &WindowUi,
+    backend: &Backend,
+    row: &gtk::Box,
+    assets: &[Asset],
+) {
     let section = gtk::Box::new(gtk::Orientation::Vertical, 8);
     section.add_css_class("moose-sent-attachments");
     let outgoing = row.has_css_class("moose-message-outgoing");
@@ -902,20 +925,14 @@ fn append_message_assets(ui: &WindowUi, backend: &Backend, row: &gtk::Box, asset
         documents.set_halign(alignment);
         section.append(&documents);
     }
-    let mut child = row.first_child();
-    while let Some(widget) = child {
-        child = widget.next_sibling();
-        if let Some(group) = widget
-            .downcast_ref::<adw::Bin>()
-            .and_then(|widget| widget.child())
-            .and_downcast::<gtk::Box>()
-            .filter(|widget| widget.has_css_class("moose-message-user-group"))
-        {
-            group.prepend(&section);
-            return;
-        }
+    if outgoing {
+        let header = row
+            .first_child()
+            .filter(|child| child.has_css_class("moose-message-user"));
+        row.insert_child_after(&section, header.as_ref());
+    } else {
+        row.append(&section);
     }
-    row.append(&section);
 }
 
 pub(super) fn append_stored(
@@ -923,7 +940,7 @@ pub(super) fn append_stored(
     backend: &Backend,
     row: &gtk::Box,
     message: &str,
-) -> Result<()> {
+) -> Result<Vec<Asset>> {
     let assets = backend.conversation_repository.message_assets(message)?;
     if !assets.is_empty() {
         append_message_assets(ui, backend, row, &assets);
@@ -979,7 +996,7 @@ pub(super) fn append_stored(
         )));
         row.append(&expander);
     }
-    Ok(())
+    Ok(assets)
 }
 
 fn toast(ui: &WindowUi, message: &str) {

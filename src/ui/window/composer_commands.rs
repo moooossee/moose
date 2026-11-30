@@ -255,7 +255,7 @@ pub(super) fn bind(ui: &Rc<WindowUi>, backend: &Rc<Backend>) {
 }
 
 fn busy(backend: &Backend) -> Option<&'static str> {
-    if backend.active_generation.borrow().is_some() {
+    if backend.has_generation() {
         Some(gettext_noop(
             "Finish or stop the current response to change tools",
         ))
