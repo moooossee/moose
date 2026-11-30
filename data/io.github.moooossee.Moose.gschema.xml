@@ -9,6 +9,9 @@
       <summary>Selected models</summary>
       <description>The last model selected by the user for each provider.</description>
     </key>
+    <key name="selected-image-models" type="a{ss}">
+      <default>@a{ss} {}</default>
+    </key>
     <key name="selected-chat-folder" type="s">
       <default>''</default>
       <summary>Selected chat folder</summary>
