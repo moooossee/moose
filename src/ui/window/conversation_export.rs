@@ -61,6 +61,8 @@ struct ExportMessage<'a> {
     completed_at: Option<&'a str>,
     #[serde(skip_serializing_if = "Option::is_none")]
     details: Option<&'a crate::storage::MessageDetails>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    image_request: Option<&'a crate::storage::ImageRequest>,
     attachments: &'a [crate::attachments::Asset],
     sources: &'a [crate::attachments::Source],
     documents: &'a [ExportCreatedDocument],
@@ -85,6 +87,7 @@ struct ExportData {
     exported_at: String,
     messages: Vec<Message>,
     details: std::collections::HashMap<String, crate::storage::MessageDetails>,
+    image_requests: std::collections::HashMap<String, crate::storage::ImageRequest>,
     attachments: std::collections::HashMap<String, Vec<crate::attachments::Asset>>,
     sources: std::collections::HashMap<String, Vec<crate::attachments::Source>>,
     assets: std::collections::BTreeMap<String, ExportAsset>,
@@ -92,9 +95,7 @@ struct ExportData {
 }
 
 pub(super) fn show_dialog(ui: &Rc<WindowUi>, backend: &Rc<Backend>, conversation_id: &str) {
-    if backend.active_generation.borrow().is_some()
-        && backend.generation_context.borrow().conversation_id == conversation_id
-    {
+    if backend.is_generating_in(conversation_id) {
         ui.toast_overlay.add_toast(adw::Toast::new(&gettext(
             "Finish the active generation first",
         )));
@@ -197,6 +198,7 @@ fn load_export_data(
         }
     }
     let mut attachments = std::collections::HashMap::new();
+    let mut image_requests = std::collections::HashMap::new();
     let mut sources = std::collections::HashMap::new();
     let mut assets = std::collections::BTreeMap::new();
     let mut documents = std::collections::HashMap::new();
@@ -208,14 +210,25 @@ fn load_export_data(
             .conversation_repository
             .response_sources(&message.id)?;
         if format == ExportFormat::Json {
+            let image_request = backend.conversation_repository.image_request(&message.id)?;
+            let image_source = image_request
+                .as_ref()
+                .and_then(|request| request.source_id.as_ref());
             for id in files
                 .iter()
                 .map(|asset| &asset.id)
                 .chain(references.iter().map(|source| &source.asset_id))
+                .chain(image_source)
             {
                 if !assets.contains_key(id) {
-                    let metadata = backend.conversation_repository.asset(id)?;
-                    let bytes = backend.conversation_repository.asset_bytes(id)?;
+                    let mut metadata = backend.conversation_repository.asset(id)?;
+                    let bytes =
+                        if image_request.is_some() && files.iter().any(|file| file.id == *id) {
+                            backend.conversation_repository.asset_original_bytes(id)?
+                        } else {
+                            backend.conversation_repository.asset_bytes(id)?
+                        };
+                    metadata.byte_size = i64::try_from(bytes.len())?;
                     assets.insert(
                         id.clone(),
                         ExportAsset {
@@ -224,6 +237,9 @@ fn load_export_data(
                         },
                     );
                 }
+            }
+            if let Some(request) = image_request {
+                image_requests.insert(message.id.clone(), request);
             }
         }
         attachments.insert(message.id.clone(), files);
@@ -259,6 +275,7 @@ fn load_export_data(
         exported_at: utc_now(),
         messages,
         details,
+        image_requests,
         attachments,
         sources,
         assets,
@@ -463,6 +480,7 @@ fn json(data: &ExportData) -> Result<String> {
                 created_at: &message.created_at,
                 completed_at: message.completed_at.as_deref(),
                 details: data.details.get(&message.id),
+                image_request: data.image_requests.get(&message.id),
                 attachments: data
                     .attachments
                     .get(&message.id)
