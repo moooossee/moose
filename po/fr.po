@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
 "POT-Creation-Date: 2026-11-26 21:48-0600\n"
-"PO-Revision-Date: 2026-11-28 19:51+0000\n"
+"PO-Revision-Date: 2026-12-01 10:51+0000\n"
 "Last-Translator: \"David D.\" <dadu042@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/moose/moose/fr/>\n"
 "Language: fr\n"
@@ -414,6 +414,12 @@ msgid ""
 "needs a newer Ollama version, Moose offers to update its managed "
 "installation and try the download again."
 msgstr ""
+"Nous avons rangé les écrans de configuration pour les fournisseurs locaux et "
+"cloud. Si quelque chose ne va pas, vous pouvez afficher et copier les "
+"journaux de Moose et d'Ollama depuis Diagnostics, ou copier les détails d’un "
+"téléchargement ou d’une suppression de modèle. Si un modèle a besoin d’une "
+"nouvelle version d’Ollama, Moose propose de mettre à jour son installation "
+"gérée et d’essayer à nouveau le téléchargement."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -421,6 +427,11 @@ msgid ""
 "We also fixed chat bubble sizing. When selecting a long passage, you can "
 "drag toward the edge of the chat to scroll and keep selecting."
 msgstr ""
+"Les tables s’adaptent désormais mieux aux tchats et disposent d’un bouton "
+"pour les copier en tant que Markdown. Nous avons également corrigé le "
+"dimensionnement des bulles de chat. Lors de la sélection d’un long passage, "
+"vous pouvez faire glisser vers le bord du tchat pour faire défiler et "
+"continuer à sélectionner."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -429,6 +440,11 @@ msgid ""
 "IDs containing spaces now work with compatible cloud providers and custom "
 "connections."
 msgstr ""
+"Connectez-vous à NVIDIA NIM et Cloudflare Workers AI, avec découverte de "
+"modèles, réponses en streaming, raisonnement et prise en charge d’images sur "
+"les modèles compatibles. Les ID de modèle contenant des espaces fonctionnent "
+"désormais avec des fournisseurs cloud compatibles et des connexions "
+"personnalisées."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -436,6 +452,11 @@ msgid ""
 "arrive, with scrolling that lets you review earlier content. Chat messages "
 "now size correctly, and completed responses remain visible if saving fails."
 msgstr ""
+"Sélectionnez le texte de manière plus fiable et lisez les messages, le code "
+"et les formules à mesure que les réponses arrivent, avec un défilement qui "
+"vous permet de revoir le contenu précédent. Les messages de tchat sont "
+"désormais correctement dimensionnés et les réponses terminées restent "
+"visibles si l’enregistrement échoue."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -853,6 +874,8 @@ msgstr "L’extraction de texte s’est arrêtée de manière inattendue"
 #: src/attachments/ocr.rs
 msgid "Some text detected in embedded images could not be added safely"
 msgstr ""
+"Certains textes détectés dans des images incorporées n’ont pas pu être "
+"ajoutés en toute sécurité"
 
 #: src/attachments/ocr.rs src/ui/window/attachments/recognition.rs
 msgid "This region is unavailable"
@@ -1572,7 +1595,7 @@ msgstr "Aucun(e)"
 
 #: src/i18n.rs
 msgid "Minimal"
-msgstr ""
+msgstr "Minimal"
 
 #: src/i18n.rs
 msgid "Low"
@@ -2191,7 +2214,7 @@ msgstr ""
 
 #: src/providers/credentials.rs
 msgid "Moose · Brave Search API key"
-msgstr ""
+msgstr "Moose · Clé d'API Brave Search"
 
 #: src/providers/custom.rs
 msgid "OpenAI Chat Completions"
@@ -2211,7 +2234,7 @@ msgstr "Google Gemini"
 
 #: src/providers/custom.rs
 msgid "Enter a valid API key header name."
-msgstr ""
+msgstr "Saisissez un nom d’en-tête valide de clé d'API."
 
 #: src/providers/custom.rs
 msgid "This header cannot be used for an API key."
@@ -2392,7 +2415,7 @@ msgstr ""
 
 #: src/tools/calculator.rs
 msgid "Provide an object with an expression string."
-msgstr ""
+msgstr "Fournissez un objet avec une chaîne d’expression."
 
 #: src/tools/calculator.rs
 msgid "Provide only the expression argument."
@@ -2932,7 +2955,7 @@ msgstr "Préférences …"
 #: src/ui/window/attachments/language_manager.rs
 #: src/ui/window/attachments/library.rs
 msgid "Open Text Recognition preferences"
-msgstr ""
+msgstr "Préférences reconnaissance de texte ouvert"
 
 #: src/ui/window/attachments/language_manager.rs
 msgid "Text Recognition"
@@ -3907,7 +3930,7 @@ msgstr "Gérer les autorisations de recherche et Web pour tous les tchats."
 
 #: src/ui/window/chat_settings.rs
 msgid "System Prompt"
-msgstr ""
+msgstr "Invite du système"
 
 #: src/ui/window/chat_settings.rs
 msgid "Instructions sent with every message in this chat."
@@ -3931,7 +3954,7 @@ msgstr ""
 
 #: src/ui/window/chat_settings.rs
 msgid "Probability-based token selection"
-msgstr ""
+msgstr "Sélection de jetons basée sur probabilité"
 
 #: src/ui/window/chat_settings.rs
 msgid "Top K"
@@ -4601,7 +4624,7 @@ msgstr ""
 
 #: src/ui/window/cloud_setup.rs
 msgid "{arg1} API Key"
-msgstr ""
+msgstr "{arg1} clé d'API"
 
 #: src/ui/window/cloud_setup.rs
 msgid ""
@@ -4801,7 +4824,7 @@ msgstr "Avertissement de la fenêtre de contexte"
 
 #: src/ui/window/context_usage.rs
 msgid "{tokens} tokens"
-msgstr ""
+msgstr "{tokens} jetons"
 
 #: src/ui/window/context_usage.rs
 msgid "Default"
@@ -4813,11 +4836,11 @@ msgstr "La fenêtre de contexte n’a pas pu être enregistrée : {error}"
 
 #: src/ui/window/context_usage.rs
 msgid "{used} of {capacity} tokens"
-msgstr ""
+msgstr "{used} sur {capacity} jetons"
 
 #: src/ui/window/context_usage.rs
 msgid "{used} tokens"
-msgstr ""
+msgstr "{used} jetons"
 
 #: src/ui/window/context_usage.rs
 msgid "Estimated context included in your next message."
@@ -5822,7 +5845,7 @@ msgstr "Une mise à jour d’Ollama est disponible"
 
 #: src/ui/window/managed_runtime.rs
 msgid "Review"
-msgstr ""
+msgstr "Examiner"
 
 #: src/ui/window/managed_runtime.rs
 msgid "Your local AI engine, managed by Moose."
@@ -7391,7 +7414,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Small code model."
-msgstr "Petit modèle de programmation."
+msgstr "Petit modèle de programme."
 
 #: src/ui/window/model_manager.rs
 msgid "Recommended local coding model."
@@ -7476,6 +7499,8 @@ msgstr ""
 #: src/ui/window/model_manager.rs
 msgid "Coding-focused model for systems with more available memory."
 msgstr ""
+"Modèle axé sur la programmation pour les systèmes avec plus de mémoire "
+"disponible."
 
 #: src/ui/window/model_manager.rs
 msgid "Popular coding model family"
@@ -7489,11 +7514,11 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Balanced local code model."
-msgstr ""
+msgstr "Modèle local équilibré de programmation."
 
 #: src/ui/window/model_manager.rs
 msgid "Large code model."
-msgstr ""
+msgstr "Grand modèle de programmation."
 
 #: src/ui/window/model_manager.rs
 msgid "Popular open code model family"
@@ -7511,11 +7536,11 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Larger code model."
-msgstr ""
+msgstr "Modèle plus large de programmation."
 
 #: src/ui/window/model_manager.rs
 msgid "Google code models in compact sizes"
-msgstr ""
+msgstr "Modèles de code Google en tailles compactes"
 
 #: src/ui/window/model_manager.rs
 msgid ""
@@ -7525,7 +7550,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Small code completion model."
-msgstr ""
+msgstr "Petit modèle de complétion de code."
 
 #: src/ui/window/model_manager.rs
 msgid "Recommended CodeGemma local tag."
@@ -7533,21 +7558,23 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Code-focused Llama family"
-msgstr ""
+msgstr "Famille Llama axée sur la programmation"
 
 #: src/ui/window/model_manager.rs
 msgid ""
 "Established coding models for code generation and explanation. Useful as a "
 "fallback coding family."
 msgstr ""
+"Modèles de programmation établis destinés à la génération et l’explication "
+"du code. Utile en tant que famille de programmation de remplacement."
 
 #: src/ui/window/model_manager.rs
 msgid "Small coding model."
-msgstr ""
+msgstr "Petit modèle de programmation."
 
 #: src/ui/window/model_manager.rs
 msgid "Medium coding model."
-msgstr ""
+msgstr "Moyen modèle de programmation."
 
 #: src/ui/window/model_manager.rs
 msgid "Vision-capable Llama models"
@@ -7593,11 +7620,11 @@ msgstr "Modèles compact capables de vision."
 
 #: src/ui/window/model_manager.rs
 msgid "Balanced vision-language model."
-msgstr ""
+msgstr "Modèle équilibré entre vision-langage."
 
 #: src/ui/window/model_manager.rs
 msgid "Larger mixture-of-experts vision model."
-msgstr ""
+msgstr "Modèle de vision plus large basé sur un mélange d’experts."
 
 #: src/ui/window/model_manager.rs
 msgid "Popular Qwen vision-language model family"
@@ -7611,19 +7638,19 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Small vision-language model."
-msgstr ""
+msgstr "Petit modèle langage-vision."
 
 #: src/ui/window/model_manager.rs
 msgid "Recommended local vision-language model."
-msgstr ""
+msgstr "Modèle de langage recommandé vision-langage."
 
 #: src/ui/window/model_manager.rs
 msgid "Large vision-language model."
-msgstr ""
+msgstr "Grand modèle langage-vision."
 
 #: src/ui/window/model_manager.rs
 msgid "Classic high-pull vision-language model"
-msgstr ""
+msgstr "Modèle classique de langage-vision à forte attraction"
 
 #: src/ui/window/model_manager.rs
 msgid ""
@@ -7636,7 +7663,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Small LLaVA vision model."
-msgstr ""
+msgstr "Petit modèle de vision de LLaVA."
 
 #: src/ui/window/model_manager.rs
 msgid "Medium LLaVA vision model."
