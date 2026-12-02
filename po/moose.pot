@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
-"POT-Creation-Date: 2026-12-01 23:07-0600\n"
+"POT-Creation-Date: 2026-12-02 00:27-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5601,6 +5601,10 @@ msgstr ""
 
 #: src/ui/window/header.rs
 msgid "Source Code"
+msgstr ""
+
+#: src/ui/window/header.rs
+msgid "Help Translate"
 msgstr ""
 
 #: src/ui/window/header.rs
