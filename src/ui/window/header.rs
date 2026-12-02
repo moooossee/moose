@@ -186,6 +186,10 @@ pub(super) fn bind_actions(ui: &Rc<WindowUi>, backend: &Rc<Backend>) {
                         .license_type(gtk::License::Gpl30)
                         .build();
                     dialog.add_link(&gettext("Source Code"), env!("CARGO_PKG_REPOSITORY"));
+                    dialog.add_link(
+                        &gettext("Help Translate"),
+                        "https://hosted.weblate.org/projects/moose/moose/",
+                    );
                     dialog.present(Some(&ui.window));
                 }
                 _ => {
