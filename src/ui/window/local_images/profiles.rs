@@ -4,14 +4,23 @@ use std::{
 };
 
 use adw::prelude::*;
+use gtk::glib;
 
 use crate::{
     i18n::{gettext, gettext_f, ngettext_f},
-    local_images::{ImageProfile, Model, Options, recipe_for},
+    local_images::{Engine, ImageProfile, Model, Operation, Options, recipe_for},
     storage::ImageRequest,
 };
 
-use super::{image_page, navigation_row};
+use super::{Backend, image_page, navigation_row};
+
+#[derive(Clone, Copy)]
+enum DeviceStatus {
+    Checking,
+    GpuAvailable,
+    NoGpu,
+    Unverified,
+}
 
 pub(super) struct Controls {
     pub profile: adw::ComboRow,
@@ -27,6 +36,8 @@ pub(super) struct Controls {
     custom_guidance: adw::ExpanderRow,
     fixed_seed: adw::ExpanderRow,
     cpu: adw::SwitchRow,
+    device_status: Cell<Option<DeviceStatus>>,
+    device_probe: RefCell<Option<(Engine, Operation)>>,
     profiles: RefCell<Vec<ImageProfile>>,
     current_model: RefCell<Option<String>>,
     saved_model: RefCell<Option<String>>,
@@ -153,6 +164,8 @@ impl Controls {
             custom_guidance,
             fixed_seed,
             cpu,
+            device_status: Cell::new(None),
+            device_probe: RefCell::new(None),
             profiles: RefCell::new(Vec::new()),
             current_model: RefCell::new(None),
             saved_model: RefCell::new(previous.map(|request| request.model_id.clone())),
@@ -206,8 +219,48 @@ impl Controls {
             let sync = sync.clone();
             row.connect_enable_expansion_notify(move |_| sync());
         }
+        let weak = Rc::downgrade(&controls);
+        controls.cpu.connect_active_notify(move |_| {
+            if let Some(controls) = weak.upgrade() {
+                controls.sync_summary(&controls.options());
+            }
+        });
         controls.sync_profile();
         controls
+    }
+
+    pub(super) fn check_processing(self: &Rc<Self>, backend: &Backend, engine: Option<Engine>) {
+        let mut probe = self.device_probe.borrow_mut();
+        if probe.as_ref().map(|(engine, _)| engine) == engine.as_ref() {
+            return;
+        }
+        if let Some((_, operation)) = probe.take() {
+            operation.cancel();
+        }
+        self.device_status
+            .set(engine.as_ref().map(|_| DeviceStatus::Checking));
+        self.sync_summary(&self.options());
+        let Some(engine) = engine else { return };
+        let operation = Operation::default();
+        *probe = Some((engine.clone(), operation.clone()));
+
+        let cache = backend.paths.cache_dir().join("image-work");
+        let work = operation.clone();
+        let task = backend
+            .runtime
+            .spawn_blocking(move || engine.gpu_available(&cache, &work));
+        let weak = Rc::downgrade(self);
+        glib::spawn_future_local(async move {
+            let status = match task.await {
+                Ok(Ok(Some(true))) => DeviceStatus::GpuAvailable,
+                Ok(Ok(Some(false))) => DeviceStatus::NoGpu,
+                _ => DeviceStatus::Unverified,
+            };
+            if let Some(controls) = weak.upgrade().filter(|_| !operation.is_cancelled()) {
+                controls.device_status.set(Some(status));
+                controls.sync_summary(&controls.options());
+            }
+        });
     }
 
     pub(super) fn set_model(&self, model: Option<&Model>) {
@@ -296,18 +349,7 @@ impl Controls {
             return;
         }
         let options = self.options();
-        let size = format!("{} × {} px", options.width, options.height);
-        let summary = if let Some(steps) = options.steps {
-            ngettext_f(
-                "{size} · {steps} step",
-                "{size} · {steps} steps",
-                steps,
-                &[("size", &size), ("steps", &steps.to_string())],
-            )
-        } else {
-            size
-        };
-        self.settings.set_subtitle(&summary);
+        self.sync_summary(&options);
         let index = {
             let profiles = self.profiles.borrow();
             if profiles.is_empty() {
@@ -321,6 +363,45 @@ impl Controls {
         self.updating.set(true);
         self.profile.set_selected(index as u32);
         self.updating.set(false);
+    }
+
+    fn sync_summary(&self, options: &Options) {
+        let size = format!("{} × {} px", options.width, options.height);
+        let mut summary = if let Some(steps) = options.steps {
+            ngettext_f(
+                "{size} · {steps} step",
+                "{size} · {steps} steps",
+                steps,
+                &[("size", &size), ("steps", &steps.to_string())],
+            )
+        } else {
+            size
+        };
+        if let Some(status) = self.device_status.get() {
+            let device = if options.cpu {
+                gettext("CPU selected")
+            } else {
+                match status {
+                    DeviceStatus::Checking => gettext("Checking GPU…"),
+                    DeviceStatus::GpuAvailable => gettext("GPU available"),
+                    DeviceStatus::NoGpu => gettext("No GPU detected"),
+                    DeviceStatus::Unverified => gettext("Device unverified"),
+                }
+            };
+            summary = gettext_f(
+                "{summary} · {device}",
+                &[("summary", &summary), ("device", &device)],
+            );
+        }
+        self.settings.set_subtitle(&summary);
+    }
+}
+
+impl Drop for Controls {
+    fn drop(&mut self) {
+        if let Some((_, probe)) = self.device_probe.get_mut().take() {
+            probe.cancel();
+        }
     }
 }
 

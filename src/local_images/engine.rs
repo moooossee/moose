@@ -30,6 +30,7 @@ fn main() {
 }
 "#;
 
+#[derive(Clone, Eq, PartialEq)]
 pub(crate) struct Engine {
     binary: PathBuf,
     managed: bool,
@@ -80,8 +81,35 @@ impl Engine {
         let directory = path
             .parent()
             .ok_or_else(|| error(gettext("Invalid image engine path.")))?;
+        engine.list_devices(directory, operation)?;
+        Ok(())
+    }
+
+    pub(crate) fn gpu_available(
+        &self,
+        cache: &Path,
+        operation: &Operation,
+    ) -> Result<Option<bool>> {
+        operation.check()?;
+        let work = Work::new(cache)?;
+        let devices = self.list_devices(&work.0, operation)?;
+        let mut unverified = false;
+        for (name, description) in devices.lines().filter_map(|line| line.split_once('\t')) {
+            if gpu_backend(name) {
+                if !software_gpu(description) {
+                    return Ok(Some(true));
+                }
+            } else if name != "CPU" {
+                unverified = true;
+            }
+        }
+        Ok((!unverified).then_some(false))
+    }
+
+    fn list_devices(&self, directory: &Path, operation: &Operation) -> Result<String> {
+        operation.check()?;
         let output = directory.join(".devices");
-        let mut command = engine.command();
+        let mut command = self.command();
         command
             .current_dir(directory)
             .arg("--list-devices")
@@ -92,7 +120,6 @@ impl Engine {
                 "The image engine could not run in this installation of Moose.",
             ))
         };
-        operation.check()?;
         let mut child = command.spawn().map_err(|_| unavailable())?;
         drop(command);
         let started = Instant::now();
@@ -122,7 +149,7 @@ impl Engine {
         if !status.success() || !devices.lines().any(|line| line.contains('\t')) {
             return Err(unavailable());
         }
-        Ok(())
+        Ok(devices)
     }
 
     fn command(&self) -> Command {
@@ -365,6 +392,20 @@ fn wait_for_process(child: &mut Child, operation: &Operation) -> std::io::Result
 
 pub(super) fn executable(path: &Path) -> bool {
     fs::metadata(path).is_ok_and(|meta| meta.is_file() && meta.permissions().mode() & 0o111 != 0)
+}
+
+fn gpu_backend(name: &str) -> bool {
+    matches!(
+        name.trim_end_matches(|character: char| character.is_ascii_digit()),
+        "Vulkan" | "CUDA" | "ROCm" | "HIP" | "Metal" | "MUSA"
+    )
+}
+
+fn software_gpu(description: &str) -> bool {
+    let description = description.to_ascii_lowercase();
+    ["llvmpipe", "lavapipe", "swiftshader", "software rasterizer"]
+        .into_iter()
+        .any(|driver| description.contains(driver))
 }
 
 fn sampling_steps(line: &str) -> Option<(u32, u32)> {

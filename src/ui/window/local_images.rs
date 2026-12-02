@@ -416,6 +416,7 @@ fn show_generator(
     let sync_models = {
         let model = model.downgrade();
         let backend = Rc::downgrade(backend);
+        let controls = Rc::downgrade(&image_settings);
         let models = Rc::clone(&models);
         let source = Rc::clone(&source);
         let engine_ready = Rc::clone(&engine_ready);
@@ -444,7 +445,11 @@ fn show_generator(
                 (remembered.as_deref(), current.as_deref())
             };
             let data = backend.paths.data_dir();
-            engine_ready.set(Engine::find(data).is_some());
+            let engine = Engine::find(data);
+            engine_ready.set(engine.is_some());
+            if let Some(controls) = controls.upgrade() {
+                controls.check_processing(&backend, engine);
+            }
             let catalog = Catalog::new(data);
             let available = catalog.list().unwrap_or_else(|error| {
                 if let Some(toasts) = toasts.upgrade() {
