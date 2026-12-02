@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
-"POT-Creation-Date: 2026-11-26 21:48-0600\n"
+"POT-Creation-Date: 2026-12-01 23:07-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1344,6 +1344,330 @@ msgstr ""
 msgid "Extra High"
 msgstr ""
 
+#: src/local_images/catalog.rs
+msgid "Recommended"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Fast Preview"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "More Detail"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Portrait"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Landscape"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Compact Models"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "General-Purpose Models"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Illustration"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Photography and Design"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Editing with Instructions"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Quick square drafts in one step at 512 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Everyday images and variations at 512 px with a small download"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Everyday images and variations at 1024 px with a compact SDXL model"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Quick full-size images and realistic scenes in eight steps"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "General-purpose artwork and image variations at 1024 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Detailed prompts with several subjects or specific compositions"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Anime-style illustrations and character art"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Quick anime illustrations with a consistent default style"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Anime and stylized art with a smaller download"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Photorealistic portraits, product photos and natural lighting"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Quick drafts for posters and infographics with text"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Posters, covers and layouts with text inside the image"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Quick edits to colors, subjects and backgrounds in a reference image"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Detailed prompts for replacing objects or changing text in an image"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid ""
+"Transparent backgrounds and reference-image edits for research or evaluation"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "General-purpose model for a first test"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Compact 512 px model for generation and editing"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Generation and editing at 512 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Generation and editing at 768 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Updated 512 px model for generation and editing"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Updated 768 px model for generation and editing"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Single-step generation at 512 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Original CompVis checkpoint for generation and editing"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Fast generation in a few steps"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Smaller SDXL model for generation and editing"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Compact model for generation at 1024 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Detailed generation at 1024 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Fast generation at 1024 px"
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid "Install the local image engine in Image Models."
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid "The managed image engine is unavailable for this architecture."
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid "Install stable-diffusion.cpp with sd-cli available on this system."
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid "Invalid image engine path."
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid "The image engine could not run in this installation of Moose."
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid "Enter a shorter image prompt."
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid "This model cannot edit images."
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid ""
+"The image engine could not finish. Check the model files and try a smaller "
+"image or CPU."
+msgstr ""
+
+#: src/local_images/engine.rs
+#, rust-format
+msgid "The image engine could not finish. {reason}"
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid "The image engine returned an invalid or oversized image."
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid "The image engine could not increase the resolution."
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid "There was not enough memory for this model and image size."
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid "This version of the image engine is incompatible."
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid "One or more model components could not be loaded."
+msgstr ""
+
+#: src/local_images/install.rs
+msgid "GitHub could not check for image engine updates."
+msgstr ""
+
+#: src/local_images/install.rs
+msgid "The installed image engine version has changed."
+msgstr ""
+
+#: src/local_images/install.rs src/ui/window/local_images/managed_engine.rs
+msgid "Image engine installation was interrupted."
+msgstr ""
+
+#: src/local_images/install.rs
+msgid "GitHub could not provide the image engine package."
+msgstr ""
+
+#: src/local_images/install.rs
+msgid "An image engine installation is already in progress."
+msgstr ""
+
+#: src/local_images/install.rs
+msgid "The image engine package failed verification."
+msgstr ""
+
+#: src/local_images/models.rs
+msgid "This image model is damaged."
+msgstr ""
+
+#: src/local_images/models.rs
+msgid "A file is missing from this image model."
+msgstr ""
+
+#: src/local_images/models.rs
+msgid "Invalid image model."
+msgstr ""
+
+#: src/local_images/models.rs
+msgid "A model file has changed size."
+msgstr ""
+
+#: src/local_images/models.rs
+msgid "A model file is incomplete."
+msgstr ""
+
+#: src/local_images/models.rs
+msgid "A downloaded model file failed its integrity check."
+msgstr ""
+
+#: src/local_images/models.rs
+msgid "The model file is no longer available."
+msgstr ""
+
+#: src/local_images/models.rs
+msgid "The model file could not be downloaded."
+msgstr ""
+
+#: src/local_images/models.rs
+msgid "Unsupported weights format."
+msgstr ""
+
+#: src/local_images/models.rs
+msgid "A file does not contain the expected model weights."
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "Operation cancelled."
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "Checkpoint"
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "Diffusion Model"
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "VAE"
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "CLIP-L"
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "CLIP-G"
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "T5-XXL"
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "Text Encoder"
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "Vision Encoder"
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "Check the image generation settings."
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "The image storage location is invalid."
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "There is not enough free disk space for this installation."
+msgstr ""
+
 #: src/logging.rs
 #, rust-format
 msgid "Could not write Moose log: {error}"
@@ -2085,6 +2409,14 @@ msgstr ""
 msgid "The generated document is empty or exceeds the size limit."
 msgstr ""
 
+#: src/storage/image_repository.rs
+msgid "Choose an image to edit."
+msgstr ""
+
+#: src/storage/image_repository.rs
+msgid "Image generated."
+msgstr ""
+
 #: src/storage/migrations.rs
 msgid "Database migration would break existing references"
 msgstr ""
@@ -2636,7 +2968,9 @@ msgid "Search…"
 msgstr ""
 
 #: src/ui/window/attachments/language_manager.rs
-#: src/ui/window/managed_runtime.rs src/ui/window/model_manager.rs
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs src/ui/window/managed_runtime.rs
+#: src/ui/window/model_manager.rs
 msgid "Installed"
 msgstr ""
 
@@ -2700,6 +3034,7 @@ msgid "No Matching Models"
 msgstr ""
 
 #: src/ui/window/attachments/language_manager.rs
+#: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/managed_runtime.rs
 msgid "Not installed"
 msgstr ""
@@ -2727,7 +3062,7 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
-#: src/ui/window/attachments/language_manager.rs
+#: src/ui/window/attachments/language_manager.rs src/ui/window/local_images.rs
 msgid "Optional"
 msgstr ""
 
@@ -2865,7 +3200,7 @@ msgid "Library"
 msgstr ""
 
 #: src/ui/window/attachments/library.rs src/ui/window/custom_provider.rs
-#: src/ui/window/model_manager.rs
+#: src/ui/window/local_images.rs src/ui/window/model_manager.rs
 msgid "Images"
 msgstr ""
 
@@ -3082,6 +3417,10 @@ msgstr ""
 msgid "Attach to Current Chat"
 msgstr ""
 
+#: src/ui/window/attachments/library_actions.rs src/ui/window/local_images.rs
+msgid "Edit Image"
+msgstr ""
+
 #: src/ui/window/attachments/library_actions.rs
 #: src/ui/window/attachments/recognition.rs
 msgid "Recognize Text…"
@@ -3145,14 +3484,19 @@ msgstr ""
 #: src/ui/window/attachments/recognition.rs src/ui/window/chat_settings.rs
 #: src/ui/window/cloud_setup.rs src/ui/window/conversation_export.rs
 #: src/ui/window/conversation_list.rs src/ui/window/document_creation.rs
-#: src/ui/window/folders/dialogs.rs src/ui/window/managed_runtime.rs
-#: src/ui/window/message_actions.rs src/ui/window/model_actions.rs
-#: src/ui/window/model_download.rs src/ui/window/privacy.rs
-#: src/ui/window/provider_controls.rs src/ui/window/web_tools.rs
+#: src/ui/window/folders/dialogs.rs
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs src/ui/window/local_images/upscale.rs
+#: src/ui/window/managed_runtime.rs src/ui/window/message_actions.rs
+#: src/ui/window/model_actions.rs src/ui/window/model_download.rs
+#: src/ui/window/privacy.rs src/ui/window/provider_controls.rs
+#: src/ui/window/web_tools.rs
 msgid "Cancel"
 msgstr ""
 
 #: src/ui/window/attachments/library_actions.rs
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs
 msgid "Remove"
 msgstr ""
 
@@ -3489,7 +3833,7 @@ msgstr ""
 msgid "Conversation"
 msgstr ""
 
-#: src/ui/window/chat_settings.rs
+#: src/ui/window/chat_settings.rs src/ui/window/local_images/profiles.rs
 msgid "Profile"
 msgstr ""
 
@@ -3592,7 +3936,7 @@ msgstr ""
 msgid "Maximum token choices per step"
 msgstr ""
 
-#: src/ui/window/chat_settings.rs
+#: src/ui/window/chat_settings.rs src/ui/window/local_images/profiles.rs
 msgid "Seed"
 msgstr ""
 
@@ -3874,6 +4218,10 @@ msgstr ""
 msgid "Create a document, spreadsheet, or presentation"
 msgstr ""
 
+#: src/ui/window/chat_view.rs src/ui/window/local_images.rs
+msgid "Create Image"
+msgstr ""
+
 #: src/ui/window/chat_view.rs
 msgid "Ask about your files…"
 msgstr ""
@@ -3896,6 +4244,11 @@ msgstr ""
 
 #: src/ui/window/chat_view.rs
 msgid "Use the model’s default reasoning behavior"
+msgstr ""
+
+#: src/ui/window/chat_view.rs src/ui/window/conversation_export.rs
+#: src/ui/window/privacy.rs
+msgid "Assistant"
 msgstr ""
 
 #: src/ui/window/chat_view.rs
@@ -3953,6 +4306,11 @@ msgid "View source text"
 msgstr ""
 
 #: src/ui/window/chat_view.rs
+#, rust-format
+msgid "{duration}s"
+msgstr ""
+
+#: src/ui/window/chat_view.rs
 msgid "%B %-d, %-I:%M %p"
 msgstr ""
 
@@ -3964,11 +4322,6 @@ msgstr ""
 #: src/ui/window/chat_view.rs src/ui/window/conversation_export.rs
 #: src/ui/window/privacy.rs
 msgid "You"
-msgstr ""
-
-#: src/ui/window/chat_view.rs src/ui/window/conversation_export.rs
-#: src/ui/window/privacy.rs
-msgid "Assistant"
 msgstr ""
 
 #: src/ui/window/chat_view.rs src/ui/window/conversation_export.rs
@@ -5156,7 +5509,19 @@ msgid "Folders could not be updated: {error}"
 msgstr ""
 
 #: src/ui/window/generation.rs
+msgid "Stop Image Generation"
+msgstr ""
+
+#: src/ui/window/generation.rs
 msgid "Stop Background Response"
+msgstr ""
+
+#: src/ui/window/generation.rs
+msgid "An image is being generated in another chat"
+msgstr ""
+
+#: src/ui/window/generation.rs src/ui/window.rs
+msgid "A response is being generated in another chat"
 msgstr ""
 
 #: src/ui/window/generation.rs
@@ -5244,6 +5609,651 @@ msgstr ""
 
 #: src/ui/window/header.rs
 msgid "Main Menu"
+msgstr ""
+
+#: src/ui/window/local_images.rs src/ui/window/local_images/models.rs
+#: src/ui/window/model_manager.rs
+msgid "Image Models"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Finish or stop the current generation first."
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Generate"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Prompt"
+msgstr ""
+
+#: src/ui/window/local_images.rs src/ui/window/model_manager/requirements.rs
+msgid "Model"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Reference Image"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Remove Reference Image"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Replace…"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Add Image…"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Edit"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Describe what should change…"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Describe the image you want to create…"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Install the local image engine to continue."
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Download a model that can edit images."
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Download a model to create images."
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Get Models"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Set Up"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "The image prompt is too long."
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Choose Reference Image"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "The reference image could not be read."
+msgstr ""
+
+#: src/ui/window/local_images.rs src/ui/window/local_images/models.rs
+#: src/ui/window/local_images/upscale.rs
+msgid "Finish the active operation first."
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Enter an image prompt."
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "This model does not support the selected operation."
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "The image engine stopped unexpectedly."
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Image ready"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Choose a PNG, JPEG, or WebP image."
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Editing Image…"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Generating Image…"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Image Generation Cancelled"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Image Generation Failed"
+msgstr ""
+
+#: src/ui/window/local_images.rs src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs src/ui/window/local_images/upscale.rs
+msgid "Cancelling…"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Finishing Image…"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Save Image"
+msgstr ""
+
+#: src/ui/window/local_images.rs src/ui/window/local_images/upscale.rs
+msgid "Image saved"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Your local AI engine, managed by Moose."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Your image models and chats are kept."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Managed Stable Diffusion"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Repair Installation"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Remove Engine…"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "System installation"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Unavailable"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Update Stable Diffusion"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Repair Stable Diffusion"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Install Stable Diffusion"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+#, rust-format
+msgid "Reinstall {repair_version} and keep your data"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Update available"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs
+msgid "Repair required"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs
+msgid "Using the system installation"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Reinstall Stable Diffusion?"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Update Stable Diffusion?"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Install Stable Diffusion?"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#, rust-format
+msgid ""
+"Download {version} from GitHub ({download_size}). The engine uses "
+"{installed_size} once installed."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#, rust-format
+msgid "Download {version} from GitHub ({download_size})."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs
+msgid "Download and Install"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Check for Updates"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Checking for Updates…"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Checking for updates"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "The update check was interrupted."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+#, rust-format
+msgid "Last checked: {timestamp}"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "No compatible release found"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "The engine package already available in Moose can still be used."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Up to date"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Update check failed"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs
+msgid "Connecting…"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Installing Stable Diffusion"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs src/ui/window/model_manager.rs
+#, rust-format
+msgid "Downloading · {arg1} of {arg2}"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Preparing the image engine…"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Checking device compatibility…"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs src/ui/window/model_manager.rs
+msgid "Ready to use"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Stable Diffusion is ready. Your image models are kept."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs src/ui/window/managed_runtime.rs
+msgid "Installation cancelled"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Installation failed"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Remove Local Image Engine?"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid ""
+"Remove the downloaded engine from this device? Installed image models will "
+"be kept."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Removing Stable Diffusion"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Image engine removal was interrupted."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Your image models are kept."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Removal failed"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Installed Models"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Browse Editing Models"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Browse Models"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "No Models Installed"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Download a model that can edit images on this device."
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Download a model to generate images on this device."
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Local Image Engine"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Image Tools"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Increases image resolution"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+#, rust-format
+msgid "Version {version}"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Installation required to create images"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs src/ui/window/model_manager.rs
+msgid "Use"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Generates images"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Generates images and creates variations"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Generates images and edits with instructions"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Edits images"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "About This Model"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Recommended For"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Capabilities"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Model Card and License"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Installed Size"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Model Files"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Remove Model…"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs src/ui/window/model_manager.rs
+msgid "Download Size"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Download…"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Enlarges existing images by four times per side"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Remove Upscaler…"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Remove Real-ESRGAN?"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Remove the downloaded upscaler files from this device?"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Upscaler removed"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Remove Image Model?"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+#, rust-format
+msgid "Remove the downloaded files for {model} from this device?"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Model removal was interrupted."
+msgstr ""
+
+#: src/ui/window/local_images/models.rs src/ui/window/model_manager.rs
+msgid "Model removed"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+#, rust-format
+msgid "Download {model}?"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+#, rust-format
+msgid ""
+"This model requires a {size} download and will be stored on this device."
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+#, rust-format
+msgid "Downloading {model}"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Installation was interrupted."
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Model installed"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Image Settings"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Image Size"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Width"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Height"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Pixels"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Sampling"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Steps"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Custom Steps"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Use the engine’s default when turned off"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Guidance"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Custom Guidance"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Control how closely the result follows the prompt"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Fixed Seed"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Use the same starting noise for repeatable results"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Processing"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Use CPU"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Use when the graphics card cannot load the model"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Custom"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+#, rust-format
+msgid "{steps} steps required by this model"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+#, rust-format
+msgid "{size} · {steps} step"
+msgid_plural "{size} · {steps} steps"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "CPU selected"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Checking GPU…"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "GPU available"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "No GPU detected"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Device unverified"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+#, rust-format
+msgid "{summary} · {device}"
+msgstr ""
+
+#: src/ui/window/local_images/upscale.rs
+#, rust-format
+msgid "Download {size} to increase the resolution of images on this device."
+msgstr ""
+
+#: src/ui/window/local_images/upscale.rs
+msgid "Download Real-ESRGAN?"
+msgstr ""
+
+#: src/ui/window/local_images/upscale.rs
+msgid "Download and Upscale"
+msgstr ""
+
+#: src/ui/window/local_images/upscale.rs
+msgid "Upscaling was interrupted."
+msgstr ""
+
+#: src/ui/window/local_images/upscale.rs
+msgid "Increase Resolution"
+msgstr ""
+
+#: src/ui/window/local_images/upscale.rs
+msgid "Downloading Real-ESRGAN…"
+msgstr ""
+
+#: src/ui/window/local_images/upscale.rs
+msgid "Increasing image resolution…"
+msgstr ""
+
+#: src/ui/window/local_images/upscale.rs
+msgid "Save Upscaled Image"
 msgstr ""
 
 #: src/ui/window/managed_install.rs
@@ -5363,18 +6373,6 @@ msgid "Ollama start failed"
 msgstr ""
 
 #: src/ui/window/managed_runtime.rs
-msgid "An Ollama update is available"
-msgstr ""
-
-#: src/ui/window/managed_runtime.rs
-msgid "Review"
-msgstr ""
-
-#: src/ui/window/managed_runtime.rs
-msgid "Your local AI engine, managed by Moose."
-msgstr ""
-
-#: src/ui/window/managed_runtime.rs
 msgid "Installed Version"
 msgstr ""
 
@@ -5383,12 +6381,16 @@ msgid "Available Version"
 msgstr ""
 
 #: src/ui/window/managed_runtime.rs
-#, rust-format
-msgid "Official stable release. Included with Moose: {arg1}."
+msgid "An Ollama update is available"
 msgstr ""
 
 #: src/ui/window/managed_runtime.rs
-msgid "Update Ollama"
+msgid "Review"
+msgstr ""
+
+#: src/ui/window/managed_runtime.rs
+#, rust-format
+msgid "Official stable release. Included with Moose: {arg1}."
 msgstr ""
 
 #: src/ui/window/managed_runtime.rs
@@ -5396,15 +6398,7 @@ msgid "Your models, chats, and connections are kept."
 msgstr ""
 
 #: src/ui/window/managed_runtime.rs
-msgid "Check for Updates"
-msgstr ""
-
-#: src/ui/window/managed_runtime.rs
 msgid "Add Managed Connection"
-msgstr ""
-
-#: src/ui/window/managed_runtime.rs
-msgid "Repair Installation"
 msgstr ""
 
 #: src/ui/window/managed_runtime.rs
@@ -5417,12 +6411,11 @@ msgid "Last checked: {date} at {time} UTC"
 msgstr ""
 
 #: src/ui/window/managed_runtime.rs
-#, rust-format
-msgid "Last checked: {timestamp}"
+msgid "Unknown version"
 msgstr ""
 
 #: src/ui/window/managed_runtime.rs
-msgid "Unknown version"
+msgid "Update Ollama"
 msgstr ""
 
 #: src/ui/window/managed_runtime.rs
@@ -5434,32 +6427,7 @@ msgid "Version unavailable"
 msgstr ""
 
 #: src/ui/window/managed_runtime.rs
-msgid "Update available"
-msgstr ""
-
-#: src/ui/window/managed_runtime.rs
-#, rust-format
-msgid "Reinstall {repair_version} and keep your data"
-msgstr ""
-
-#: src/ui/window/managed_runtime.rs
-msgid "Checking for Updates…"
-msgstr ""
-
-#: src/ui/window/managed_runtime.rs
-msgid "Checking for updates"
-msgstr ""
-
-#: src/ui/window/managed_runtime.rs
 msgid "The update check stopped. Try again."
-msgstr ""
-
-#: src/ui/window/managed_runtime.rs
-msgid "Update check failed"
-msgstr ""
-
-#: src/ui/window/managed_runtime.rs
-msgid "Up to date"
 msgstr ""
 
 #: src/ui/window/managed_runtime.rs
@@ -5494,20 +6462,8 @@ msgstr ""
 msgid "Restoring previous version"
 msgstr ""
 
-#: src/ui/window/managed_runtime.rs src/ui/window/model_manager.rs
-msgid "Ready to use"
-msgstr ""
-
 #: src/ui/window/managed_runtime.rs
 msgid "Ollama is ready. Your models and chats have been preserved."
-msgstr ""
-
-#: src/ui/window/managed_runtime.rs
-msgid "Installation cancelled"
-msgstr ""
-
-#: src/ui/window/managed_runtime.rs
-msgid "Installation failed"
 msgstr ""
 
 #: src/ui/window/managed_runtime.rs
@@ -5579,14 +6535,6 @@ msgid "Message could not be displayed: {error}"
 msgstr ""
 
 #: src/ui/window/message_actions.rs
-msgid "Copy Message"
-msgstr ""
-
-#: src/ui/window/message_actions.rs
-msgid "Copied"
-msgstr ""
-
-#: src/ui/window/message_actions.rs
 msgid "Edit Message"
 msgstr ""
 
@@ -5619,11 +6567,39 @@ msgid "Switch versions to restore their conversation"
 msgstr ""
 
 #: src/ui/window/message_actions.rs
+msgid "Increase Resolution…"
+msgstr ""
+
+#: src/ui/window/message_actions.rs
 msgid "Continue in New Chat"
 msgstr ""
 
 #: src/ui/window/message_actions.rs
 msgid "More Message Actions"
+msgstr ""
+
+#: src/ui/window/message_actions.rs
+msgid "Copy Message"
+msgstr ""
+
+#: src/ui/window/message_actions.rs
+msgid "Copied"
+msgstr ""
+
+#: src/ui/window/message_actions.rs
+msgid "Save Image…"
+msgstr ""
+
+#: src/ui/window/message_actions.rs
+msgid "Retry Image"
+msgstr ""
+
+#: src/ui/window/message_actions.rs
+msgid "Generate Again"
+msgstr ""
+
+#: src/ui/window/message_actions.rs
+msgid "Edit with AI"
 msgstr ""
 
 #: src/ui/window/message_actions.rs
@@ -6108,10 +7084,6 @@ msgstr ""
 
 #: src/ui/window/model_manager/requirements.rs
 msgid "Technical Details"
-msgstr ""
-
-#: src/ui/window/model_manager/requirements.rs
-msgid "Model"
 msgstr ""
 
 #: src/ui/window/model_manager/requirements.rs
@@ -7411,10 +8383,6 @@ msgid "Model filters"
 msgstr ""
 
 #: src/ui/window/model_manager.rs
-msgid "Download Size"
-msgstr ""
-
-#: src/ui/window/model_manager.rs
 msgid "Any size"
 msgstr ""
 
@@ -7548,11 +8516,6 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 #, rust-format
-msgid "Downloading · {arg1} of {arg2}"
-msgstr ""
-
-#: src/ui/window/model_manager.rs
-#, rust-format
 msgid ""
 "Model: {model}\n"
 "Status: {arg1}\n"
@@ -7578,20 +8541,12 @@ msgid ""
 msgstr ""
 
 #: src/ui/window/model_manager.rs
-msgid "Model removed"
-msgstr ""
-
-#: src/ui/window/model_manager.rs
 msgid "Open details for more information"
 msgstr ""
 
 #: src/ui/window/model_manager.rs
 #, rust-format
 msgid "{arg1} · Not a chat model"
-msgstr ""
-
-#: src/ui/window/model_manager.rs
-msgid "Use"
 msgstr ""
 
 #: src/ui/window/model_manager.rs
@@ -7895,8 +8850,8 @@ msgstr ""
 
 #: src/ui/window/privacy.rs
 msgid ""
-"Only use Ollama managed by Moose. Web tools, cloud and external Ollama "
-"connections are blocked."
+"Run inference on this device using Moose-managed engines. Cloud providers, "
+"external connections and web tools are blocked."
 msgstr ""
 
 #: src/ui/window/privacy.rs
@@ -8515,10 +9470,6 @@ msgstr ""
 #: src/ui/window/workspace.rs
 #, rust-format
 msgid "Chat instance could not be loaded: {error}"
-msgstr ""
-
-#: src/ui/window.rs
-msgid "A response is being generated in another chat"
 msgstr ""
 
 #: src/ui/window.rs

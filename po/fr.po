@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
-"POT-Creation-Date: 2026-11-26 21:48-0600\n"
+"POT-Creation-Date: 2026-12-01 23:07-0600\n"
 "PO-Revision-Date: 2026-12-01 10:51+0000\n"
 "Last-Translator: \"David D.\" <dadu042@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/moose/moose/fr/>\n"
@@ -826,6 +826,7 @@ msgid "Import canceled"
 msgstr "Importation annulée"
 
 #: src/attachments/ocr.rs
+#, rust-format
 msgid ""
 "Text extraction requires {tool}. Reinstall the Flatpak or install this tool "
 "for a native build."
@@ -840,6 +841,7 @@ msgstr ""
 "petit."
 
 #: src/attachments/ocr.rs
+#, rust-format
 msgid "{tool} could not process this file: {detail}"
 msgstr "{tool} n’a pas pu traiter ce fichier : {detail}"
 
@@ -860,6 +862,7 @@ msgid "Some selected OCR languages are unavailable"
 msgstr "Certaines langues OCR sélectionnées ne sont pas disponibles"
 
 #: src/attachments/ocr.rs
+#, rust-format
 msgid ""
 "The OCR language {language} is missing or damaged. Reinstall it in "
 "Preferences → Text Recognition."
@@ -1149,6 +1152,7 @@ msgid "A spreadsheet needs between 1 and 64 Markdown tables."
 msgstr "Une feuille de calcul nécessite entre 1 et 64 tableaux Markdown."
 
 #: src/documents/opendocument.rs
+#, rust-format
 msgid "Slide {number}"
 msgstr "Diapositive {number}"
 
@@ -1260,6 +1264,7 @@ msgstr ""
 "par Moose est autorisé"
 
 #: src/i18n.rs
+#, rust-format
 msgid "invalid provider response: {detail}"
 msgstr "réponse du fournisseur non valide : {detail}"
 
@@ -1279,36 +1284,44 @@ msgstr ""
 "contexte dans les paramètres de tchat."
 
 #: src/i18n.rs
+#, rust-format
 msgid "I/O failed: {detail}"
 msgstr "Erreur d'E/S : {detail}"
 
 #: src/i18n.rs
+#, rust-format
 msgid "database operation failed: {detail}"
 msgstr "l’opération de la base de données a échoué : {detail}"
 
 #: src/i18n.rs
+#, rust-format
 msgid "HTTP request failed: {detail}"
 msgstr "Requête HTTP a échoué : {detail}"
 
 #: src/i18n.rs
+#, rust-format
 msgid "generation stream stalled after {seconds} second"
 msgid_plural "generation stream stalled after {seconds} seconds"
 msgstr[0] "flux de génération s’est arrêté après {seconds} seconde"
 msgstr[1] "flux de génération s’est arrêté après {seconds} secondes"
 
 #: src/i18n.rs
+#, rust-format
 msgid "HTTP request returned status {status}: {message}"
 msgstr "Requête HTTP a renvoyé le statut {status} : {message}"
 
 #: src/i18n.rs
+#, rust-format
 msgid "JSON parsing failed: {detail}"
 msgstr "L’analyse JSON a échouée : {detail}"
 
 #: src/i18n.rs
+#, rust-format
 msgid "URL parsing failed: {detail}"
 msgstr "L’analyse d'URL a échouée : {detail}"
 
 #: src/i18n.rs
+#, rust-format
 msgid "stream text decoding failed: {detail}"
 msgstr "échec de décodage du flux de texte : {detail}"
 
@@ -1419,14 +1432,17 @@ msgid "no provider is configured"
 msgstr "aucun fournisseur n’est configuré"
 
 #: src/i18n.rs
+#, rust-format
 msgid "invalid Ollama response: {detail}"
 msgstr "réponse d’Ollama invalide : {detail}"
 
 #: src/i18n.rs
+#, rust-format
 msgid "Ollama must be updated to download this model: {detail}"
 msgstr "Ollama doit être mis à jour pour télécharger ce modèle : {detail}"
 
 #: src/i18n.rs
+#, rust-format
 msgid "managed Ollama update failed: {detail}"
 msgstr "la mise à jour d'Ollama géré a échouée : {detail}"
 
@@ -1435,28 +1451,34 @@ msgid "managed Ollama installation was cancelled"
 msgstr "l’installation gérée par Ollama a été annulée"
 
 #: src/i18n.rs
+#, rust-format
 msgid "managed Ollama does not support architecture {detail}"
 msgstr "Ollama géré ne prend pas en charge l'architecture {detail}"
 
 #: src/i18n.rs
+#, rust-format
 msgid "managed Ollama manifest is invalid: {detail}"
 msgstr "le manifeste Ollama géré est invalide : {detail}"
 
 #: src/i18n.rs
+#, rust-format
 msgid "managed Ollama download failed: {detail}"
 msgstr "échec du téléchargement de Ollama géré : {detail}"
 
 #: src/i18n.rs
+#, rust-format
 msgid "managed Ollama checksum mismatch: expected {expected}, got {actual}"
 msgstr ""
 "Erreur de vérification des somme de contrôle Ollama géré : attendue "
 "{expected}, obtenue {actual}"
 
 #: src/i18n.rs
+#, rust-format
 msgid "managed Ollama extraction failed: {detail}"
 msgstr "l’extraction de Ollama gérée a échouée : {detail}"
 
 #: src/i18n.rs
+#, rust-format
 msgid "managed Ollama binary is missing at {detail}"
 msgstr "le binaire Ollama géré est manquant à {detail}"
 
@@ -1465,6 +1487,7 @@ msgid "managed Ollama is unavailable"
 msgstr "Ollama géré est indisponible"
 
 #: src/i18n.rs
+#, rust-format
 msgid "managed Ollama failed to start: {detail}"
 msgstr "L’Ollama géré n’a pas pu démarrer : {detail}"
 
@@ -1481,6 +1504,7 @@ msgstr ""
 "fermez cette instance et réessayez"
 
 #: src/i18n.rs
+#, rust-format
 msgid ""
 "managed Ollama port is already in use: {detail}; close any previous Moose "
 "instances or choose another managed port"
@@ -1489,11 +1513,13 @@ msgstr ""
 "instances précédentes de Moose ou choisissez un autre port géré"
 
 #: src/i18n.rs
+#, rust-format
 msgid "managed Ollama port {detail} is invalid; use 1024-65535 except 11434"
 msgstr ""
 "le port géré d’Ollama {detail} est invalide ; utilisez 1024-65535 sauf 11434"
 
 #: src/i18n.rs
+#, rust-format
 msgid "numeric conversion failed: {detail}"
 msgstr "conversion numérique échouée : {detail}"
 
@@ -1613,7 +1639,366 @@ msgstr ""
 msgid "Extra High"
 msgstr ""
 
+#: src/local_images/catalog.rs
+#, fuzzy
+msgid "Recommended"
+msgstr "{arg1} · Recommandé"
+
+#: src/local_images/catalog.rs
+#, fuzzy
+msgid "Fast Preview"
+msgstr "Prévisualiser"
+
+#: src/local_images/catalog.rs
+#, fuzzy
+msgid "More Detail"
+msgstr "Détails du modèle"
+
+#: src/local_images/catalog.rs
+msgid "Portrait"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Landscape"
+msgstr ""
+
+#: src/local_images/catalog.rs
+#, fuzzy
+msgid "Compact Models"
+msgstr "Modèles cloud"
+
+#: src/local_images/catalog.rs
+msgid "General-Purpose Models"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Illustration"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Photography and Design"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Editing with Instructions"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Quick square drafts in one step at 512 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Everyday images and variations at 512 px with a small download"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Everyday images and variations at 1024 px with a compact SDXL model"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Quick full-size images and realistic scenes in eight steps"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "General-purpose artwork and image variations at 1024 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Detailed prompts with several subjects or specific compositions"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Anime-style illustrations and character art"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Quick anime illustrations with a consistent default style"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Anime and stylized art with a smaller download"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Photorealistic portraits, product photos and natural lighting"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Quick drafts for posters and infographics with text"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Posters, covers and layouts with text inside the image"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Quick edits to colors, subjects and backgrounds in a reference image"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Detailed prompts for replacing objects or changing text in an image"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid ""
+"Transparent backgrounds and reference-image edits for research or evaluation"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "General-purpose model for a first test"
+msgstr ""
+
+#: src/local_images/catalog.rs
+#, fuzzy
+msgid "Compact 512 px model for generation and editing"
+msgstr "Modèle compact de Microsoft pour le raisonnement et le tchat"
+
+#: src/local_images/catalog.rs
+msgid "Generation and editing at 512 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Generation and editing at 768 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+#, fuzzy
+msgid "Updated 512 px model for generation and editing"
+msgstr "Modèle plus large pour un raisonnement et une écriture plus solides."
+
+#: src/local_images/catalog.rs
+#, fuzzy
+msgid "Updated 768 px model for generation and editing"
+msgstr "Modèle plus large pour un raisonnement et une écriture plus solides."
+
+#: src/local_images/catalog.rs
+msgid "Single-step generation at 512 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Original CompVis checkpoint for generation and editing"
+msgstr ""
+
+#: src/local_images/catalog.rs
+#, fuzzy
+msgid "Fast generation in a few steps"
+msgstr "La génération du PDF n’a pas terminé."
+
+#: src/local_images/catalog.rs
+#, fuzzy
+msgid "Smaller SDXL model for generation and editing"
+msgstr "Modèle plus large pour un raisonnement et une écriture plus solides."
+
+#: src/local_images/catalog.rs
+msgid "Compact model for generation at 1024 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+msgid "Detailed generation at 1024 px"
+msgstr ""
+
+#: src/local_images/catalog.rs
+#, fuzzy
+msgid "Fast generation at 1024 px"
+msgstr "Modèle de chat général rapide"
+
+#: src/local_images/engine.rs
+msgid "Install the local image engine in Image Models."
+msgstr ""
+
+#: src/local_images/engine.rs
+#, fuzzy
+msgid "The managed image engine is unavailable for this architecture."
+msgstr "Le guidage mémoire n’est pas disponible pour cette connexion."
+
+#: src/local_images/engine.rs
+msgid "Install stable-diffusion.cpp with sd-cli available on this system."
+msgstr ""
+
+#: src/local_images/engine.rs
+#, fuzzy
+msgid "Invalid image engine path."
+msgstr "contenu de message invalide"
+
+#: src/local_images/engine.rs
+#, fuzzy
+msgid "The image engine could not run in this installation of Moose."
+msgstr "Le modèle n’a pas pu terminer cette réponse."
+
+#: src/local_images/engine.rs
+msgid "Enter a shorter image prompt."
+msgstr ""
+
+#: src/local_images/engine.rs
+#, fuzzy
+msgid "This model cannot edit images."
+msgstr "Ce modèle prend en charge les images"
+
+#: src/local_images/engine.rs
+msgid ""
+"The image engine could not finish. Check the model files and try a smaller "
+"image or CPU."
+msgstr ""
+
+#: src/local_images/engine.rs
+#, fuzzy, rust-format
+msgid "The image engine could not finish. {reason}"
+msgstr "Le modèle n’a pas pu terminer cette réponse."
+
+#: src/local_images/engine.rs
+#, fuzzy
+msgid "The image engine returned an invalid or oversized image."
+msgstr "Le site web a renvoyé une redirection non valide."
+
+#: src/local_images/engine.rs
+#, fuzzy
+msgid "The image engine could not increase the resolution."
+msgstr "Le modèle n’a pas pu terminer cette réponse."
+
+#: src/local_images/engine.rs
+msgid "There was not enough memory for this model and image size."
+msgstr ""
+
+#: src/local_images/engine.rs
+msgid "This version of the image engine is incompatible."
+msgstr ""
+
+#: src/local_images/engine.rs
+#, fuzzy
+msgid "One or more model components could not be loaded."
+msgstr "Les fournisseurs n’ont pas pu être chargés"
+
+#: src/local_images/install.rs
+msgid "GitHub could not check for image engine updates."
+msgstr ""
+
+#: src/local_images/install.rs
+#, fuzzy
+msgid "The installed image engine version has changed."
+msgstr "La version installée est déjà à jour."
+
+#: src/local_images/install.rs src/ui/window/local_images/managed_engine.rs
+#, fuzzy
+msgid "Image engine installation was interrupted."
+msgstr "L’extraction de page a été interrompue."
+
+#: src/local_images/install.rs
+msgid "GitHub could not provide the image engine package."
+msgstr ""
+
+#: src/local_images/install.rs
+#, fuzzy
+msgid "An image engine installation is already in progress."
+msgstr "Une autre installation ou mise à jour d’Ollama est déjà en cours."
+
+#: src/local_images/install.rs
+msgid "The image engine package failed verification."
+msgstr ""
+
+#: src/local_images/models.rs
+#, fuzzy
+msgid "This image model is damaged."
+msgstr "Cette image est incomplète ou endommagée"
+
+#: src/local_images/models.rs
+msgid "A file is missing from this image model."
+msgstr ""
+
+#: src/local_images/models.rs
+#, fuzzy
+msgid "Invalid image model."
+msgstr "rôle de message invalide"
+
+#: src/local_images/models.rs
+msgid "A model file has changed size."
+msgstr ""
+
+#: src/local_images/models.rs
+#, fuzzy
+msgid "A model file is incomplete."
+msgstr "Ce fichier UTF-16 est incomplet"
+
+#: src/local_images/models.rs
+msgid "A downloaded model file failed its integrity check."
+msgstr ""
+
+#: src/local_images/models.rs
+#, fuzzy
+msgid "The model file is no longer available."
+msgstr "Ce fournisseur n’est plus disponible"
+
+#: src/local_images/models.rs
+#, fuzzy
+msgid "The model file could not be downloaded."
+msgstr "Ce fichier n’a pas pu être lu"
+
+#: src/local_images/models.rs
+msgid "Unsupported weights format."
+msgstr ""
+
+#: src/local_images/models.rs
+msgid "A file does not contain the expected model weights."
+msgstr ""
+
+#: src/local_images/mod.rs
+#, fuzzy
+msgid "Operation cancelled."
+msgstr "Génération annulée"
+
+#: src/local_images/mod.rs
+#, fuzzy
+msgid "Checkpoint"
+msgstr "Vérification"
+
+#: src/local_images/mod.rs
+#, fuzzy
+msgid "Diffusion Model"
+msgstr "Télécharger modèle"
+
+#: src/local_images/mod.rs
+msgid "VAE"
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "CLIP-L"
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "CLIP-G"
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "T5-XXL"
+msgstr ""
+
+#: src/local_images/mod.rs
+msgid "Text Encoder"
+msgstr ""
+
+#: src/local_images/mod.rs
+#, fuzzy
+msgid "Vision Encoder"
+msgstr "Vision"
+
+#: src/local_images/mod.rs
+#, fuzzy
+msgid "Check the image generation settings."
+msgstr "paramètres de génération invalides"
+
+#: src/local_images/mod.rs
+#, fuzzy
+msgid "The image storage location is invalid."
+msgstr "Le chemin d’installation n’est pas valide."
+
+#: src/local_images/mod.rs
+#, fuzzy
+msgid "There is not enough free disk space for this installation."
+msgstr ""
+"Il n’y a pas assez d’espace disque disponible pour préparer Ollama. Libérez "
+"de l’espace et réessayez."
+
 #: src/logging.rs
+#, rust-format
 msgid "Could not write Moose log: {error}"
 msgstr "Échec d’écriture du journal de Moose : {error}"
 
@@ -1716,6 +2101,7 @@ msgid "The package size does not match the release metadata."
 msgstr "La taille du paquet ne correspond pas aux métadonnées de la version."
 
 #: src/ollama/manager/download.rs
+#, rust-format
 msgid "HTTP {arg1} while downloading Ollama"
 msgstr "HTTP {arg1} lors du téléchargement Ollama"
 
@@ -1733,6 +2119,7 @@ msgstr ""
 "Une mise à jour antérieure nécessite une récupération avant l’installation."
 
 #: src/ollama/manager/transaction.rs src/ollama/update.rs
+#, rust-format
 msgid "{error}; recovery failed: {recovery}"
 msgstr "{error} ; la récupération a échouée : {recovery}"
 
@@ -1773,6 +2160,7 @@ msgstr ""
 "de l’espace et réessayez."
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not parse JSON: {error}"
 msgstr "n’a pas pu analyser JSON : {error}"
 
@@ -1785,74 +2173,91 @@ msgid "no supported packages"
 msgstr "aucun paquet pris en charge"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "invalid asset URL: {error}"
 msgstr "URL de ressource non valide : {error}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "asset URL for {arg1} must point to the official Ollama GitHub release"
 msgstr ""
 "l’URL de la ressource pour {arg1} doit pointer vers la version officielle "
 "d’Ollama GitHub"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "asset checksum for {arg1} must be a SHA-256 hex digest"
 msgstr ""
 "la somme de contrôle de l’actif pour {arg1} doit être un condensé "
 "hexadécimal SHA-256"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "asset size for {arg1} must be greater than zero"
 msgstr "la taille de l’actif pour {arg1} doit être supérieure à zéro"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "unsupported manifest architecture {value}"
 msgstr "architecture de manifeste non prise en charge {value}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not open archive {arg1}: {error}"
 msgstr "impossible d’ouvrir l’archive {arg1} : {error}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not decode zstd archive: {error}"
 msgstr "impossible de décoder l’archive zstd : {error}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not create extraction directory {arg1}: {error}"
 msgstr "impossible de créer le répertoire d’extraction {arg1} : {error}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not resolve extraction directory {arg1}: {error}"
 msgstr "n’a pas pu résoudre l’extraction du répertoire {arg1} : {error}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not read archive entries: {error}"
 msgstr "impossible de lire les entrées d’archive : {error}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not read archive entry: {error}"
 msgstr "impossible de lire l’entrée d’archive : {error}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "invalid archive path: {error}"
 msgstr "chemin d’archive non valide : {error}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "duplicate archive entry {arg1}"
 msgstr "entrée d’archive en double {arg1}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "unsupported archive entry type {arg1_formatted} for {arg2}"
-msgstr "type d’entrée d’archive non pris en charge {arg1_formatted} pour {arg2}"
+msgstr ""
+"type d’entrée d’archive non pris en charge {arg1_formatted} pour {arg2}"
 
 #: src/ollama/manager.rs
 msgid "archive entry has no parent directory"
 msgstr "l’entrée d’archive n’a pas de répertoire parent"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not create {arg1}: {error}"
 msgstr "impossible de créer {arg1} : {error}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "invalid symlink target: {error}"
 msgstr "cible de lien symbolique non valide : {error}"
 
@@ -1865,6 +2270,7 @@ msgid "symlink entry has no parent directory"
 msgstr "l’entrée du lien symbolique n'a pas de répertoire parent"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not create symlink {arg1} -> {arg2}: {error}"
 msgstr "impossible de créer le lien symbolique {arg1} -> {arg2} : {error}"
 
@@ -1873,6 +2279,7 @@ msgid "symlink extraction requires Unix"
 msgstr "l'extraction de lien symbolique nécessite Unix"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "invalid hardlink target: {error}"
 msgstr "cible de lien en dur non valide : {error}"
 
@@ -1885,10 +2292,12 @@ msgid "hardlink entry has no parent directory"
 msgstr "l’entrée de lien en dur n’a pas de répertoire parent"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not create hardlink {arg1} -> {arg2}: {error}"
 msgstr "impossible de créer le lien en dur {arg1} -> {arg2} : {error}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "archive path {arg1} is not a safe relative path"
 msgstr "chemin d’archive {arg1} n’est pas un chemin relatif sûr"
 
@@ -1897,30 +2306,37 @@ msgid "archive path is empty"
 msgstr "le chemin d’archive est vide"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "{arg1} is not a safe directory"
 msgstr "{arg1} n'est pas un répertoire sûr"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not create directory {arg1}: {error}"
 msgstr "impossible de créer le répertoire {arg1} : {error}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not inspect directory {arg1}: {error}"
 msgstr "impossible d'inspecter le répertoire {arg1} : {error}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "{arg1} already exists during extraction"
 msgstr "{arg1} existe déjà lors de l’extraction"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not inspect {arg1}: {error}"
 msgstr "n’a pas pu inspecter {arg1} : {error}"
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "could not inspect hardlink target {arg1}: {error}"
 msgstr ""
 
 #: src/ollama/manager.rs
+#, rust-format
 msgid "hardlink target {arg1} is not a regular file"
 msgstr ""
 
@@ -1975,6 +2391,7 @@ msgstr ""
 "plus tard. Votre Ollama installé est toujours disponible."
 
 #: src/ollama/releases.rs
+#, rust-format
 msgid "Could not check for updates: HTTP {arg1}"
 msgstr "Impossible de vérifier les mises à jour : HTTP {arg1}"
 
@@ -1991,6 +2408,7 @@ msgid "The release contains duplicate packages."
 msgstr "La version contient des paquets dupliqués."
 
 #: src/ollama/releases.rs
+#, rust-format
 msgid "The {name} package has no verifiable SHA-256 checksum."
 msgstr "Le paquet {name} n’a pas de somme de contrôle SHA-256 vérifiable."
 
@@ -2015,6 +2433,7 @@ msgid "CUDA"
 msgstr "CUDA"
 
 #: src/ollama/service.rs
+#, rust-format
 msgid "Starting managed Ollama at {arg1}"
 msgstr "Démarrage de l’Ollama géré à {arg1}"
 
@@ -2023,10 +2442,12 @@ msgid "Moose is shutting down"
 msgstr "Moose se ferme"
 
 #: src/ollama/service.rs
+#, rust-format
 msgid "process exited with {status}"
 msgstr "processus a terminé avec {status}"
 
 #: src/ollama/service.rs
+#, rust-format
 msgid "could not check {host}: {error}"
 msgstr "impossible de vérifier {host} : {error}"
 
@@ -2035,20 +2456,24 @@ msgid "process exited before Ollama became ready"
 msgstr "processus s’est arrêté avant qu’Ollama ne soit prêt"
 
 #: src/ollama/service.rs
+#, rust-format
 msgid "could not lock the managed Ollama installation: {error}"
 msgstr "impossible de verrouiller l’installation gérée d’Ollama : {error}"
 
 #: src/ollama/update.rs
+#, rust-format
 msgid "Preparing {version}"
 msgstr "Préparation {version}"
 
 #: src/ollama/update.rs
+#, rust-format
 msgid "{error}; recovery failed: {recovery}. Restart Moose to retry recovery."
 msgstr ""
 "{error} ; la récupération a échouée : {recovery}. Redémarrez Moose pour "
 "réessayer la récupération."
 
 #: src/ollama/update.rs
+#, rust-format
 msgid ""
 "{error}. The previous installation was restored but could not restart: "
 "{restart}"
@@ -2057,6 +2482,7 @@ msgstr ""
 "redémarrer : {restart}"
 
 #: src/ollama/update.rs
+#, rust-format
 msgid ""
 "{error}. The previous installation was restored but is unavailable: {restart}"
 msgstr ""
@@ -2064,6 +2490,7 @@ msgstr ""
 "disponible : {restart}"
 
 #: src/ollama/update.rs
+#, rust-format
 msgid ""
 "{error}. The installation was rolled back; your models and chats were "
 "preserved."
@@ -2072,10 +2499,12 @@ msgstr ""
 "conservés."
 
 #: src/ollama/update.rs
+#, rust-format
 msgid "Verified Ollama {version}"
 msgstr "Ollama vérifié {version}"
 
 #: src/ollama/update.rs
+#, rust-format
 msgid ""
 "Ollama {installed} is already installed. Installing {target} would not "
 "upgrade it. Use Repair Installation to reinstall the same version."
@@ -2085,10 +2514,12 @@ msgstr ""
 "même version."
 
 #: src/ollama/update.rs
+#, rust-format
 msgid "Expected Ollama {expected}, but the server reported {actual}."
 msgstr "Ollama attendu {expected}, mais le serveur a signalé {actual}."
 
 #: src/providers/client.rs
+#, rust-format
 msgid "Model discovery failed: {error}. Using your saved model IDs."
 msgstr ""
 "La découverte de modèle a échouée : {error}. Utilisation de vos ID de "
@@ -2209,6 +2640,7 @@ msgid "The provider returned an invalid model list."
 msgstr "Le fournisseur a renvoyé une liste de modèles non valide."
 
 #: src/providers/credentials.rs
+#, rust-format
 msgid "Moose · {arg1} API key"
 msgstr ""
 
@@ -2268,6 +2700,7 @@ msgstr ""
 "Ajoutez un ID de modèle ou activez la découverte automatique des modèles."
 
 #: src/providers/mod.rs
+#, rust-format
 msgid "unknown provider kind {value}"
 msgstr "type de fournisseur inconnu {value}"
 
@@ -2374,6 +2807,16 @@ msgstr "Le contenu du document est trop volumineux."
 #: src/storage/document_repository.rs
 msgid "The generated document is empty or exceeds the size limit."
 msgstr "Le document généré est vide ou dépasse la limite de taille."
+
+#: src/storage/image_repository.rs
+#, fuzzy
+msgid "Choose an image to edit."
+msgstr "Utiliser une image ou un document"
+
+#: src/storage/image_repository.rs
+#, fuzzy
+msgid "Image generated."
+msgstr "Générés"
 
 #: src/storage/migrations.rs
 msgid "Database migration would break existing references"
@@ -2502,6 +2945,7 @@ msgid "Stopped"
 msgstr "Arrêté(e)"
 
 #: src/tools/mod.rs
+#, rust-format
 msgid "{count} source found"
 msgid_plural "{count} sources found"
 msgstr[0] "{count} source trouvée"
@@ -2512,6 +2956,7 @@ msgid "Page read"
 msgstr "Page lue"
 
 #: src/tools/mod.rs
+#, rust-format
 msgid ""
 "{input}\n"
 "Calculating…"
@@ -2520,6 +2965,7 @@ msgstr ""
 "Calcul …"
 
 #: src/tools/mod.rs
+#, rust-format
 msgid ""
 "{input}\n"
 "Calculation stopped"
@@ -2592,6 +3038,7 @@ msgstr ""
 "bang ou choisissez un autre fournisseur de recherche dans Préférences → Web."
 
 #: src/tools/web/duckduckgo.rs
+#, rust-format
 msgid ""
 "DuckDuckGo returned HTTP {arg1}. Try again later or choose another search "
 "provider in Preferences → Web."
@@ -2630,6 +3077,7 @@ msgstr ""
 "JavaScript ou une connexion. Essayez une autre source."
 
 #: src/tools/web/mod.rs
+#, rust-format
 msgid ""
 "Use a public HTTPS SearXNG search URL without query parameters, such as "
 "{example_url}."
@@ -2650,6 +3098,7 @@ msgid "Search with Brave Search and read public links."
 msgstr "Rechercher avec Brave Search et lisez des liens publics."
 
 #: src/tools/web/mod.rs
+#, rust-format
 msgid "Search with SearXNG at {arg1} and read public links."
 msgstr "Rechercher avec SearXNG sur {arg1} et lire les liens publics."
 
@@ -2753,6 +3202,7 @@ msgstr ""
 "atteint. Réessayez ultérieurement."
 
 #: src/tools/web/mod.rs
+#, rust-format
 msgid ""
 "Search returned HTTP {status}. Check Preferences → Web or try again later."
 msgstr ""
@@ -2776,14 +3226,17 @@ msgid "Tool arguments must be an object."
 msgstr "Les arguments de l’outil doivent être un objet."
 
 #: src/tools/web/mod.rs
+#, rust-format
 msgid "Provide only the {name} argument."
 msgstr "Fournir uniquement l’argument {name}."
 
 #: src/tools/web/mod.rs
+#, rust-format
 msgid "Provide a {name} string."
 msgstr "Saisissez une chaîne {name}."
 
 #: src/tools/web/mod.rs
+#, rust-format
 msgid "The {name} must contain 1–{limit} bytes without control characters."
 msgstr "Le {name} doit contenir 1–{limit} octets sans caractères de contrôle."
 
@@ -2858,6 +3311,7 @@ msgid "The website redirected to an insecure connection."
 msgstr "Le site web a été redirigé vers une connexion non sécurisée."
 
 #: src/tools/web/network.rs
+#, rust-format
 msgid "The website returned HTTP {arg1}. Try another source."
 msgstr "Le site a renvoyé HTTP {arg1}. Essayez une autre source."
 
@@ -2887,6 +3341,7 @@ msgid "Choose a file smaller than 25 MB"
 msgstr "Choisissez un fichier de moins de 25 Mo"
 
 #: src/ui/window/attachments/composer.rs
+#, rust-format
 msgid ""
 "Preview {arg1}\n"
 "{size}"
@@ -2899,12 +3354,14 @@ msgid "Use recognized text instead of sending the image"
 msgstr "Utiliser un texte reconnu au lieu d’envoyer l’image"
 
 #: src/ui/window/attachments/document.rs src/ui/window/attachments.rs
+#, rust-format
 msgid "{kind} · {count} page · {size}"
 msgid_plural "{kind} · {count} pages · {size}"
 msgstr[0] "{kind} · {count} page · {size}"
 msgstr[1] "{kind} · {count} pages · {size}"
 
 #: src/ui/window/attachments/document.rs src/ui/window/attachments.rs
+#, rust-format
 msgid ""
 "Preview {arg1}\n"
 "{description}"
@@ -2926,7 +3383,8 @@ msgstr "Ce fichier n’est pas un PDF valide"
 
 #: src/ui/window/attachments/import.rs
 msgid "This image could not be decoded with the installed image codecs."
-msgstr "Cette image n’a pas pu être décodée avec les codecs d’images installés."
+msgstr ""
+"Cette image n’a pas pu être décodée avec les codecs d’images installés."
 
 #: src/ui/window/attachments/import.rs
 msgid "This image is incomplete or damaged"
@@ -2983,7 +3441,9 @@ msgid "Search…"
 msgstr "Recherche …"
 
 #: src/ui/window/attachments/language_manager.rs
-#: src/ui/window/managed_runtime.rs src/ui/window/model_manager.rs
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs src/ui/window/managed_runtime.rs
+#: src/ui/window/model_manager.rs
 msgid "Installed"
 msgstr "Installé"
 
@@ -3055,6 +3515,7 @@ msgid "No Matching Models"
 msgstr "Aucun modèle correspondant"
 
 #: src/ui/window/attachments/language_manager.rs
+#: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/managed_runtime.rs
 msgid "Not installed"
 msgstr "Non installé"
@@ -3072,6 +3533,7 @@ msgid "Orientation and Script Detection"
 msgstr "Détection de script et d'orientation"
 
 #: src/ui/window/attachments/language_manager.rs
+#, rust-format
 msgid ""
 "Detects rotated pages and writing systems. Used automatically when "
 "installed. · {size}"
@@ -3083,7 +3545,7 @@ msgstr ""
 msgid "Enabled"
 msgstr "Activé(e)"
 
-#: src/ui/window/attachments/language_manager.rs
+#: src/ui/window/attachments/language_manager.rs src/ui/window/local_images.rs
 msgid "Optional"
 msgstr "Optionnel"
 
@@ -3092,10 +3554,12 @@ msgid "Upgrade"
 msgstr "Mise à niveau"
 
 #: src/ui/window/attachments/language_manager.rs
+#, rust-format
 msgid "Download the higher-accuracy model · {size}"
 msgstr "Télécharger le modèle de plus grande précision · {size}"
 
 #: src/ui/window/attachments/language_manager.rs
+#, rust-format
 msgid "Remove {name}"
 msgstr "Retirer {name}"
 
@@ -3126,26 +3590,32 @@ msgid "Try another search."
 msgstr "Essayer une autre recherche."
 
 #: src/ui/window/attachments/language_manager.rs
+#, rust-format
 msgid "{count} language"
 msgstr "{count} langue"
 
 #: src/ui/window/attachments/language_manager.rs
+#, rust-format
 msgid "{count} languages"
 msgstr "{count} langues"
 
 #: src/ui/window/attachments/language_manager.rs
+#, rust-format
 msgid "{count} writing system"
 msgstr "{count} système d’écriture"
 
 #: src/ui/window/attachments/language_manager.rs
+#, rust-format
 msgid "{count} writing systems"
 msgstr "{count} systèmes d’écriture"
 
 #: src/ui/window/attachments/language_manager.rs
+#, rust-format
 msgid "{count} tool"
 msgstr "{count} outil"
 
 #: src/ui/window/attachments/language_manager.rs
+#, rust-format
 msgid "{count} tools"
 msgstr "{count} outils"
 
@@ -3155,6 +3625,7 @@ msgstr ""
 "Terminer ou annuler l’extraction de texte avant de supprimer les langues OCR"
 
 #: src/ui/window/attachments/language_manager.rs
+#, rust-format
 msgid "Downloading {name}… {downloaded} / {total}"
 msgstr "Téléchargement de {name} … {downloaded} / {total}"
 
@@ -3217,7 +3688,7 @@ msgid "Library"
 msgstr "Bibliothèque"
 
 #: src/ui/window/attachments/library.rs src/ui/window/custom_provider.rs
-#: src/ui/window/model_manager.rs
+#: src/ui/window/local_images.rs src/ui/window/model_manager.rs
 msgid "Images"
 msgstr "Images"
 
@@ -3242,11 +3713,13 @@ msgid "Show More"
 msgstr "Montrer plus"
 
 #: src/ui/window/attachments/library.rs
+#, rust-format
 msgid "Library setting could not be saved: {error}"
 msgstr "Le paramètre de la bibliothèque n’a pas pu être enregistré : {error}"
 
 #: src/ui/window/attachments/library.rs src/ui/window/conversation_list.rs
 #: src/ui/window/workspace.rs src/ui/window.rs
+#, rust-format
 msgid "Draft could not be saved: {error}"
 msgstr "Le brouillon n’a pas pu être enregistré : {error}"
 
@@ -3291,12 +3764,14 @@ msgid "Try another search or select All."
 msgstr "Essayez une autre recherche ou sélectionnez Tous."
 
 #: src/ui/window/attachments/library.rs
+#, rust-format
 msgid "Showing {count} file"
 msgid_plural "Showing {count} files"
 msgstr[0] "Affiche {count} fichier"
 msgstr[1] "Affiche {count} fichiers"
 
 #: src/ui/window/attachments/library.rs
+#, rust-format
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} fichier"
@@ -3311,6 +3786,7 @@ msgid "Image"
 msgstr "Image"
 
 #: src/ui/window/attachments/library.rs
+#, rust-format
 msgid ""
 "{filename}\n"
 "Generated in {conversation_title}\n"
@@ -3321,11 +3797,13 @@ msgstr ""
 "Prévisualiser document"
 
 #: src/ui/window/attachments/library.rs
+#, rust-format
 msgid "{filename} — Open chat or preview"
 msgstr "{filename} — Ouvrir tchat ou prévisualiser"
 
 #: src/ui/window/attachments/library.rs
 #: src/ui/window/attachments/library_actions.rs
+#, rust-format
 msgid "Actions for {arg1}"
 msgstr "Actions pour {arg1}"
 
@@ -3386,10 +3864,12 @@ msgid "Next Image"
 msgstr "Image suivante"
 
 #: src/ui/window/attachments/library.rs
+#, rust-format
 msgid "{current} of {total}"
 msgstr "{current} de {total}"
 
 #: src/ui/window/attachments/library.rs
+#, rust-format
 msgid "of {total}"
 msgstr "de {total}"
 
@@ -3398,6 +3878,7 @@ msgid "No readable text on this page."
 msgstr "Aucun texte lisible sur cette page."
 
 #: src/ui/window/attachments/library.rs
+#, rust-format
 msgid "Page could not be loaded: {error}"
 msgstr "La page n’a pas pu être chargée : {error}"
 
@@ -3433,6 +3914,11 @@ msgstr "Afficher dans dossier"
 msgid "Attach to Current Chat"
 msgstr "Joindre à tchat actuel"
 
+#: src/ui/window/attachments/library_actions.rs src/ui/window/local_images.rs
+#, fuzzy
+msgid "Edit Image"
+msgstr "Éditer message"
+
 #: src/ui/window/attachments/library_actions.rs
 #: src/ui/window/attachments/recognition.rs
 msgid "Recognize Text…"
@@ -3449,6 +3935,7 @@ msgstr ""
 "copie."
 
 #: src/ui/window/attachments/library_actions.rs
+#, rust-format
 msgid "Chats could not be loaded: {error}"
 msgstr "Les tchats n’ont pas pu être chargés : {error}"
 
@@ -3491,6 +3978,7 @@ msgid "Remove from Library?"
 msgstr "Retirer de bibliothèque ?"
 
 #: src/ui/window/attachments/library_actions.rs
+#, rust-format
 msgid ""
 "Remove “{arg1}” from your library? Files attached to chats are kept. The "
 "original file is unchanged."
@@ -3502,14 +3990,19 @@ msgstr ""
 #: src/ui/window/attachments/recognition.rs src/ui/window/chat_settings.rs
 #: src/ui/window/cloud_setup.rs src/ui/window/conversation_export.rs
 #: src/ui/window/conversation_list.rs src/ui/window/document_creation.rs
-#: src/ui/window/folders/dialogs.rs src/ui/window/managed_runtime.rs
-#: src/ui/window/message_actions.rs src/ui/window/model_actions.rs
-#: src/ui/window/model_download.rs src/ui/window/privacy.rs
-#: src/ui/window/provider_controls.rs src/ui/window/web_tools.rs
+#: src/ui/window/folders/dialogs.rs
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs src/ui/window/local_images/upscale.rs
+#: src/ui/window/managed_runtime.rs src/ui/window/message_actions.rs
+#: src/ui/window/model_actions.rs src/ui/window/model_download.rs
+#: src/ui/window/privacy.rs src/ui/window/provider_controls.rs
+#: src/ui/window/web_tools.rs
 msgid "Cancel"
 msgstr "Annuler"
 
 #: src/ui/window/attachments/library_actions.rs
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs
 msgid "Remove"
 msgstr "Retirer"
 
@@ -3547,14 +4040,17 @@ msgid "This file could not be processed"
 msgstr "Ce fichier n’a pas pu être traité"
 
 #: src/ui/window/attachments/recognition.rs
+#, rust-format
 msgid "Recognition incomplete: {error}"
 msgstr "Reconnaissance incomplète : {error}"
 
 #: src/ui/window/attachments/recognition.rs
+#, fuzzy, rust-format
 msgid "Recognized text · {language} · OCR score {confidence}/100"
 msgstr "Texte reconnu · {langue} · Score OCR {confiance}/100"
 
 #: src/ui/window/attachments/recognition.rs
+#, rust-format
 msgid "Recognized text · {language}"
 msgstr "Texte reconnu · {language}"
 
@@ -3563,10 +4059,12 @@ msgid "Extracted text"
 msgstr "Texte extrait"
 
 #: src/ui/window/attachments/recognition.rs
+#, rust-format
 msgid "{value} / {alternative} · OCR passes disagree"
 msgstr "{value} / {alternative} · Les passages OCR ne sont pas acceptés"
 
 #: src/ui/window/attachments/recognition.rs
+#, rust-format
 msgid "{value} · OCR score {score}/100"
 msgstr "{value} · Score OCR {score}/100"
 
@@ -3702,6 +4200,7 @@ msgid "Attach"
 msgstr "Joindre"
 
 #: src/ui/window/attachments.rs
+#, rust-format
 msgid "Files could not be selected: {error}"
 msgstr "Des fichiers n’ont pas pu être sélectionnés : {error}"
 
@@ -3726,12 +4225,14 @@ msgstr ""
 "fois"
 
 #: src/ui/window/attachments.rs
+#, rust-format
 msgid "{count} file added to the library"
 msgid_plural "{count} files added to the library"
 msgstr[0] "{count} fichier ajouté à la bibliothèque"
 msgstr[1] "{count} fichiers ajoutés à la bibliothèque"
 
 #: src/ui/window/attachments.rs
+#, rust-format
 msgid "{count} file attached to the draft"
 msgid_plural "{count} files attached to the draft"
 msgstr[0] "{count} fichier joint au brouillon"
@@ -3742,14 +4243,17 @@ msgid "Pasted image.png"
 msgstr ""
 
 #: src/ui/window/attachments.rs
+#, rust-format
 msgid "Remove {arg1}"
 msgstr "Retirer {arg1}"
 
 #: src/ui/window/attachments.rs
+#, rust-format
 msgid "Attachment could not be removed: {error}"
 msgstr "La pièce jointe n’a pas pu être retirée : {error}"
 
 #: src/ui/window/attachments.rs
+#, rust-format
 msgid "Add Attachments · {count} of {MAX_ATTACHMENTS}"
 msgstr "Ajout de pièces jointes · {count} sur {MAX_ATTACHMENTS}"
 
@@ -3785,6 +4289,7 @@ msgid "Documents are saved in your library"
 msgstr "Les documents sont enregistrés dans votre bibliothèque"
 
 #: src/ui/window/attachments.rs
+#, rust-format
 msgid "Reading page {page} of {total}…"
 msgstr "Lecture page {page} de {total} …"
 
@@ -3801,6 +4306,7 @@ msgid "Active Model · Text Only"
 msgstr "Modèle actif · Texte seul"
 
 #: src/ui/window/attachments.rs
+#, rust-format
 msgid "Open image: {arg1}"
 msgstr "Ouvrir image : {arg1}"
 
@@ -3809,10 +4315,12 @@ msgid "Recognized text"
 msgstr "Texte reconnu"
 
 #: src/ui/window/attachments.rs
+#, rust-format
 msgid "[{arg1}] {arg2} · Page {arg3}"
 msgstr ""
 
 #: src/ui/window/attachments.rs
+#, rust-format
 msgid "Sources ({arg1})"
 msgstr "Sources ({arg1})"
 
@@ -3851,7 +4359,7 @@ msgstr "Sauvegarder modifications"
 msgid "Conversation"
 msgstr "Conversation"
 
-#: src/ui/window/chat_settings.rs
+#: src/ui/window/chat_settings.rs src/ui/window/local_images/profiles.rs
 msgid "Profile"
 msgstr "Profil"
 
@@ -3964,7 +4472,7 @@ msgstr ""
 msgid "Maximum token choices per step"
 msgstr "Nombre maximal de choix de jetons par étape"
 
-#: src/ui/window/chat_settings.rs
+#: src/ui/window/chat_settings.rs src/ui/window/local_images/profiles.rs
 msgid "Seed"
 msgstr ""
 
@@ -4019,6 +4527,7 @@ msgstr ""
 "Valeurs par défaut restaurées. Enregistrez pour appliquer les modifications."
 
 #: src/ui/window/chat_settings.rs
+#, rust-format
 msgid "Profile indicator could not be updated: {error}"
 msgstr "L’indicateur de profil n’a pas pu être mis à jour : {error}"
 
@@ -4027,6 +4536,7 @@ msgid "Chat settings saved"
 msgstr "Paramètres de tchat enregistrés"
 
 #: src/ui/window/chat_settings.rs
+#, rust-format
 msgid "Chat settings could not be saved: {error}"
 msgstr "Les paramètres de tchat n’ont pas pu être enregistrés : {error}"
 
@@ -4137,6 +4647,7 @@ msgstr ""
 "automatiquement ce paramètre."
 
 #: src/ui/window/chat_settings.rs
+#, rust-format
 msgid "{count} character"
 msgid_plural "{count} characters"
 msgstr[0] "{count} caractère"
@@ -4182,6 +4693,7 @@ msgid "Short Description"
 msgstr "Courte description"
 
 #: src/ui/window/chat_settings.rs
+#, rust-format
 msgid "Profile could not be created: {error}"
 msgstr "Le profil n’a pas pu être créé : {error}"
 
@@ -4190,6 +4702,7 @@ msgid "Delete Profile?"
 msgstr "Supprimer profil ?"
 
 #: src/ui/window/chat_settings.rs
+#, rust-format
 msgid "Delete \"{arg1}\"? Existing chats will keep their current settings."
 msgstr ""
 "Supprimer « {arg1} » ? Les tchats existants conserveront leurs paramètres "
@@ -4205,6 +4718,7 @@ msgid "Profile deleted"
 msgstr "Profil supprimé"
 
 #: src/ui/window/chat_settings.rs
+#, rust-format
 msgid "Profile could not be deleted: {error}"
 msgstr "Le profil n’a pas pu être supprimé : {error}"
 
@@ -4223,18 +4737,22 @@ msgid "Use Selected Model"
 msgstr "Utiliser modèle sélectionné"
 
 #: src/ui/window/chat_settings.rs
+#, rust-format
 msgid "{model} (Unavailable)"
 msgstr "{model} (non disponible)"
 
 #: src/ui/window/chat_settings.rs
+#, rust-format
 msgid "{field} must be between 0 and 1"
 msgstr "{field} doit être compris entre 0 et 1"
 
 #: src/ui/window/chat_settings.rs
+#, rust-format
 msgid "{field} must be a number"
 msgstr "{field} doit être un nombre"
 
 #: src/ui/window/chat_settings.rs
+#, rust-format
 msgid "{field} must be 0 or greater"
 msgstr "{field} doit être égal ou supérieur à 0"
 
@@ -4243,6 +4761,7 @@ msgid "Context Window must be between 1 and 262,144 tokens."
 msgstr "La fenêtre de contexte doit être comprise entre 1 et 262144 jetons."
 
 #: src/ui/window/chat_settings.rs
+#, rust-format
 msgid "{field} must be a whole number"
 msgstr "{field} doit être un nombre entier"
 
@@ -4278,6 +4797,11 @@ msgstr "Créer document"
 msgid "Create a document, spreadsheet, or presentation"
 msgstr "Créer un document, feuille de calcul ou présentation"
 
+#: src/ui/window/chat_view.rs src/ui/window/local_images.rs
+#, fuzzy
+msgid "Create Image"
+msgstr "Coller image"
+
 #: src/ui/window/chat_view.rs
 msgid "Ask about your files…"
 msgstr "Posez des questions au sujet de vos fichiers …"
@@ -4302,6 +4826,11 @@ msgstr "Raisonnement : Auto"
 msgid "Use the model’s default reasoning behavior"
 msgstr "Utilise le comportement de raisonnement par défaut du modèle"
 
+#: src/ui/window/chat_view.rs src/ui/window/conversation_export.rs
+#: src/ui/window/privacy.rs
+msgid "Assistant"
+msgstr "Assistant"
+
 #: src/ui/window/chat_view.rs
 msgid "Waiting for response…"
 msgstr "En attente de réponse …"
@@ -4315,6 +4844,7 @@ msgid "Waiting for response"
 msgstr "En attente de réponse"
 
 #: src/ui/window/chat_view.rs
+#, rust-format
 msgid "Reasoning · {arg1}s"
 msgstr "Raisonnement · {arg1}s"
 
@@ -4323,6 +4853,7 @@ msgid "Tools · Check results"
 msgstr "Outils · Vérifier résultats"
 
 #: src/ui/window/chat_view.rs
+#, rust-format
 msgid "Tools · {count} action"
 msgid_plural "Tools · {count} actions"
 msgstr[0] "Outils · {count} action"
@@ -4333,6 +4864,7 @@ msgid "Web Sources"
 msgstr "Sources Web"
 
 #: src/ui/window/chat_view.rs
+#, rust-format
 msgid "Web Sources · {arg1}"
 msgstr "Sources Web · {arg1}"
 
@@ -4345,12 +4877,18 @@ msgid "Search snippet"
 msgstr "Extrait de recherche"
 
 #: src/ui/window/chat_view.rs
+#, rust-format
 msgid "Retrieved {arg1}"
 msgstr "Récupéré {arg1}"
 
 #: src/ui/window/chat_view.rs
 msgid "View source text"
 msgstr "Afficher texte source"
+
+#: src/ui/window/chat_view.rs
+#, rust-format
+msgid "{duration}s"
+msgstr ""
 
 #: src/ui/window/chat_view.rs
 msgid "%B %-d, %-I:%M %p"
@@ -4365,11 +4903,6 @@ msgstr "Système"
 #: src/ui/window/privacy.rs
 msgid "You"
 msgstr "Toi"
-
-#: src/ui/window/chat_view.rs src/ui/window/conversation_export.rs
-#: src/ui/window/privacy.rs
-msgid "Assistant"
-msgstr "Assistant"
 
 #: src/ui/window/chat_view.rs src/ui/window/conversation_export.rs
 #: src/ui/window/privacy.rs
@@ -4496,6 +5029,7 @@ msgid "Base URL"
 msgstr "URL de base"
 
 #: src/ui/window/cloud_setup.rs
+#, rust-format
 msgid ""
 "Enter the API base URL, including its version, such as {example_url}. Do not "
 "append /chat/completions or another endpoint."
@@ -4623,6 +5157,7 @@ msgstr ""
 "fournisseur."
 
 #: src/ui/window/cloud_setup.rs
+#, rust-format
 msgid "{arg1} API Key"
 msgstr "{arg1} clé d'API"
 
@@ -4716,6 +5251,7 @@ msgid "Shell"
 msgstr ""
 
 #: src/ui/window/composer_commands.rs
+#, rust-format
 msgid "Turn off {arg1} in this chat"
 msgstr "Éteindre {arg1} dans ce tchat"
 
@@ -4810,6 +5346,7 @@ msgid "Apply Context Window"
 msgstr "Appliquer fenêtre de contexte"
 
 #: src/ui/window/context_usage.rs
+#, rust-format
 msgid "Use Default ({tokens} tokens)"
 msgstr ""
 
@@ -4823,6 +5360,7 @@ msgid "Context Window Warning"
 msgstr "Avertissement de la fenêtre de contexte"
 
 #: src/ui/window/context_usage.rs
+#, rust-format
 msgid "{tokens} tokens"
 msgstr "{tokens} jetons"
 
@@ -4831,14 +5369,17 @@ msgid "Default"
 msgstr "Par défaut"
 
 #: src/ui/window/context_usage.rs
+#, rust-format
 msgid "Context window could not be saved: {error}"
 msgstr "La fenêtre de contexte n’a pas pu être enregistrée : {error}"
 
 #: src/ui/window/context_usage.rs
+#, rust-format
 msgid "{used} of {capacity} tokens"
 msgstr "{used} sur {capacity} jetons"
 
 #: src/ui/window/context_usage.rs
+#, rust-format
 msgid "{used} tokens"
 msgstr "{used} jetons"
 
@@ -4897,6 +5438,7 @@ msgstr ""
 "laissés de côté pour faire place à une réponse."
 
 #: src/ui/window/context_usage.rs
+#, rust-format
 msgid "Context usage: {usage}"
 msgstr "Utilisation contexte : {usage}"
 
@@ -4952,6 +5494,7 @@ msgstr ""
 "extraits de sources de documents."
 
 #: src/ui/window/conversation_export.rs
+#, rust-format
 msgid "Conversation could not be exported: {error}"
 msgstr "La conversation n’a pas pu être exportée : {error}"
 
@@ -4972,6 +5515,7 @@ msgid "Exported: "
 msgstr "Exporté : "
 
 #: src/ui/window/conversation_export.rs
+#, rust-format
 msgid ""
 "Created document: {arg1} ({arg2})\n"
 "\n"
@@ -4980,6 +5524,7 @@ msgstr ""
 "\n"
 
 #: src/ui/window/conversation_export.rs
+#, rust-format
 msgid ""
 "Web source [{arg1}]: {arg2}\n"
 "{arg3}\n"
@@ -4992,6 +5537,7 @@ msgstr ""
 "\n"
 
 #: src/ui/window/conversation_export.rs
+#, rust-format
 msgid ""
 "Attachment: {arg1} ({arg2})\n"
 "\n"
@@ -5000,6 +5546,7 @@ msgstr ""
 "\n"
 
 #: src/ui/window/conversation_export.rs
+#, rust-format
 msgid ""
 "Source [{arg1}]: {arg2} — page {arg3}\n"
 "\n"
@@ -5016,6 +5563,7 @@ msgid "Export"
 msgstr "Exporter"
 
 #: src/ui/window/conversation_export.rs
+#, rust-format
 msgid "Export destination could not be opened: {error}"
 msgstr "La destination d’exportation n’a pas pu être ouverte : {error}"
 
@@ -5024,6 +5572,7 @@ msgid "Conversation exported"
 msgstr "Conversation exportée"
 
 #: src/ui/window/conversation_export.rs src/ui/window.rs
+#, rust-format
 msgid "Conversation could not be saved: {error}"
 msgstr "La conversation n’a pas pu être enregistrée : {error}"
 
@@ -5032,10 +5581,12 @@ msgid "Archived"
 msgstr "Archivé(s)"
 
 #: src/ui/window/conversation_list.rs
+#, rust-format
 msgid "Folders could not be loaded: {error}"
 msgstr "Les dossiers n’ont pas pu être chargés : {error}"
 
 #: src/ui/window/conversation_list.rs
+#, rust-format
 msgid "Conversations could not be loaded: {error}"
 msgstr "Les conversations n’ont pas pu être chargées : {error}"
 
@@ -5060,6 +5611,7 @@ msgid "Generating Response"
 msgstr "Génération réponse"
 
 #: src/ui/window/conversation_list.rs src/ui/window.rs
+#, rust-format
 msgid "Conversation could not be loaded: {error}"
 msgstr "La conversation n’a pas pu être chargée : {error}"
 
@@ -5116,6 +5668,7 @@ msgid "Conversation renamed"
 msgstr "Conversation renommée"
 
 #: src/ui/window/conversation_list.rs
+#, rust-format
 msgid "Conversation could not be renamed: {error}"
 msgstr "La conversation n’a pas pu être renommée : {error}"
 
@@ -5128,6 +5681,7 @@ msgid "Conversation unpinned"
 msgstr "Conversation désépinglée"
 
 #: src/ui/window/conversation_list.rs
+#, rust-format
 msgid "Conversation could not be updated: {error}"
 msgstr "La conversation n’a pas pu être mise à jour : {error}"
 
@@ -5148,6 +5702,7 @@ msgid "Delete Conversation?"
 msgstr "Supprimer conversation ?"
 
 #: src/ui/window/conversation_list.rs
+#, rust-format
 msgid "Delete \"{title}\" and all of its messages?"
 msgstr "Supprimer « {title} » et tous ses messages ?"
 
@@ -5160,6 +5715,7 @@ msgid "Conversation deleted"
 msgstr "Conversation supprimée"
 
 #: src/ui/window/conversation_list.rs
+#, rust-format
 msgid "Conversation could not be deleted: {error}"
 msgstr "La conversation n’a pas pu être supprimée : {error}"
 
@@ -5237,10 +5793,12 @@ msgid "Moose Log"
 msgstr "Journal de Moose"
 
 #: src/ui/window/diagnostics.rs
+#, rust-format
 msgid "The log could not be read: {error}"
 msgstr "Le journal n’a pas pu être lu : {error}"
 
 #: src/ui/window/diagnostics.rs
+#, rust-format
 msgid ""
 "Moose {arg1}\n"
 "{arg2}\n"
@@ -5253,6 +5811,7 @@ msgstr ""
 "{arg3}"
 
 #: src/ui/window/diagnostics.rs
+#, rust-format
 msgid "Moose {arg1}"
 msgstr "Moose {arg1}"
 
@@ -5289,10 +5848,12 @@ msgid "Sans 9"
 msgstr "Sans 9"
 
 #: src/ui/window/document_creation/pdf.rs
+#, rust-format
 msgid "The PDF page could not be drawn: {error}"
 msgstr "La page PDF n’a pas pu être dessinée : {error}"
 
 #: src/ui/window/document_creation/pdf.rs
+#, rust-format
 msgid "PDF generation failed: {error}"
 msgstr "La génération du PDF a échouée : {error}"
 
@@ -5411,6 +5972,7 @@ msgstr ""
 "une conclusion."
 
 #: src/ui/window/document_creation.rs
+#, rust-format
 msgid ""
 "Create a {format}.\n"
 "\n"
@@ -5421,6 +5983,7 @@ msgstr ""
 "{instructions}"
 
 #: src/ui/window/document_creation.rs
+#, rust-format
 msgid ""
 "Create a {format} named “{title}”.\n"
 "\n"
@@ -5486,10 +6049,12 @@ msgstr ""
 "réponse."
 
 #: src/ui/window/document_creation.rs src/ui/window/generation.rs
+#, rust-format
 msgid "Chat could not be opened: {error}"
 msgstr "Le tchat n’a pas pu être ouvert : {error}"
 
 #: src/ui/window/document_creation.rs
+#, rust-format
 msgid "Document could not be opened: {error}"
 msgstr "Le document n’a pas pu être ouvert : {error}"
 
@@ -5498,6 +6063,7 @@ msgid "Save Document"
 msgstr "Enregistrer document"
 
 #: src/ui/window/document_creation.rs
+#, rust-format
 msgid "Save location could not be opened: {error}"
 msgstr "L’emplacement d’enregistrement n’a pas pu être ouvert : {error}"
 
@@ -5506,6 +6072,7 @@ msgid "Document saved"
 msgstr "Document enregistré"
 
 #: src/ui/window/document_creation.rs
+#, rust-format
 msgid "Document could not be saved: {error}"
 msgstr "Document n’a pas pu être enregistré : {error}"
 
@@ -5559,6 +6126,7 @@ msgid "Folder Name"
 msgstr "Nom dossier"
 
 #: src/ui/window/folders/dialogs.rs
+#, rust-format
 msgid "Delete “{folder}”?"
 msgstr "Supprimer “{folder}” ?"
 
@@ -5616,6 +6184,7 @@ msgid "Search chats"
 msgstr "Recherche tchats"
 
 #: src/ui/window/folders.rs
+#, rust-format
 msgid "Search in {folder}"
 msgstr "Rechercher dans {folder}"
 
@@ -5632,12 +6201,27 @@ msgid "Undo"
 msgstr "Défaire"
 
 #: src/ui/window/folders.rs
+#, rust-format
 msgid "Folders could not be updated: {error}"
 msgstr "Les dossiers n’ont pas pu être mis à jour : {error}"
 
 #: src/ui/window/generation.rs
+#, fuzzy
+msgid "Stop Image Generation"
+msgstr "Stopper la génération"
+
+#: src/ui/window/generation.rs
 msgid "Stop Background Response"
 msgstr "Arrêter la réponse en arrière-plan"
+
+#: src/ui/window/generation.rs
+#, fuzzy
+msgid "An image is being generated in another chat"
+msgstr "Une réponse est en cours de génération dans un autre tchat"
+
+#: src/ui/window/generation.rs src/ui/window.rs
+msgid "A response is being generated in another chat"
+msgstr "Une réponse est en cours de génération dans un autre tchat"
 
 #: src/ui/window/generation.rs
 msgid "Wait for the current response, or stop it to send this draft"
@@ -5648,6 +6232,7 @@ msgid "Send Message"
 msgstr "Envoyer message"
 
 #: src/ui/window/generation.rs
+#, rust-format
 msgid "Draft could not be cleared: {error}"
 msgstr "Le brouillon n’a pas pu être effacé : {error}"
 
@@ -5660,10 +6245,12 @@ msgid "The connection closed before the response finished"
 msgstr "La connexion a été fermée avant que la réponse ne soit terminée"
 
 #: src/ui/window/generation.rs src/ui/window/workspace.rs
+#, rust-format
 msgid "Response could not be saved: {error}"
 msgstr "La réponse n’a pas pu être enregistrée : {error}"
 
 #: src/ui/window/generation.rs
+#, rust-format
 msgid "Generation failed: {error}"
 msgstr "Génération échouée : {error}"
 
@@ -5723,7 +6310,736 @@ msgstr "Afficher barre latérale"
 msgid "Main Menu"
 msgstr "Menu principal"
 
+#: src/ui/window/local_images.rs src/ui/window/local_images/models.rs
+#: src/ui/window/model_manager.rs
+#, fuzzy
+msgid "Image Models"
+msgstr "Modèles plus grands"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Finish or stop the current generation first."
+msgstr "Terminez d’abord la génération active"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Generate"
+msgstr "Générés"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Prompt"
+msgstr "Invite du système"
+
+#: src/ui/window/local_images.rs src/ui/window/model_manager/requirements.rs
+msgid "Model"
+msgstr "Modèle"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Reference Image"
+msgstr "Préférence"
+
+#: src/ui/window/local_images.rs
+msgid "Remove Reference Image"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Replace…"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Add Image…"
+msgstr "Ajouter modèle …"
+
+#: src/ui/window/local_images.rs
+msgid "Edit"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Describe what should change…"
+msgstr "Décrire les images jointes."
+
+#: src/ui/window/local_images.rs
+msgid "Describe the image you want to create…"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+msgid "Install the local image engine to continue."
+msgstr ""
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Download a model that can edit images."
+msgstr "Modèles capables de comprendre les images"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Download a model to create images."
+msgstr "Télécharger un modèle depuis Ollama ou Hugging Face"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Get Models"
+msgstr "Modèles"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Set Up"
+msgstr "Mis en place pour moi"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "The image prompt is too long."
+msgstr "La référence du modèle est trop longue."
+
+#: src/ui/window/local_images.rs
+msgid "Choose Reference Image"
+msgstr ""
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "The reference image could not be read."
+msgstr "La page n’a pas pu être lue."
+
+#: src/ui/window/local_images.rs src/ui/window/local_images/models.rs
+#: src/ui/window/local_images/upscale.rs
+#, fuzzy
+msgid "Finish the active operation first."
+msgstr "Terminez d’abord la génération active"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Enter an image prompt."
+msgstr "Utiliser une image ou un document"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "This model does not support the selected operation."
+msgstr "Ce modèle ne soutient pas le raisonnement"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "The image engine stopped unexpectedly."
+msgstr "L’extraction de texte s’est arrêtée de manière inattendue"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Image ready"
+msgstr "Page lue"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Choose a PNG, JPEG, or WebP image."
+msgstr "Ce fichier n’est pas une image PNG, JPEG ou WebP prise en charge"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Editing Image…"
+msgstr "Lecture page …"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Generating Image…"
+msgstr "Lecture page …"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Image Generation Cancelled"
+msgstr "Génération annulée"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Image Generation Failed"
+msgstr "La génération a échoué"
+
+#: src/ui/window/local_images.rs src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs src/ui/window/local_images/upscale.rs
+#, fuzzy
+msgid "Cancelling…"
+msgstr "Calcul …"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Finishing Image…"
+msgstr "Terminer …"
+
+#: src/ui/window/local_images.rs
+#, fuzzy
+msgid "Save Image"
+msgstr "Coller image"
+
+#: src/ui/window/local_images.rs src/ui/window/local_images/upscale.rs
+#, fuzzy
+msgid "Image saved"
+msgstr "Images"
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Your local AI engine, managed by Moose."
+msgstr "Votre moteur d’IA local, géré par Moose."
+
+#: src/ui/window/local_images/managed_engine.rs
+#, fuzzy
+msgid "Your image models and chats are kept."
+msgstr "Vos modèles, tchats et connexions sont conservés."
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Managed Stable Diffusion"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Repair Installation"
+msgstr "Réparation d'installation"
+
+#: src/ui/window/local_images/managed_engine.rs
+#, fuzzy
+msgid "Remove Engine…"
+msgstr "Retirer …"
+
+#: src/ui/window/local_images/managed_engine.rs
+#, fuzzy
+msgid "System installation"
+msgstr "Réparation d'installation"
+
+#: src/ui/window/local_images/managed_engine.rs
+#, fuzzy
+msgid "Unavailable"
+msgstr " · Indisponible"
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Update Stable Diffusion"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#, fuzzy
+msgid "Repair Stable Diffusion"
+msgstr "Réparation d'installation"
+
+#: src/ui/window/local_images/managed_engine.rs
+#, fuzzy
+msgid "Install Stable Diffusion"
+msgstr "Version installée"
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+#, rust-format
+msgid "Reinstall {repair_version} and keep your data"
+msgstr "Réinstalle {repair_version} et conserve vos données"
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Update available"
+msgstr "Mise à jour disponible"
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs
+msgid "Repair required"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Using the system installation"
+msgstr "Restauration de l’installation précédente"
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Reinstall Stable Diffusion?"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Update Stable Diffusion?"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#, fuzzy
+msgid "Install Stable Diffusion?"
+msgstr "Version installée"
+
+#: src/ui/window/local_images/managed_engine.rs
+#, rust-format
+msgid ""
+"Download {version} from GitHub ({download_size}). The engine uses "
+"{installed_size} once installed."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#, rust-format
+msgid "Download {version} from GitHub ({download_size})."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Download and Install"
+msgstr "Téléchargement annulé"
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Check for Updates"
+msgstr "Vérifier si mises à jour"
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Checking for Updates…"
+msgstr "Vérification si mises à jour …"
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Checking for updates"
+msgstr "Vérification de mises à jour"
+
+#: src/ui/window/local_images/managed_engine.rs
+#, fuzzy
+msgid "The update check was interrupted."
+msgstr "L’extraction de page a été interrompue."
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+#, rust-format
+msgid "Last checked: {timestamp}"
+msgstr "Dernière vérification : {timestamp}"
+
+#: src/ui/window/local_images/managed_engine.rs
+#, fuzzy
+msgid "No compatible release found"
+msgstr "Pas de dossiers trouvés"
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "The engine package already available in Moose can still be used."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Up to date"
+msgstr "À jour"
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Update check failed"
+msgstr "Échec de la vérification de mise à jour"
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Connecting…"
+msgstr "Connexion"
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Installing Stable Diffusion"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs src/ui/window/model_manager.rs
+#, rust-format
+msgid "Downloading · {arg1} of {arg2}"
+msgstr "Téléchargement · {arg1} de {arg2}"
+
+#: src/ui/window/local_images/managed_engine.rs
+#, fuzzy
+msgid "Preparing the image engine…"
+msgstr "Préparation fichiers …"
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Checking device compatibility…"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs src/ui/window/model_manager.rs
+msgid "Ready to use"
+msgstr "Prêt à l'emploi"
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Stable Diffusion is ready. Your image models are kept."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/local_images/models.rs src/ui/window/managed_runtime.rs
+msgid "Installation cancelled"
+msgstr "Installation annulée"
+
+#: src/ui/window/local_images/managed_engine.rs
+#: src/ui/window/managed_runtime.rs
+msgid "Installation failed"
+msgstr "L'installation a échouée"
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Remove Local Image Engine?"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid ""
+"Remove the downloaded engine from this device? Installed image models will "
+"be kept."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Removing Stable Diffusion"
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#, fuzzy
+msgid "Image engine removal was interrupted."
+msgstr "L’extraction de page a été interrompue."
+
+#: src/ui/window/local_images/managed_engine.rs
+msgid "Your image models are kept."
+msgstr ""
+
+#: src/ui/window/local_images/managed_engine.rs
+#, fuzzy
+msgid "Removal failed"
+msgstr "Retirer"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Installed Models"
+msgstr "Aucun modèle installé"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Browse Editing Models"
+msgstr "Parcourir les modèles de Hugging Face"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Browse Models"
+msgstr "Afficher modèles"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "No Models Installed"
+msgstr "Aucun modèle chargé"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Download a model that can edit images on this device."
+msgstr "Télécharge vers {arg1} sur cet appareil."
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Download a model to generate images on this device."
+msgstr "Télécharge vers {arg1} sur cet appareil."
+
+#: src/ui/window/local_images/models.rs
+msgid "Local Image Engine"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Image Tools"
+msgstr "Images"
+
+#: src/ui/window/local_images/models.rs
+msgid "Increases image resolution"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy, rust-format
+msgid "Version {version}"
+msgstr "Préparation {version}"
+
+#: src/ui/window/local_images/models.rs
+msgid "Installation required to create images"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs src/ui/window/model_manager.rs
+msgid "Use"
+msgstr "Utiliser"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Generates images"
+msgstr "Générés"
+
+#: src/ui/window/local_images/models.rs
+msgid "Generates images and creates variations"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Generates images and edits with instructions"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Edits images"
+msgstr "Éditer message"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "About This Model"
+msgstr "Modèle actif"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Recommended For"
+msgstr "Local recommandé par défaut."
+
+#: src/ui/window/local_images/models.rs
+msgid "Capabilities"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Model Card and License"
+msgstr "Téléchargement du modèle annulé"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Installed Size"
+msgstr "Installé"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Model Files"
+msgstr "Filtres de modèles"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Remove Model…"
+msgstr "Retirer modèle"
+
+#: src/ui/window/local_images/models.rs src/ui/window/model_manager.rs
+msgid "Download Size"
+msgstr "Taille de téléchargement"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Download…"
+msgstr "Téléchargement …"
+
+#: src/ui/window/local_images/models.rs
+msgid "Enlarges existing images by four times per side"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Remove Upscaler…"
+msgstr "Retirer …"
+
+#: src/ui/window/local_images/models.rs
+msgid "Remove Real-ESRGAN?"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+msgid "Remove the downloaded upscaler files from this device?"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Upscaler removed"
+msgstr "Modèle retiré"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Remove Image Model?"
+msgstr "Retirer modèle"
+
+#: src/ui/window/local_images/models.rs
+#, rust-format
+msgid "Remove the downloaded files for {model} from this device?"
+msgstr ""
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Model removal was interrupted."
+msgstr "L’extraction de page a été interrompue."
+
+#: src/ui/window/local_images/models.rs src/ui/window/model_manager.rs
+msgid "Model removed"
+msgstr "Modèle retiré"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy, rust-format
+msgid "Download {model}?"
+msgstr "Télécharger {model}"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy, rust-format
+msgid ""
+"This model requires a {size} download and will be stored on this device."
+msgstr ""
+"Les fournisseurs distants nécessitent HTTPS. HTTP est uniquement autorisé "
+"sur cet appareil."
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy, rust-format
+msgid "Downloading {model}"
+msgstr "Télécharger {model}"
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Installation was interrupted."
+msgstr "L’extraction de page a été interrompue."
+
+#: src/ui/window/local_images/models.rs
+#, fuzzy
+msgid "Model installed"
+msgstr "Non installé"
+
+#: src/ui/window/local_images/profiles.rs
+#, fuzzy
+msgid "Image Settings"
+msgstr "Paramètres d’instance"
+
+#: src/ui/window/local_images/profiles.rs
+#, fuzzy
+msgid "Image Size"
+msgstr "Image"
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Width"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Height"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Pixels"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Sampling"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Steps"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+#, fuzzy
+msgid "Custom Steps"
+msgstr "Personnaliser"
+
+#: src/ui/window/local_images/profiles.rs
+#, fuzzy
+msgid "Use the engine’s default when turned off"
+msgstr "Utilise le comportement de raisonnement par défaut du modèle"
+
+#: src/ui/window/local_images/profiles.rs
+#, fuzzy
+msgid "Guidance"
+msgstr "Avancé"
+
+#: src/ui/window/local_images/profiles.rs
+#, fuzzy
+msgid "Custom Guidance"
+msgstr "Fournisseur personnalisé"
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Control how closely the result follows the prompt"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Fixed Seed"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Use the same starting noise for repeatable results"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Processing"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Use CPU"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Use when the graphics card cannot load the model"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+#, fuzzy
+msgid "Custom"
+msgstr "Personnaliser"
+
+#: src/ui/window/local_images/profiles.rs
+#, rust-format
+msgid "{steps} steps required by this model"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+#, rust-format
+msgid "{size} · {steps} step"
+msgid_plural "{size} · {steps} steps"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/window/local_images/profiles.rs
+#, fuzzy
+msgid "CPU selected"
+msgstr "Aucun modèle sélectionné"
+
+#: src/ui/window/local_images/profiles.rs
+#, fuzzy
+msgid "Checking GPU…"
+msgstr "Vérification"
+
+#: src/ui/window/local_images/profiles.rs
+#, fuzzy
+msgid "GPU available"
+msgstr "Mise à jour disponible"
+
+#: src/ui/window/local_images/profiles.rs
+#, fuzzy
+msgid "No GPU detected"
+msgstr "Aucun modèle sélectionné"
+
+#: src/ui/window/local_images/profiles.rs
+msgid "Device unverified"
+msgstr ""
+
+#: src/ui/window/local_images/profiles.rs
+#, rust-format
+msgid "{summary} · {device}"
+msgstr ""
+
+#: src/ui/window/local_images/upscale.rs
+#, fuzzy, rust-format
+msgid "Download {size} to increase the resolution of images on this device."
+msgstr "Télécharge vers {arg1} sur cet appareil."
+
+#: src/ui/window/local_images/upscale.rs
+#, fuzzy
+msgid "Download Real-ESRGAN?"
+msgstr "Télécharger modèle"
+
+#: src/ui/window/local_images/upscale.rs
+#, fuzzy
+msgid "Download and Upscale"
+msgstr "Téléchargement annulé"
+
+#: src/ui/window/local_images/upscale.rs
+#, fuzzy
+msgid "Upscaling was interrupted."
+msgstr "L’extraction de page a été interrompue."
+
+#: src/ui/window/local_images/upscale.rs
+msgid "Increase Resolution"
+msgstr ""
+
+#: src/ui/window/local_images/upscale.rs
+#, fuzzy
+msgid "Downloading Real-ESRGAN…"
+msgstr "Téléchargement …"
+
+#: src/ui/window/local_images/upscale.rs
+#, fuzzy
+msgid "Increasing image resolution…"
+msgstr "Vérification de la prise en charge des images …"
+
+#: src/ui/window/local_images/upscale.rs
+#, fuzzy
+msgid "Save Upscaled Image"
+msgstr "Coller image"
+
 #: src/ui/window/managed_install.rs
+#, rust-format
 msgid "Verifying {arg1}"
 msgstr "Vérification de {arg1}"
 
@@ -5744,14 +7060,17 @@ msgid "Restoring the previous installation"
 msgstr "Restauration de l’installation précédente"
 
 #: src/ui/window/managed_install.rs
+#, rust-format
 msgid "Ollama {version} installed"
 msgstr "Ollama {version} installé"
 
 #: src/ui/window/managed_install.rs
+#, rust-format
 msgid "Downloading {arg1} of {arg2}"
 msgstr "Téléchargement {arg1} de {arg2}"
 
 #: src/ui/window/managed_install.rs
+#, rust-format
 msgid "Downloading {arg1}"
 msgstr "Téléchargement {arg1}"
 
@@ -5832,24 +7151,13 @@ msgid "Retry"
 msgstr "Réessayer"
 
 #: src/ui/window/managed_install.rs
+#, rust-format
 msgid "Ollama start failed: {error}"
 msgstr "Le démarrage d’Ollama a échoué : {error}"
 
 #: src/ui/window/managed_install.rs
 msgid "Ollama start failed"
 msgstr "Le démarrage d’Ollama a échoué"
-
-#: src/ui/window/managed_runtime.rs
-msgid "An Ollama update is available"
-msgstr "Une mise à jour d’Ollama est disponible"
-
-#: src/ui/window/managed_runtime.rs
-msgid "Review"
-msgstr "Examiner"
-
-#: src/ui/window/managed_runtime.rs
-msgid "Your local AI engine, managed by Moose."
-msgstr "Votre moteur d’IA local, géré par Moose."
 
 #: src/ui/window/managed_runtime.rs
 msgid "Installed Version"
@@ -5860,28 +7168,25 @@ msgid "Available Version"
 msgstr "Version disponible"
 
 #: src/ui/window/managed_runtime.rs
-msgid "Official stable release. Included with Moose: {arg1}."
-msgstr "Version stable officielle. Incluse avec Moose : {arg1}."
+msgid "An Ollama update is available"
+msgstr "Une mise à jour d’Ollama est disponible"
 
 #: src/ui/window/managed_runtime.rs
-msgid "Update Ollama"
-msgstr "Mettre à jour Ollama"
+msgid "Review"
+msgstr "Examiner"
+
+#: src/ui/window/managed_runtime.rs
+#, rust-format
+msgid "Official stable release. Included with Moose: {arg1}."
+msgstr "Version stable officielle. Incluse avec Moose : {arg1}."
 
 #: src/ui/window/managed_runtime.rs
 msgid "Your models, chats, and connections are kept."
 msgstr "Vos modèles, tchats et connexions sont conservés."
 
 #: src/ui/window/managed_runtime.rs
-msgid "Check for Updates"
-msgstr "Vérifier si mises à jour"
-
-#: src/ui/window/managed_runtime.rs
 msgid "Add Managed Connection"
 msgstr "Ajout connexion gérée"
-
-#: src/ui/window/managed_runtime.rs
-msgid "Repair Installation"
-msgstr "Réparation d'installation"
 
 #: src/ui/window/managed_runtime.rs
 msgid "Cancelling. The partial download will be kept for retry."
@@ -5890,16 +7195,17 @@ msgstr ""
 "tentative."
 
 #: src/ui/window/managed_runtime.rs
+#, rust-format
 msgid "Last checked: {date} at {time} UTC"
 msgstr "Dernière vérification : {date} à {time} UTC"
 
 #: src/ui/window/managed_runtime.rs
-msgid "Last checked: {timestamp}"
-msgstr "Dernière vérification : {timestamp}"
-
-#: src/ui/window/managed_runtime.rs
 msgid "Unknown version"
 msgstr "Version inconnue"
+
+#: src/ui/window/managed_runtime.rs
+msgid "Update Ollama"
+msgstr "Mettre à jour Ollama"
 
 #: src/ui/window/managed_runtime.rs
 msgid "Install Ollama"
@@ -5910,32 +7216,8 @@ msgid "Version unavailable"
 msgstr "Version indisponible"
 
 #: src/ui/window/managed_runtime.rs
-msgid "Update available"
-msgstr "Mise à jour disponible"
-
-#: src/ui/window/managed_runtime.rs
-msgid "Reinstall {repair_version} and keep your data"
-msgstr "Réinstalle {repair_version} et conserve vos données"
-
-#: src/ui/window/managed_runtime.rs
-msgid "Checking for Updates…"
-msgstr "Vérification si mises à jour …"
-
-#: src/ui/window/managed_runtime.rs
-msgid "Checking for updates"
-msgstr "Vérification de mises à jour"
-
-#: src/ui/window/managed_runtime.rs
 msgid "The update check stopped. Try again."
 msgstr "La vérification de mises à jour s’est arrêtée. Réessayer."
-
-#: src/ui/window/managed_runtime.rs
-msgid "Update check failed"
-msgstr "Échec de la vérification de mise à jour"
-
-#: src/ui/window/managed_runtime.rs
-msgid "Up to date"
-msgstr "À jour"
 
 #: src/ui/window/managed_runtime.rs
 msgid "The installed version is unknown. Use Repair Installation."
@@ -5975,21 +7257,9 @@ msgstr ""
 msgid "Restoring previous version"
 msgstr "Restauration version précédente"
 
-#: src/ui/window/managed_runtime.rs src/ui/window/model_manager.rs
-msgid "Ready to use"
-msgstr "Prêt à l'emploi"
-
 #: src/ui/window/managed_runtime.rs
 msgid "Ollama is ready. Your models and chats have been preserved."
 msgstr "Ollama est prêt. Vos modèles et tchats ont été conservés."
-
-#: src/ui/window/managed_runtime.rs
-msgid "Installation cancelled"
-msgstr "Installation annulée"
-
-#: src/ui/window/managed_runtime.rs
-msgid "Installation failed"
-msgstr "L'installation a échouée"
 
 #: src/ui/window/managed_runtime.rs
 msgid "Ollama & Diagnostics"
@@ -6026,6 +7296,7 @@ msgid "Spreadsheet"
 msgstr "Feuille de calcul"
 
 #: src/ui/window/math_view.rs
+#, rust-format
 msgid "Copy formula: {arg1}"
 msgstr "Copie formule : {arg1}"
 
@@ -6046,24 +7317,19 @@ msgid "LaTeX source"
 msgstr "Source LaTeX"
 
 #: src/ui/window/message_actions.rs
+#, rust-format
 msgid "Message action could not be completed: {error}"
 msgstr "Action du message n’a pas pu être terminée : {error}"
 
 #: src/ui/window/message_actions.rs
+#, rust-format
 msgid "Conversation could not be displayed: {error}"
 msgstr "La conversation n’a pas pu être affichée : {error}"
 
 #: src/ui/window/message_actions.rs
+#, rust-format
 msgid "Message could not be displayed: {error}"
 msgstr "Le message n’a pas pu être affiché : {error}"
-
-#: src/ui/window/message_actions.rs
-msgid "Copy Message"
-msgstr "Copier message"
-
-#: src/ui/window/message_actions.rs
-msgid "Copied"
-msgstr "Copié"
 
 #: src/ui/window/message_actions.rs
 msgid "Edit Message"
@@ -6098,12 +7364,43 @@ msgid "Switch versions to restore their conversation"
 msgstr "Basculer versions pour restaurer leur conversation"
 
 #: src/ui/window/message_actions.rs
+msgid "Increase Resolution…"
+msgstr ""
+
+#: src/ui/window/message_actions.rs
 msgid "Continue in New Chat"
 msgstr "Continuer dans nouveau tchat"
 
 #: src/ui/window/message_actions.rs
 msgid "More Message Actions"
 msgstr "Plus d’actions de message"
+
+#: src/ui/window/message_actions.rs
+msgid "Copy Message"
+msgstr "Copier message"
+
+#: src/ui/window/message_actions.rs
+msgid "Copied"
+msgstr "Copié"
+
+#: src/ui/window/message_actions.rs
+#, fuzzy
+msgid "Save Image…"
+msgstr "Enregistrer sous …"
+
+#: src/ui/window/message_actions.rs
+#, fuzzy
+msgid "Retry Image"
+msgstr "Image suivante"
+
+#: src/ui/window/message_actions.rs
+#, fuzzy
+msgid "Generate Again"
+msgstr "Générés"
+
+#: src/ui/window/message_actions.rs
+msgid "Edit with AI"
+msgstr ""
 
 #: src/ui/window/message_actions.rs
 msgid "New chat created. The original conversation is unchanged."
@@ -6142,6 +7439,7 @@ msgid "Download on Remote Provider?"
 msgstr "Télécharger sur le fournisseur distant ?"
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid "The model will be downloaded by {arg1} at {arg2}."
 msgstr "Le modèle sera téléchargé par {arg1} à {arg2}."
 
@@ -6155,6 +7453,7 @@ msgid "The connection changed. Try downloading the model again."
 msgstr "La connexion a changé. Essayez de télécharger à nouveau le modèle."
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid "Download jobs could not be loaded: {error}"
 msgstr "Les tâches de téléchargement n’ont pas pu être chargées : {error}"
 
@@ -6197,10 +7496,12 @@ msgid "Download history cleared"
 msgstr "Historique de téléchargement effacé"
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid "Download history could not be cleared: {error}"
 msgstr "L’historique des téléchargements n’a pas pu être effacé : {error}"
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid "Updated {arg1}"
 msgstr "Mis à jour {arg1}"
 
@@ -6225,14 +7526,17 @@ msgid "Failed"
 msgstr "Échoué"
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid "{completed} of {total}"
 msgstr "{completed} de {total}"
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid "{size} downloaded"
 msgstr "{size} téléchargé"
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid "{size} total"
 msgstr "{size} au total"
 
@@ -6245,14 +7549,17 @@ msgid "Finish the active model deletion first"
 msgstr "Terminez d’abord la suppression du modèle actif"
 
 #: src/ui/window/model_actions.rs src/ui/window.rs
+#, rust-format
 msgid "Download job could not be saved: {error}"
 msgstr "La tâche de téléchargement n’a pas pu être enregistrée : {error}"
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid "Model: {target_model}; server: {arg1}"
 msgstr "Modèle : {target_model} ; serveur : {arg1}"
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid ""
 "Model: {target_model}\n"
 "Server: {arg1}\n"
@@ -6265,6 +7572,7 @@ msgstr ""
 "{error}"
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid "Download progress could not be saved: {error}"
 msgstr "La progression du téléchargement n’a pas pu être enregistrée : {error}"
 
@@ -6273,10 +7581,12 @@ msgid "Model download complete"
 msgstr "Téléchargement du modèle terminé"
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid "Download job could not be saved: {save_error}"
 msgstr "La tâche de téléchargement n’a pas pu être enregistrée : {save_error}"
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid ""
 "Provider: {arg1} at {arg2}\n"
 "{error}"
@@ -6305,12 +7615,14 @@ msgid "A model deletion is already running"
 msgstr "Une suppression de modèle est déjà en cours"
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid "Delete \"{model}\" from Ollama? You can download it again later."
 msgstr ""
 "Supprimer \"{model}\" d’Ollama ? Vous pourrez le télécharger à nouveau plus "
 "tard."
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid ""
 "Delete \"{model}\" from {arg1} at {arg2}? This changes the remote provider."
 msgstr ""
@@ -6332,6 +7644,7 @@ msgid "Model Deleted"
 msgstr "Modèle supprimé"
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid "{model} was removed from Ollama."
 msgstr "{model} a été retiré d’Ollama."
 
@@ -6366,6 +7679,7 @@ msgstr ""
 "tchat."
 
 #: src/ui/window/model_actions.rs
+#, rust-format
 msgid ""
 "Moose {arg1}\n"
 "Model: {model}\n"
@@ -6485,10 +7799,12 @@ msgid "Browse Hugging Face Models"
 msgstr "Parcourir les modèles de Hugging Face"
 
 #: src/ui/window/model_download.rs
+#, rust-format
 msgid "Downloads to {arg1} on this device."
 msgstr "Télécharge vers {arg1} sur cet appareil."
 
 #: src/ui/window/model_download.rs
+#, rust-format
 msgid "Downloads to {arg1} at {arg2}."
 msgstr ""
 
@@ -6571,6 +7887,7 @@ msgid "Chat and writing"
 msgstr "Tchat et écriture"
 
 #: src/ui/window/model_manager/requirements.rs
+#, rust-format
 msgid ""
 "About {ram} GiB of available RAM for CPU-only use. Leave additional memory "
 "for the system and other apps."
@@ -6580,6 +7897,7 @@ msgstr ""
 "autres applications."
 
 #: src/ui/window/model_manager/requirements.rs
+#, rust-format
 msgid ""
 "Model files are about {arg1}. Full GPU execution also needs VRAM for context "
 "and runtime. The exact VRAM minimum is not verified."
@@ -6589,6 +7907,7 @@ msgstr ""
 "exact de VRAM n’est pas vérifié."
 
 #: src/ui/window/model_manager/requirements.rs
+#, rust-format
 msgid ""
 "About {arg1} for model files. Ollama and its runtime need additional disk "
 "space. Shared files may reduce the additional space used."
@@ -6604,16 +7923,13 @@ msgstr ""
 "Non disponible pour cette connexion. Vérifiez le matériel du serveur Ollama."
 
 #: src/ui/window/model_manager/requirements.rs
+#, rust-format
 msgid "{arg1_formatted} GiB available on this device. {arg2}."
 msgstr "{arg1_formatted} GiB disponible sur cet appareil. {arg2}."
 
 #: src/ui/window/model_manager/requirements.rs
 msgid "Technical Details"
 msgstr "Détails techniques"
-
-#: src/ui/window/model_manager/requirements.rs
-msgid "Model"
-msgstr "Modèle"
 
 #: src/ui/window/model_manager/requirements.rs
 msgid "RAM for CPU Use (Estimated)"
@@ -6645,6 +7961,7 @@ msgstr ""
 "processeur et du modèle."
 
 #: src/ui/window/model_manager/requirements.rs
+#, rust-format
 msgid ""
 "Moose defaults to {arg1} tokens. Chat settings can override this value; "
 "longer contexts and images can use substantially more memory."
@@ -8045,10 +9362,6 @@ msgid "Model filters"
 msgstr "Filtres de modèles"
 
 #: src/ui/window/model_manager.rs
-msgid "Download Size"
-msgstr "Taille de téléchargement"
-
-#: src/ui/window/model_manager.rs
 msgid "Any size"
 msgstr "Toutes tailles"
 
@@ -8125,6 +9438,7 @@ msgid "Loading Models"
 msgstr "Chargement modèles"
 
 #: src/ui/window/model_manager.rs
+#, rust-format
 msgid "Filters ({extra_count} active)"
 msgstr "Filtres ({extra_count} actifs)"
 
@@ -8133,6 +9447,7 @@ msgid "Memory guidance is unavailable for this connection."
 msgstr "Le guidage mémoire n’est pas disponible pour cette connexion."
 
 #: src/ui/window/model_manager.rs
+#, rust-format
 msgid "{arg1_formatted} GiB available · Memory estimates are approximate"
 msgstr ""
 "{arg1_formatted} GiB disponible · Les estimations de mémoire sont "
@@ -8167,6 +9482,7 @@ msgid "Try another task or clear your search and filters."
 msgstr "Essayez une autre tâche ou effacez votre recherche et vos filtres."
 
 #: src/ui/window/model_manager.rs
+#, rust-format
 msgid ""
 "Model: {model}\n"
 "Preparing download"
@@ -8187,10 +9503,7 @@ msgid "Downloading…"
 msgstr "Téléchargement …"
 
 #: src/ui/window/model_manager.rs
-msgid "Downloading · {arg1} of {arg2}"
-msgstr "Téléchargement · {arg1} de {arg2}"
-
-#: src/ui/window/model_manager.rs
+#, rust-format
 msgid ""
 "Model: {model}\n"
 "Status: {arg1}\n"
@@ -8201,6 +9514,7 @@ msgstr ""
 "{subtitle}"
 
 #: src/ui/window/model_manager.rs
+#, rust-format
 msgid ""
 "\n"
 "Digest: {digest}"
@@ -8213,6 +9527,7 @@ msgid "Removing model…"
 msgstr "Retrait du modèle …"
 
 #: src/ui/window/model_manager.rs
+#, rust-format
 msgid ""
 "Model: {model}\n"
 "Removing model from Ollama"
@@ -8221,20 +9536,13 @@ msgstr ""
 "Retrait du modèle d’Ollama"
 
 #: src/ui/window/model_manager.rs
-msgid "Model removed"
-msgstr "Modèle retiré"
-
-#: src/ui/window/model_manager.rs
 msgid "Open details for more information"
 msgstr "Ouvrez détails pour plus d’informations"
 
 #: src/ui/window/model_manager.rs
+#, rust-format
 msgid "{arg1} · Not a chat model"
 msgstr "{arg1} · Pas un modèle de tchat"
-
-#: src/ui/window/model_manager.rs
-msgid "Use"
-msgstr "Utiliser"
 
 #: src/ui/window/model_manager.rs
 msgid "Model Options"
@@ -8253,6 +9561,7 @@ msgid "Download from Hugging Face"
 msgstr "Télécharger depuis Hugging Face"
 
 #: src/ui/window/model_manager.rs
+#, rust-format
 msgid "{arg1} · View details and other versions"
 msgstr "{arg1} · Voir les détails et autres versions"
 
@@ -8269,22 +9578,27 @@ msgid "Versions"
 msgstr "Versions"
 
 #: src/ui/window/model_manager.rs
+#, rust-format
 msgid "{arg1} · Recommended"
 msgstr "{arg1} · Recommandé"
 
 #: src/ui/window/model_manager.rs
+#, rust-format
 msgid "Start a new chat with {model}"
 msgstr "Commencer un nouveau tchat avec {model}"
 
 #: src/ui/window/model_manager.rs
+#, rust-format
 msgid "Download {model}"
 msgstr "Télécharger {model}"
 
 #: src/ui/window/model_manager.rs
+#, rust-format
 msgid "Use {model}"
 msgstr "Utiliser {model}"
 
 #: src/ui/window/model_manager.rs
+#, rust-format
 msgid "Modified {arg1}"
 msgstr ""
 
@@ -8486,6 +9800,7 @@ msgid "_Reset"
 msgstr "_Réinitialiser"
 
 #: src/ui/window/preferences/shortcuts.rs
+#, rust-format
 msgid "Restore default shortcut: {shortcut}"
 msgstr "Restaurer raccourci par défaut : {shortcut}"
 
@@ -8502,10 +9817,12 @@ msgid "This key cannot be used as a shortcut"
 msgstr "Cette touche ne peut pas être utilisée comme raccourci"
 
 #: src/ui/window/preferences/shortcuts.rs
+#, rust-format
 msgid "{description} Current shortcut: {shortcut}. Activate to change it."
 msgstr "{description} Raccourci actuel : {shortcut}. Activez pour le changer."
 
 #: src/ui/window/preferences/shortcuts.rs
+#, rust-format
 msgid "Shortcut: {shortcut}"
 msgstr "Raccourci : {shortcut}"
 
@@ -8537,17 +9854,16 @@ msgstr "Local seulement"
 
 #: src/ui/window/privacy.rs
 msgid ""
-"Only use Ollama managed by Moose. Web tools, cloud and external Ollama "
-"connections are blocked."
+"Run inference on this device using Moose-managed engines. Cloud providers, "
+"external connections and web tools are blocked."
 msgstr ""
-"Utiliser uniquement Ollama géré par Moose. Les outils Web, le cloud et les "
-"connexions externes à Ollama sont bloqués."
 
 #: src/ui/window/privacy.rs
 msgid "Privacy setting could not be saved"
 msgstr "Le paramètre de confidentialité n’a pas pu être enregistré"
 
 #: src/ui/window/privacy.rs
+#, rust-format
 msgid ""
 "Messages: {arg1}\n"
 "Files: {arg2}\n"
@@ -8612,6 +9928,7 @@ msgid "Provider Sharing Permissions"
 msgstr "Autorisations de partage du fournisseur"
 
 #: src/ui/window/privacy.rs
+#, rust-format
 msgid "Ask again in all chats with {arg1}. Also resets file sharing."
 msgstr ""
 "Reposer la question dans tous les tchats avec {arg1}. Réinitialise également "
@@ -8622,6 +9939,7 @@ msgid "Sharing permission could not be loaded"
 msgstr "L’autorisation de partage n’a pas pu être chargée"
 
 #: src/ui/window/privacy.rs
+#, rust-format
 msgid ""
 "Send this conversation's context to {arg1} at {arg2}?\n"
 "\n"
@@ -8684,6 +10002,7 @@ msgid "Share Context with Provider?"
 msgstr "Partager contexte avec fournisseur ?"
 
 #: src/ui/window/privacy.rs
+#, rust-format
 msgid "[{count} attached image]"
 msgid_plural "[{count} attached images]"
 msgstr[0] "[{count} image jointe]"
@@ -8761,6 +10080,7 @@ msgid "Add Provider…"
 msgstr "Ajouter fournisseur …"
 
 #: src/ui/window/provider_controls.rs
+#, rust-format
 msgid ""
 "Switch Provider\n"
 "{arg1}\n"
@@ -8773,6 +10093,7 @@ msgstr ""
 "{arg3}"
 
 #: src/ui/window/provider_controls.rs
+#, rust-format
 msgid "Switch Provider: {arg1}"
 msgstr "Changer de fournisseur : {arg1}"
 
@@ -8785,10 +10106,12 @@ msgid "Providers could not be loaded"
 msgstr "Les fournisseurs n’ont pas pu être chargés"
 
 #: src/ui/window/provider_controls.rs
+#, rust-format
 msgid "Providers could not be loaded: {error}"
 msgstr "Les fournisseurs n’ont pas pu être chargés : {error}"
 
 #: src/ui/window/provider_controls.rs
+#, rust-format
 msgid "Delete {arg1}…"
 msgstr "Supprime {arg1}…"
 
@@ -8851,6 +10174,7 @@ msgid "Provider was not found"
 msgstr "Fournisseur introuvable"
 
 #: src/ui/window/provider_controls.rs
+#, rust-format
 msgid "Provider could not be loaded: {error}"
 msgstr "Le fournisseur n’a pas pu être chargé : {error}"
 
@@ -8859,10 +10183,12 @@ msgid "Delete Provider?"
 msgstr "Supprimer fournisseur ?"
 
 #: src/ui/window/provider_controls.rs
+#, rust-format
 msgid "Delete \"{arg1}\" at {arg2}?"
 msgstr "Supprimer « {arg1} » dans {arg2} ?"
 
 #: src/ui/window/provider_controls.rs
+#, rust-format
 msgid "Ollama Provider {arg1}"
 msgstr "Fournisseur Ollama {arg1}"
 
@@ -8871,6 +10197,7 @@ msgid "Ollama Provider"
 msgstr "Fournisseur Ollama"
 
 #: src/ui/window/provider_controls.rs
+#, rust-format
 msgid "Managed Ollama {arg1}"
 msgstr "Ollama géré {arg1}"
 
@@ -8895,6 +10222,7 @@ msgid "Provider could not be switched"
 msgstr "Le fournisseur n’a pas pu être changé"
 
 #: src/ui/window/reasoning.rs
+#, rust-format
 msgid "Reasoning setting could not be saved: {error}"
 msgstr "Le paramètre de raisonnement n’a pas pu être enregistré : {error}"
 
@@ -8903,10 +10231,12 @@ msgid "Reasoning: —"
 msgstr "Raisonnement : —"
 
 #: src/ui/window/reasoning.rs
+#, rust-format
 msgid "Reasoning: {arg1}"
 msgstr "Raisonnement : {arg1}"
 
 #: src/ui/window/reasoning.rs
+#, rust-format
 msgid "Reasoning setting could not be loaded: {error}"
 msgstr "Le paramètre de raisonnement n’a pas pu être chargé : {error}"
 
@@ -9003,6 +10333,7 @@ msgid "Cancel the active response."
 msgstr "Annuler la réponse active."
 
 #: src/ui/window/shortcuts.rs
+#, rust-format
 msgid "{arg1} uses a shortcut that is already assigned"
 msgstr "{arg1} utilise un raccourci déjà attribué"
 
@@ -9023,6 +10354,7 @@ msgid "Use Ctrl, Alt, Shift or Super with printable shortcuts"
 msgstr "Utiliser Ctrl, Alt, Maj ou Super avec des raccourcis imprimables"
 
 #: src/ui/window/shortcuts.rs
+#, rust-format
 msgid "Unsupported key: {value}"
 msgstr "Touche non prise en charge : {value}"
 
@@ -9039,6 +10371,7 @@ msgid "Allow Web Access?"
 msgstr "Autoriser accès Web ?"
 
 #: src/ui/window/web_tools.rs
+#, rust-format
 msgid ""
 "{arg1}\n"
 "\n"
@@ -9110,6 +10443,7 @@ msgid "SearXNG Instance"
 msgstr "Instance SearXNG"
 
 #: src/ui/window/web_tools.rs
+#, rust-format
 msgid ""
 "Use a public HTTPS search endpoint, such as {example_url}. The instance must "
 "allow JSON searches."
@@ -9215,22 +10549,21 @@ msgid "Draft saved"
 msgstr "Brouillon enregistré"
 
 #: src/ui/window/workspace.rs
+#, rust-format
 msgid "Workspace could not be restored: {error}"
 msgstr "L’espace de travail n’a pas pu être restauré : {error}"
 
 #: src/ui/window/workspace.rs
+#, rust-format
 msgid "Chat instance could not be loaded: {error}"
 msgstr "L’instance de tchat n’a pas pu être chargée : {error}"
-
-#: src/ui/window.rs
-msgid "A response is being generated in another chat"
-msgstr "Une réponse est en cours de génération dans un autre tchat"
 
 #: src/ui/window.rs
 msgid "View"
 msgstr "Vue"
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Interrupted responses could not be restored: {error}"
 msgstr "Les réponses interrompues n’ont pas pu être restaurées : {error}"
 
@@ -9239,6 +10572,7 @@ msgid "Storage Error"
 msgstr "Erreur de stockage"
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Storage setup failed: {error}"
 msgstr "La configuration du stockage a échouée : {error}"
 
@@ -9247,6 +10581,7 @@ msgid "Download interrupted."
 msgstr "Téléchargement interrompu."
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Could not save the interrupted response: {error}"
 msgstr "Impossible d’enregistrer la réponse interrompue : {error}"
 
@@ -9255,6 +10590,7 @@ msgid "Download interrupted because Moose closed."
 msgstr "Le téléchargement a été interrompu parce que Moose a fermé."
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Could not save the interrupted download: {error}"
 msgstr "N'a pas pu enregistrer le téléchargement interrompu : {error}"
 
@@ -9271,6 +10607,7 @@ msgid "Model download cancelled"
 msgstr "Téléchargement du modèle annulé"
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Conversation could not be created: {error}"
 msgstr "La conversation n’a pas pu être créée : {error}"
 
@@ -9323,6 +10660,7 @@ msgid "Disconnected"
 msgstr "Déconnecté"
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Provider unavailable: {status}"
 msgstr "Fournisseur indisponible : {status}"
 
@@ -9339,6 +10677,7 @@ msgid "Error"
 msgstr "Erreur"
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Model list failed: {error}"
 msgstr "Échec de la liste des modèles : {error}"
 
@@ -9388,6 +10727,7 @@ msgid "Generation is already running"
 msgstr "La génération est déjà en cours d’exécution"
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Previous response could not be saved: {error}"
 msgstr "La réponse précédente n’a pas pu être enregistrée : {error}"
 
@@ -9398,14 +10738,17 @@ msgstr ""
 "enregistré."
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Chat settings could not be loaded: {error}"
 msgstr "Les paramètres de tchat n’ont pas pu être chargés : {error}"
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Message could not be prepared: {error}"
 msgstr "Le message n’a pas pu être préparé : {error}"
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Document request could not be prepared: {error}"
 msgstr "La demande de document n’a pas pu être préparée : {error}"
 
@@ -9420,10 +10763,12 @@ msgstr ""
 "restant. Ne pas redémarrer le document ni répéter un texte déjà écrit."
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Tool history could not be loaded: {error}"
 msgstr "L’historique de l’outil n’a pas pu être chargé : {error}"
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Message could not be sent: {error}"
 msgstr "Le message n’a pas pu être envoyé : {error}"
 
@@ -9442,10 +10787,12 @@ msgstr ""
 "envoyez à nouveau votre message."
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Message could not be saved: {error}"
 msgstr "Le message n’a pas pu être enregistré : {error}"
 
 #: src/ui/window.rs
+#, rust-format
 msgid "Preferred model \"{model}\" is not available"
 msgstr "Le modèle préféré « {model} » n’est pas disponible"
 
@@ -9454,6 +10801,7 @@ msgid "Select a model first"
 msgstr "Sélectionner d’abord un modèle"
 
 #: src/ui/window.rs
+#, rust-format
 msgid "{profile} profile: {description}"
 msgstr "{profile} profil : {description}"
 
@@ -9537,6 +10885,13 @@ msgstr "Fichiers et bibliothèque"
 msgid "Wait for the Ollama installation to finish or cancel it."
 msgstr "Attendez que l’installation d’Ollama soit terminée ou annulez-la."
 
+#~ msgid ""
+#~ "Only use Ollama managed by Moose. Web tools, cloud and external Ollama "
+#~ "connections are blocked."
+#~ msgstr ""
+#~ "Utiliser uniquement Ollama géré par Moose. Les outils Web, le cloud et "
+#~ "les connexions externes à Ollama sont bloqués."
+
 #~ msgid "Text extraction could not start"
 #~ msgstr "L’extraction de texte n’a pas pu démarrer"
 
@@ -9560,9 +10915,6 @@ msgstr "Attendez que l’installation d’Ollama soit terminée ou annulez-la."
 
 #~ msgid "PDF text could not be decoded"
 #~ msgstr "Le texte PDF n’a pas pu être décodé"
-
-#~ msgid "This file is not a supported PNG, JPEG or WebP image"
-#~ msgstr "Ce fichier n’est pas une image PNG, JPEG ou WebP prise en charge"
 
 #~ msgid "Chat Library Settings"
 #~ msgstr "Paramètres bibliothèque tchat"
