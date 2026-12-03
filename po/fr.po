@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
 "POT-Creation-Date: 2026-12-02 00:27-0600\n"
-"PO-Revision-Date: 2026-12-01 10:51+0000\n"
+"PO-Revision-Date: 2026-12-03 20:51+0000\n"
 "Last-Translator: \"David D.\" <dadu042@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/moose/moose/fr/>\n"
 "Language: fr\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: data/io.github.moooossee.Moose.desktop
 #: data/io.github.moooossee.Moose.metainfo.xml.in
@@ -1599,63 +1599,59 @@ msgstr "Minimal"
 
 #: src/i18n.rs
 msgid "Low"
-msgstr ""
+msgstr "Bas"
 
 #: src/i18n.rs
 msgid "Medium"
-msgstr ""
+msgstr "Moyen"
 
 #: src/i18n.rs
 msgid "High"
-msgstr ""
+msgstr "Haut"
 
 #: src/i18n.rs
 msgid "Extra High"
-msgstr ""
+msgstr "Très haut"
 
 #: src/local_images/catalog.rs
-#, fuzzy
 msgid "Recommended"
-msgstr "{arg1} · Recommandé"
+msgstr "Recommandé"
 
 #: src/local_images/catalog.rs
-#, fuzzy
 msgid "Fast Preview"
-msgstr "Prévisualiser"
+msgstr "Aperçu rapide"
 
 #: src/local_images/catalog.rs
-#, fuzzy
 msgid "More Detail"
-msgstr "Détails du modèle"
+msgstr "Plus de détails"
 
 #: src/local_images/catalog.rs
 msgid "Portrait"
-msgstr ""
+msgstr "Portrait"
 
 #: src/local_images/catalog.rs
 msgid "Landscape"
-msgstr ""
+msgstr "Paysage"
 
 #: src/local_images/catalog.rs
-#, fuzzy
 msgid "Compact Models"
-msgstr "Modèles cloud"
+msgstr "Modèles compacts"
 
 #: src/local_images/catalog.rs
 msgid "General-Purpose Models"
-msgstr ""
+msgstr "Modèles à usage général"
 
 #: src/local_images/catalog.rs
 msgid "Illustration"
-msgstr ""
+msgstr "Illustration"
 
 #: src/local_images/catalog.rs
 msgid "Photography and Design"
-msgstr ""
+msgstr "Photographie et design"
 
 #: src/local_images/catalog.rs
 msgid "Editing with Instructions"
-msgstr ""
+msgstr "Modification avec instructions"
 
 #: src/local_images/catalog.rs
 msgid "Quick square drafts in one step at 512 px"
@@ -1664,270 +1660,259 @@ msgstr ""
 #: src/local_images/catalog.rs
 msgid "Everyday images and variations at 512 px with a small download"
 msgstr ""
+"Images et des variations du quotidien à 512 px avec un petit téléchargement"
 
 #: src/local_images/catalog.rs
 msgid "Everyday images and variations at 1024 px with a compact SDXL model"
-msgstr ""
+msgstr "Images et variations du quotidien à 1024 px avec un modèle SDXL compact"
 
 #: src/local_images/catalog.rs
 msgid "Quick full-size images and realistic scenes in eight steps"
-msgstr ""
+msgstr "Images rapides en taille réelle et des scènes réalistes en huit étapes"
 
 #: src/local_images/catalog.rs
 msgid "General-purpose artwork and image variations at 1024 px"
-msgstr ""
+msgstr "Illustrations et variations d’images à usage général de 1024 px"
 
 #: src/local_images/catalog.rs
 msgid "Detailed prompts with several subjects or specific compositions"
 msgstr ""
+"Des invites (prompts) détaillés avec plusieurs sujets ou compositions "
+"spécifiques"
 
 #: src/local_images/catalog.rs
 msgid "Anime-style illustrations and character art"
-msgstr ""
+msgstr "Illustrations de style anime et design de personnages"
 
 #: src/local_images/catalog.rs
 msgid "Quick anime illustrations with a consistent default style"
-msgstr ""
+msgstr "Illustrations animées rapides avec un style par défaut cohérent"
 
 #: src/local_images/catalog.rs
 msgid "Anime and stylized art with a smaller download"
-msgstr ""
+msgstr "Anime et art stylisé avec un téléchargement plus petit"
 
 #: src/local_images/catalog.rs
 msgid "Photorealistic portraits, product photos and natural lighting"
-msgstr ""
+msgstr "Portraits photoréalistes, photos de produits et éclairage naturel"
 
 #: src/local_images/catalog.rs
 msgid "Quick drafts for posters and infographics with text"
-msgstr ""
+msgstr "Brouillons rapides pour affiches et infographies avec texte"
 
 #: src/local_images/catalog.rs
 msgid "Posters, covers and layouts with text inside the image"
 msgstr ""
+"Affiches, couvertures et présentations avec du texte à l’intérieur de l’image"
 
 #: src/local_images/catalog.rs
 msgid "Quick edits to colors, subjects and backgrounds in a reference image"
 msgstr ""
+"Modifications rapides des couleurs, des sujets et des arrière-plans dans une "
+"image de référence"
 
 #: src/local_images/catalog.rs
 msgid "Detailed prompts for replacing objects or changing text in an image"
 msgstr ""
+"Invites (prompts) détaillés pour remplacer des objets ou modifier le texte "
+"dans une image"
 
 #: src/local_images/catalog.rs
 msgid ""
 "Transparent backgrounds and reference-image edits for research or evaluation"
 msgstr ""
+"Fonds transparents et modifications d’images de référence pour la recherche "
+"ou l’évaluation"
 
 #: src/local_images/catalog.rs
 msgid "General-purpose model for a first test"
-msgstr ""
+msgstr "Modèle général pour un premier test"
 
 #: src/local_images/catalog.rs
-#, fuzzy
 msgid "Compact 512 px model for generation and editing"
-msgstr "Modèle compact de Microsoft pour le raisonnement et le tchat"
+msgstr "Modèle compact de 512 px pour la génération et l’édition"
 
 #: src/local_images/catalog.rs
 msgid "Generation and editing at 512 px"
-msgstr ""
+msgstr "Génération et modification à 512 px"
 
 #: src/local_images/catalog.rs
 msgid "Generation and editing at 768 px"
-msgstr ""
+msgstr "Génération et modification à 768 px"
 
 #: src/local_images/catalog.rs
-#, fuzzy
 msgid "Updated 512 px model for generation and editing"
-msgstr "Modèle plus large pour un raisonnement et une écriture plus solides."
+msgstr "Modèle mis à jour de 512 px pour la génération et l’édition"
 
 #: src/local_images/catalog.rs
-#, fuzzy
 msgid "Updated 768 px model for generation and editing"
-msgstr "Modèle plus large pour un raisonnement et une écriture plus solides."
+msgstr "Modèle mis à jour de 768 px pour la génération et l’édition"
 
 #: src/local_images/catalog.rs
 msgid "Single-step generation at 512 px"
-msgstr ""
+msgstr "Génération en une seule étape à 512 px"
 
 #: src/local_images/catalog.rs
 msgid "Original CompVis checkpoint for generation and editing"
-msgstr ""
+msgstr "Point de contrôle CompVis d’origine pour la génération et l’édition"
 
 #: src/local_images/catalog.rs
-#, fuzzy
 msgid "Fast generation in a few steps"
-msgstr "La génération du PDF n’a pas terminé."
+msgstr "Génération rapide en quelques étapes"
 
 #: src/local_images/catalog.rs
-#, fuzzy
 msgid "Smaller SDXL model for generation and editing"
-msgstr "Modèle plus large pour un raisonnement et une écriture plus solides."
+msgstr "Modèle SDXL plus petit pour la génération et l’édition"
 
 #: src/local_images/catalog.rs
 msgid "Compact model for generation at 1024 px"
-msgstr ""
+msgstr "Modèle compact pour génération à 1024 px"
 
 #: src/local_images/catalog.rs
 msgid "Detailed generation at 1024 px"
-msgstr ""
+msgstr "Génération détaillée à 1024 px"
 
 #: src/local_images/catalog.rs
-#, fuzzy
 msgid "Fast generation at 1024 px"
-msgstr "Modèle de chat général rapide"
+msgstr "Génération rapide à 1024 px"
 
 #: src/local_images/engine.rs
 msgid "Install the local image engine in Image Models."
-msgstr ""
+msgstr "Installez le moteur d’image local dans les modèles d’image."
 
 #: src/local_images/engine.rs
-#, fuzzy
 msgid "The managed image engine is unavailable for this architecture."
-msgstr "Le guidage mémoire n’est pas disponible pour cette connexion."
+msgstr "Le moteur d’image géré n’est pas disponible pour cette architecture."
 
 #: src/local_images/engine.rs
 msgid "Install stable-diffusion.cpp with sd-cli available on this system."
-msgstr ""
+msgstr "Installez stable-diffusion.cpp avec sd-cli disponible sur ce système."
 
 #: src/local_images/engine.rs
-#, fuzzy
 msgid "Invalid image engine path."
-msgstr "contenu de message invalide"
+msgstr "Chemin du moteur d’image non valide."
 
 #: src/local_images/engine.rs
-#, fuzzy
 msgid "The image engine could not run in this installation of Moose."
-msgstr "Le modèle n’a pas pu terminer cette réponse."
+msgstr ""
+"Le moteur d’image n’a pas pu fonctionner dans cette installation de Moose."
 
 #: src/local_images/engine.rs
 msgid "Enter a shorter image prompt."
-msgstr ""
+msgstr "Saisissez un invite d’image plus court."
 
 #: src/local_images/engine.rs
-#, fuzzy
 msgid "This model cannot edit images."
-msgstr "Ce modèle prend en charge les images"
+msgstr "Ce modèle ne peut pas modifier les images."
 
 #: src/local_images/engine.rs
 msgid ""
 "The image engine could not finish. Check the model files and try a smaller "
 "image or CPU."
 msgstr ""
+"Le moteur d’image n’a pas pu terminer. Vérifiez les fichiers du modèle et "
+"essayez une image ou un CPU plus petit."
 
 #: src/local_images/engine.rs
-#, fuzzy
 msgid "The image engine could not finish. {reason}"
-msgstr "Le modèle n’a pas pu terminer cette réponse."
+msgstr "Le moteur d’image n’a pas pu terminer. {reason}"
 
 #: src/local_images/engine.rs
-#, fuzzy
 msgid "The image engine returned an invalid or oversized image."
-msgstr "Le site web a renvoyé une redirection non valide."
+msgstr "Le moteur d’image a renvoyé une image non valide ou surdimensionnée."
 
 #: src/local_images/engine.rs
-#, fuzzy
 msgid "The image engine could not increase the resolution."
-msgstr "Le modèle n’a pas pu terminer cette réponse."
+msgstr "Le moteur d’image n’a pas pu augmenter la résolution."
 
 #: src/local_images/engine.rs
 msgid "There was not enough memory for this model and image size."
 msgstr ""
+"Il n’y avait pas assez de mémoire pour ce modèle et cette taille d’image."
 
 #: src/local_images/engine.rs
 msgid "This version of the image engine is incompatible."
-msgstr ""
+msgstr "Cette version du moteur d’image est incompatible."
 
 #: src/local_images/engine.rs
-#, fuzzy
 msgid "One or more model components could not be loaded."
-msgstr "Les fournisseurs n’ont pas pu être chargés"
+msgstr "Un ou plusieurs composants de modèle n’ont pas pu être chargés."
 
 #: src/local_images/install.rs
 msgid "GitHub could not check for image engine updates."
-msgstr ""
+msgstr "GitHub n’a pas pu vérifier les mises à jour du moteur d’image."
 
 #: src/local_images/install.rs
-#, fuzzy
 msgid "The installed image engine version has changed."
-msgstr "La version installée est déjà à jour."
+msgstr "La version du moteur d’image installé a changé."
 
 #: src/local_images/install.rs src/ui/window/local_images/managed_engine.rs
-#, fuzzy
 msgid "Image engine installation was interrupted."
-msgstr "L’extraction de page a été interrompue."
+msgstr "L’installation du moteur d’image a été interrompue."
 
 #: src/local_images/install.rs
 msgid "GitHub could not provide the image engine package."
-msgstr ""
+msgstr "GitHub n’a pas pu fournir le paquet du moteur d’image."
 
 #: src/local_images/install.rs
-#, fuzzy
 msgid "An image engine installation is already in progress."
-msgstr "Une autre installation ou mise à jour d’Ollama est déjà en cours."
+msgstr "Une installation du moteur d’image est déjà en cours."
 
 #: src/local_images/install.rs
 msgid "The image engine package failed verification."
-msgstr ""
+msgstr "Le paquet du moteur d’image a échoué à la vérification."
 
 #: src/local_images/models.rs
-#, fuzzy
 msgid "This image model is damaged."
-msgstr "Cette image est incomplète ou endommagée"
+msgstr "Ce modèle d’image est endommagé."
 
 #: src/local_images/models.rs
 msgid "A file is missing from this image model."
-msgstr ""
+msgstr "Un fichier est absent de ce modèle d’image."
 
 #: src/local_images/models.rs
-#, fuzzy
 msgid "Invalid image model."
-msgstr "rôle de message invalide"
+msgstr "Modèle d’image non valide."
 
 #: src/local_images/models.rs
 msgid "A model file has changed size."
-msgstr ""
+msgstr "Un fichier modèle a changé de taille."
 
 #: src/local_images/models.rs
-#, fuzzy
 msgid "A model file is incomplete."
-msgstr "Ce fichier UTF-16 est incomplet"
+msgstr "Un fichier de modèle est incomplet."
 
 #: src/local_images/models.rs
 msgid "A downloaded model file failed its integrity check."
-msgstr ""
+msgstr "Un fichier de modèle téléchargé a échoué à la vérification d’intégrité."
 
 #: src/local_images/models.rs
-#, fuzzy
 msgid "The model file is no longer available."
-msgstr "Ce fournisseur n’est plus disponible"
+msgstr "Le fichier modèle n’est plus disponible."
 
 #: src/local_images/models.rs
-#, fuzzy
 msgid "The model file could not be downloaded."
-msgstr "Ce fichier n’a pas pu être lu"
+msgstr "Le fichier modèle n’a pas pu être téléchargé."
 
 #: src/local_images/models.rs
 msgid "Unsupported weights format."
-msgstr ""
+msgstr "Format de poids non pris en charge."
 
 #: src/local_images/models.rs
 msgid "A file does not contain the expected model weights."
-msgstr ""
+msgstr "Un fichier ne contient pas les poids de modèle attendus."
 
 #: src/local_images/mod.rs
-#, fuzzy
 msgid "Operation cancelled."
-msgstr "Génération annulée"
+msgstr "Opération annulée."
 
 #: src/local_images/mod.rs
-#, fuzzy
 msgid "Checkpoint"
-msgstr "Vérification"
+msgstr "Point de contrôle"
 
 #: src/local_images/mod.rs
-#, fuzzy
 msgid "Diffusion Model"
-msgstr "Télécharger modèle"
+msgstr "Modèle de diffusion"
 
 #: src/local_images/mod.rs
 msgid "VAE"
@@ -1947,29 +1932,23 @@ msgstr ""
 
 #: src/local_images/mod.rs
 msgid "Text Encoder"
-msgstr ""
+msgstr "Encodeur texte"
 
 #: src/local_images/mod.rs
-#, fuzzy
 msgid "Vision Encoder"
-msgstr "Vision"
+msgstr "Encodeur de vision"
 
 #: src/local_images/mod.rs
-#, fuzzy
 msgid "Check the image generation settings."
-msgstr "paramètres de génération invalides"
+msgstr "Vérifiez les paramètres de génération d’image."
 
 #: src/local_images/mod.rs
-#, fuzzy
 msgid "The image storage location is invalid."
-msgstr "Le chemin d’installation n’est pas valide."
+msgstr "L’emplacement de stockage de l’image n’est pas valide."
 
 #: src/local_images/mod.rs
-#, fuzzy
 msgid "There is not enough free disk space for this installation."
-msgstr ""
-"Il n’y a pas assez d’espace disque disponible pour préparer Ollama. Libérez "
-"de l’espace et réessayez."
+msgstr "Il n’y a pas assez d’espace disque disponible pour cette installation."
 
 #: src/logging.rs
 msgid "Could not write Moose log: {error}"
@@ -2569,7 +2548,7 @@ msgstr "Le fournisseur a renvoyé une liste de modèles non valide."
 
 #: src/providers/credentials.rs
 msgid "Moose · {arg1} API key"
-msgstr ""
+msgstr "Moose · Clé d'API {arg1}"
 
 #: src/providers/credentials.rs
 msgid "Moose · Brave Search API key"
@@ -2735,14 +2714,12 @@ msgid "The generated document is empty or exceeds the size limit."
 msgstr "Le document généré est vide ou dépasse la limite de taille."
 
 #: src/storage/image_repository.rs
-#, fuzzy
 msgid "Choose an image to edit."
-msgstr "Utiliser une image ou un document"
+msgstr "Choisissez une image à modifier."
 
 #: src/storage/image_repository.rs
-#, fuzzy
 msgid "Image generated."
-msgstr "Générés"
+msgstr "Image générée."
 
 #: src/storage/migrations.rs
 msgid "Database migration would break existing references"
@@ -3807,9 +3784,8 @@ msgid "Attach to Current Chat"
 msgstr "Joindre à tchat actuel"
 
 #: src/ui/window/attachments/library_actions.rs src/ui/window/local_images.rs
-#, fuzzy
 msgid "Edit Image"
-msgstr "Éditer message"
+msgstr "Éditer image"
 
 #: src/ui/window/attachments/library_actions.rs
 #: src/ui/window/attachments/recognition.rs
@@ -3934,7 +3910,6 @@ msgid "Recognition incomplete: {error}"
 msgstr "Reconnaissance incomplète : {error}"
 
 #: src/ui/window/attachments/recognition.rs
-#, fuzzy
 msgid "Recognized text · {language} · OCR score {confidence}/100"
 msgstr "Texte reconnu · {langue} · Score OCR {confiance}/100"
 
@@ -4123,7 +4098,7 @@ msgstr[1] "{count} fichiers joints au brouillon"
 
 #: src/ui/window/attachments.rs
 msgid "Pasted image.png"
-msgstr ""
+msgstr "Image.png collée"
 
 #: src/ui/window/attachments.rs
 msgid "Remove {arg1}"
@@ -4663,9 +4638,8 @@ msgid "Create a document, spreadsheet, or presentation"
 msgstr "Créer un document, feuille de calcul ou présentation"
 
 #: src/ui/window/chat_view.rs src/ui/window/local_images.rs
-#, fuzzy
 msgid "Create Image"
-msgstr "Coller image"
+msgstr "Créer image"
 
 #: src/ui/window/chat_view.rs
 msgid "Ask about your files…"
@@ -5204,7 +5178,7 @@ msgstr "Appliquer fenêtre de contexte"
 
 #: src/ui/window/context_usage.rs
 msgid "Use Default ({tokens} tokens)"
-msgstr ""
+msgstr "Utiliser par défaut ({tokens})"
 
 #: src/ui/window/context_usage.rs src/ui/window/model_actions.rs
 #: src/ui/window/model_download.rs
@@ -6029,18 +6003,16 @@ msgid "Folders could not be updated: {error}"
 msgstr "Les dossiers n’ont pas pu être mis à jour : {error}"
 
 #: src/ui/window/generation.rs
-#, fuzzy
 msgid "Stop Image Generation"
-msgstr "Stopper la génération"
+msgstr "Stopper génération d’image"
 
 #: src/ui/window/generation.rs
 msgid "Stop Background Response"
 msgstr "Arrêter la réponse en arrière-plan"
 
 #: src/ui/window/generation.rs
-#, fuzzy
 msgid "An image is being generated in another chat"
-msgstr "Une réponse est en cours de génération dans un autre tchat"
+msgstr "Une image est en cours de génération dans un autre tchat"
 
 #: src/ui/window/generation.rs src/ui/window.rs
 msgid "A response is being generated in another chat"
@@ -6123,9 +6095,8 @@ msgid "Source Code"
 msgstr "Code source"
 
 #: src/ui/window/header.rs
-#, fuzzy
 msgid "Help Translate"
-msgstr "Traduction"
+msgstr "Aider à traduire"
 
 #: src/ui/window/header.rs
 msgid "Show Sidebar"
@@ -6137,169 +6108,142 @@ msgstr "Menu principal"
 
 #: src/ui/window/local_images.rs src/ui/window/local_images/models.rs
 #: src/ui/window/model_manager.rs
-#, fuzzy
 msgid "Image Models"
-msgstr "Modèles plus grands"
+msgstr "Modèles d'images"
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Finish or stop the current generation first."
-msgstr "Terminez d’abord la génération active"
+msgstr "Terminer ou stopper d’abord la génération actuelle."
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Generate"
-msgstr "Générés"
+msgstr "Générer"
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Prompt"
-msgstr "Invite du système"
+msgstr "Invite (prompt)"
 
 #: src/ui/window/local_images.rs src/ui/window/model_manager/requirements.rs
 msgid "Model"
 msgstr "Modèle"
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Reference Image"
-msgstr "Préférence"
+msgstr "Image de référence"
 
 #: src/ui/window/local_images.rs
 msgid "Remove Reference Image"
-msgstr ""
+msgstr "Retirer l’image de référence"
 
 #: src/ui/window/local_images.rs
 msgid "Replace…"
-msgstr ""
+msgstr "Remplacement …"
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Add Image…"
-msgstr "Ajouter modèle …"
+msgstr "Ajouter image …"
 
 #: src/ui/window/local_images.rs
 msgid "Edit"
-msgstr ""
+msgstr "Éditer"
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Describe what should change…"
-msgstr "Décrire les images jointes."
+msgstr "Décrivez ce qui devrait changer …"
 
 #: src/ui/window/local_images.rs
 msgid "Describe the image you want to create…"
-msgstr ""
+msgstr "Décrivez l’image que vous souhaitez créer …"
 
 #: src/ui/window/local_images.rs
 msgid "Install the local image engine to continue."
+msgstr "Installer le moteur local d’image pour continuer."
+
+#: src/ui/window/local_images.rs
+msgid "Download a model that can edit images."
+msgstr "Télécharger un modèle qui peut modifier des images."
+
+#: src/ui/window/local_images.rs
+msgid "Download a model to create images."
+msgstr "Télécharger un modèle pour créer des images."
+
+#: src/ui/window/local_images.rs
+msgid "Get Models"
+msgstr "Obtenir modèles"
+
+#: src/ui/window/local_images.rs
+msgid "Set Up"
 msgstr ""
 
 #: src/ui/window/local_images.rs
-#, fuzzy
-msgid "Download a model that can edit images."
-msgstr "Modèles capables de comprendre les images"
-
-#: src/ui/window/local_images.rs
-#, fuzzy
-msgid "Download a model to create images."
-msgstr "Télécharger un modèle depuis Ollama ou Hugging Face"
-
-#: src/ui/window/local_images.rs
-#, fuzzy
-msgid "Get Models"
-msgstr "Modèles"
-
-#: src/ui/window/local_images.rs
-#, fuzzy
-msgid "Set Up"
-msgstr "Mis en place pour moi"
-
-#: src/ui/window/local_images.rs
-#, fuzzy
 msgid "The image prompt is too long."
-msgstr "La référence du modèle est trop longue."
+msgstr "La consigne pour l'image est trop longue."
 
 #: src/ui/window/local_images.rs
 msgid "Choose Reference Image"
-msgstr ""
+msgstr "Choisir une image de référence"
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "The reference image could not be read."
-msgstr "La page n’a pas pu être lue."
+msgstr "L’image de référence n’a pas pu être lue."
 
 #: src/ui/window/local_images.rs src/ui/window/local_images/models.rs
 #: src/ui/window/local_images/upscale.rs
-#, fuzzy
 msgid "Finish the active operation first."
-msgstr "Terminez d’abord la génération active"
+msgstr "Terminez d’abord l'opération active."
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Enter an image prompt."
-msgstr "Utiliser une image ou un document"
+msgstr "Saisissez une consigne pour l'image."
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "This model does not support the selected operation."
-msgstr "Ce modèle ne soutient pas le raisonnement"
+msgstr "Ce modèle ne prend pas en charge l’opération sélectionnée."
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "The image engine stopped unexpectedly."
-msgstr "L’extraction de texte s’est arrêtée de manière inattendue"
+msgstr "Le moteur d’image s’est arrêté de manière inattendue."
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Image ready"
-msgstr "Page lue"
+msgstr "Image prête"
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Choose a PNG, JPEG, or WebP image."
-msgstr "Ce fichier n’est pas une image PNG, JPEG ou WebP prise en charge"
+msgstr "Choisissez une image PNG, JPEG ou WebP."
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Editing Image…"
-msgstr "Lecture page …"
+msgstr "Édition d’image …"
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Generating Image…"
-msgstr "Lecture page …"
+msgstr "Génération d’image …"
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Image Generation Cancelled"
-msgstr "Génération annulée"
+msgstr "Génération d'image annulée"
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Image Generation Failed"
-msgstr "La génération a échoué"
+msgstr "Génération d'image échoué"
 
 #: src/ui/window/local_images.rs src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/local_images/models.rs src/ui/window/local_images/upscale.rs
-#, fuzzy
 msgid "Cancelling…"
-msgstr "Calcul …"
+msgstr "Annulation …"
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Finishing Image…"
-msgstr "Terminer …"
+msgstr "Finalisation de l’image …"
 
 #: src/ui/window/local_images.rs
-#, fuzzy
 msgid "Save Image"
-msgstr "Coller image"
+msgstr "Sauvegarde image"
 
 #: src/ui/window/local_images.rs src/ui/window/local_images/upscale.rs
-#, fuzzy
 msgid "Image saved"
-msgstr "Images"
+msgstr "Image sauvegardée"
 
 #: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/managed_runtime.rs
@@ -6307,9 +6251,8 @@ msgid "Your local AI engine, managed by Moose."
 msgstr "Votre moteur d’IA local, géré par Moose."
 
 #: src/ui/window/local_images/managed_engine.rs
-#, fuzzy
 msgid "Your image models and chats are kept."
-msgstr "Vos modèles, tchats et connexions sont conservés."
+msgstr "Vos modèles d’images et de tchats sont conservés."
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid "Managed Stable Diffusion"
@@ -6321,33 +6264,28 @@ msgid "Repair Installation"
 msgstr "Réparation d'installation"
 
 #: src/ui/window/local_images/managed_engine.rs
-#, fuzzy
 msgid "Remove Engine…"
-msgstr "Retirer …"
+msgstr "Retrait moteur …"
 
 #: src/ui/window/local_images/managed_engine.rs
-#, fuzzy
 msgid "System installation"
-msgstr "Réparation d'installation"
+msgstr "Installation système"
 
 #: src/ui/window/local_images/managed_engine.rs
-#, fuzzy
 msgid "Unavailable"
-msgstr " · Indisponible"
+msgstr "Indisponible"
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid "Update Stable Diffusion"
-msgstr ""
+msgstr "Mettre à jour Stable Diffusion"
 
 #: src/ui/window/local_images/managed_engine.rs
-#, fuzzy
 msgid "Repair Stable Diffusion"
-msgstr "Réparation d'installation"
+msgstr "Réparer Stable Diffusion"
 
 #: src/ui/window/local_images/managed_engine.rs
-#, fuzzy
 msgid "Install Stable Diffusion"
-msgstr "Version installée"
+msgstr "Installer Stable Diffusion"
 
 #: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/managed_runtime.rs
@@ -6362,42 +6300,41 @@ msgstr "Mise à jour disponible"
 #: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/local_images/models.rs
 msgid "Repair required"
-msgstr ""
+msgstr "Réparation requise"
 
 #: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Using the system installation"
-msgstr "Restauration de l’installation précédente"
+msgstr "Utilisation de l’installation du système"
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid "Reinstall Stable Diffusion?"
-msgstr ""
+msgstr "Réinstaller Stable Diffusion ?"
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid "Update Stable Diffusion?"
-msgstr ""
+msgstr "Mettre à jour Stable Diffusion ?"
 
 #: src/ui/window/local_images/managed_engine.rs
-#, fuzzy
 msgid "Install Stable Diffusion?"
-msgstr "Version installée"
+msgstr "Installer Stable Diffusion ?"
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid ""
 "Download {version} from GitHub ({download_size}). The engine uses "
 "{installed_size} once installed."
 msgstr ""
+"Télécharge {version} depuis GitHub ({download_size}). Le moteur utilise "
+"{installed_size} une fois installé."
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid "Download {version} from GitHub ({download_size})."
-msgstr ""
+msgstr "Télécharge {version} depuis GitHub ({download_size})."
 
 #: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Download and Install"
-msgstr "Téléchargement annulé"
+msgstr "Télécharger et installer"
 
 #: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/managed_runtime.rs
@@ -6415,9 +6352,8 @@ msgid "Checking for updates"
 msgstr "Vérification de mises à jour"
 
 #: src/ui/window/local_images/managed_engine.rs
-#, fuzzy
 msgid "The update check was interrupted."
-msgstr "L’extraction de page a été interrompue."
+msgstr "La vérification de la mise à jour a été interrompue."
 
 #: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/managed_runtime.rs
@@ -6425,13 +6361,12 @@ msgid "Last checked: {timestamp}"
 msgstr "Dernière vérification : {timestamp}"
 
 #: src/ui/window/local_images/managed_engine.rs
-#, fuzzy
 msgid "No compatible release found"
-msgstr "Pas de dossiers trouvés"
+msgstr "Aucune version compatible trouvée"
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid "The engine package already available in Moose can still be used."
-msgstr ""
+msgstr "Le paquet moteur déjà disponible dans Moose peut encore être utilisé."
 
 #: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/managed_runtime.rs
@@ -6445,26 +6380,24 @@ msgstr "Échec de la vérification de mise à jour"
 
 #: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Connecting…"
-msgstr "Connexion"
+msgstr "Connexion …"
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid "Installing Stable Diffusion"
-msgstr ""
+msgstr "Installation de Stable Diffusion"
 
 #: src/ui/window/local_images/managed_engine.rs src/ui/window/model_manager.rs
 msgid "Downloading · {arg1} of {arg2}"
 msgstr "Téléchargement · {arg1} de {arg2}"
 
 #: src/ui/window/local_images/managed_engine.rs
-#, fuzzy
 msgid "Preparing the image engine…"
-msgstr "Préparation fichiers …"
+msgstr "Préparation du moteur d’image …"
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid "Checking device compatibility…"
-msgstr ""
+msgstr "Vérification de la compatibilité de l'appareil …"
 
 #: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/managed_runtime.rs src/ui/window/model_manager.rs
@@ -6473,7 +6406,7 @@ msgstr "Prêt à l'emploi"
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid "Stable Diffusion is ready. Your image models are kept."
-msgstr ""
+msgstr "Stable Diffusion est prêt. Vos modèles d’image sont conservés."
 
 #: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/local_images/models.rs src/ui/window/managed_runtime.rs
@@ -6487,270 +6420,238 @@ msgstr "L'installation a échouée"
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid "Remove Local Image Engine?"
-msgstr ""
+msgstr "Retirer le moteur local d’image ?"
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid ""
 "Remove the downloaded engine from this device? Installed image models will "
 "be kept."
 msgstr ""
+"Retirer le moteur téléchargé de cet appareil ? Les modèles d’images "
+"installés seront conservés."
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid "Removing Stable Diffusion"
-msgstr ""
+msgstr "Retrait de Stable Diffusion"
 
 #: src/ui/window/local_images/managed_engine.rs
-#, fuzzy
 msgid "Image engine removal was interrupted."
-msgstr "L’extraction de page a été interrompue."
+msgstr "La suppression du moteur d’image a été interrompue."
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid "Your image models are kept."
-msgstr ""
+msgstr "Vos modèles d’image sont conservés."
 
 #: src/ui/window/local_images/managed_engine.rs
-#, fuzzy
 msgid "Removal failed"
-msgstr "Retirer"
+msgstr "Retrait échoué"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Installed Models"
+msgstr "Modèles installés"
+
+#: src/ui/window/local_images/models.rs
+msgid "Browse Editing Models"
+msgstr "Parcourir modèles de modification/d'édition"
+
+#: src/ui/window/local_images/models.rs
+msgid "Browse Models"
+msgstr "Parcourir modèles"
+
+#: src/ui/window/local_images/models.rs
+msgid "No Models Installed"
 msgstr "Aucun modèle installé"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
-msgid "Browse Editing Models"
-msgstr "Parcourir les modèles de Hugging Face"
-
-#: src/ui/window/local_images/models.rs
-#, fuzzy
-msgid "Browse Models"
-msgstr "Afficher modèles"
-
-#: src/ui/window/local_images/models.rs
-#, fuzzy
-msgid "No Models Installed"
-msgstr "Aucun modèle chargé"
-
-#: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Download a model that can edit images on this device."
-msgstr "Télécharge vers {arg1} sur cet appareil."
+msgstr "Télécharger un modèle qui peut modifier les images sur cet appareil."
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Download a model to generate images on this device."
-msgstr "Télécharge vers {arg1} sur cet appareil."
+msgstr "Télécharger un modèle pour générer des images sur cet appareil."
 
 #: src/ui/window/local_images/models.rs
 msgid "Local Image Engine"
-msgstr ""
+msgstr "Moteur d’image local"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Image Tools"
-msgstr "Images"
+msgstr "Outils d'image"
 
 #: src/ui/window/local_images/models.rs
 msgid "Increases image resolution"
-msgstr ""
+msgstr "Augmente résolution d’image"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Version {version}"
-msgstr "Préparation {version}"
+msgstr "Version {version}"
 
 #: src/ui/window/local_images/models.rs
 msgid "Installation required to create images"
-msgstr ""
+msgstr "Installation requise pour créer des images"
 
 #: src/ui/window/local_images/models.rs src/ui/window/model_manager.rs
 msgid "Use"
 msgstr "Utiliser"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Generates images"
-msgstr "Générés"
+msgstr "Génère images"
 
 #: src/ui/window/local_images/models.rs
 msgid "Generates images and creates variations"
-msgstr ""
+msgstr "Génère des images et crée des variations"
 
 #: src/ui/window/local_images/models.rs
 msgid "Generates images and edits with instructions"
-msgstr ""
+msgstr "Génère des images et des modifications via des instructions"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Edits images"
-msgstr "Éditer message"
+msgstr "Édite images"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "About This Model"
-msgstr "Modèle actif"
+msgstr "À propos de ce modèle"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Recommended For"
-msgstr "Local recommandé par défaut."
+msgstr "Recommandé pour"
 
 #: src/ui/window/local_images/models.rs
 msgid "Capabilities"
-msgstr ""
+msgstr "Capacités"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Model Card and License"
-msgstr "Téléchargement du modèle annulé"
+msgstr "Fiche modèle et licence"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Installed Size"
-msgstr "Installé"
+msgstr "Taille installée"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Model Files"
-msgstr "Filtres de modèles"
+msgstr "Fichiers de modèle"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Remove Model…"
-msgstr "Retirer modèle"
+msgstr "Retirer modèle …"
 
 #: src/ui/window/local_images/models.rs src/ui/window/model_manager.rs
 msgid "Download Size"
 msgstr "Taille de téléchargement"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Download…"
-msgstr "Téléchargement …"
+msgstr "Télécharger …"
 
 #: src/ui/window/local_images/models.rs
 msgid "Enlarges existing images by four times per side"
-msgstr ""
+msgstr "Agrandit les images existantes quatre fois de chaque côté"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Remove Upscaler…"
-msgstr "Retirer …"
+msgstr "Retirer le Upscaler …"
 
 #: src/ui/window/local_images/models.rs
 msgid "Remove Real-ESRGAN?"
-msgstr ""
+msgstr "Retirer Real-ESRGAN ?"
 
 #: src/ui/window/local_images/models.rs
 msgid "Remove the downloaded upscaler files from this device?"
-msgstr ""
+msgstr "Supprimer de cet appareil les fichiers d’Upscaling téléchargés ?"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Upscaler removed"
-msgstr "Modèle retiré"
+msgstr "Upscaler retiré"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Remove Image Model?"
-msgstr "Retirer modèle"
+msgstr "Retirer modèle d'image ?"
 
 #: src/ui/window/local_images/models.rs
 msgid "Remove the downloaded files for {model} from this device?"
-msgstr ""
+msgstr "Supprimer les fichiers téléchargés pour {model} de cet appareil ?"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Model removal was interrupted."
-msgstr "L’extraction de page a été interrompue."
+msgstr "Le retrait du modèle a été interrompu."
 
 #: src/ui/window/local_images/models.rs src/ui/window/model_manager.rs
 msgid "Model removed"
 msgstr "Modèle retiré"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Download {model}?"
-msgstr "Télécharger {model}"
+msgstr "Télécharger {model} ?"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid ""
 "This model requires a {size} download and will be stored on this device."
 msgstr ""
-"Les fournisseurs distants nécessitent HTTPS. HTTP est uniquement autorisé "
-"sur cet appareil."
+"Ce modèle nécessite un téléchargement de {size} et sera stocké sur cet "
+"appareil."
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Downloading {model}"
-msgstr "Télécharger {model}"
+msgstr "Téléchargement de {model}"
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Installation was interrupted."
-msgstr "L’extraction de page a été interrompue."
+msgstr "Installation interrompue."
 
 #: src/ui/window/local_images/models.rs
-#, fuzzy
 msgid "Model installed"
-msgstr "Non installé"
+msgstr "Modèle installé"
 
 #: src/ui/window/local_images/profiles.rs
-#, fuzzy
 msgid "Image Settings"
-msgstr "Paramètres d’instance"
+msgstr "Paramètres d’image"
 
 #: src/ui/window/local_images/profiles.rs
-#, fuzzy
 msgid "Image Size"
-msgstr "Image"
+msgstr "Taille d'image"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "Width"
-msgstr ""
+msgstr "Largeur"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "Height"
-msgstr ""
+msgstr "Hauteur"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "Pixels"
-msgstr ""
+msgstr "Pixels"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "Sampling"
-msgstr ""
+msgstr "Échantillonnage"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "Steps"
-msgstr ""
+msgstr "Étapes"
 
 #: src/ui/window/local_images/profiles.rs
-#, fuzzy
 msgid "Custom Steps"
-msgstr "Personnaliser"
+msgstr "Étapes perso"
 
 #: src/ui/window/local_images/profiles.rs
-#, fuzzy
 msgid "Use the engine’s default when turned off"
-msgstr "Utilise le comportement de raisonnement par défaut du modèle"
+msgstr "Utilise les valeurs par défaut du moteur lorsque désactivé"
 
 #: src/ui/window/local_images/profiles.rs
-#, fuzzy
 msgid "Guidance"
-msgstr "Avancé"
+msgstr "Conseils"
 
 #: src/ui/window/local_images/profiles.rs
-#, fuzzy
 msgid "Custom Guidance"
-msgstr "Fournisseur personnalisé"
+msgstr "Conseils perso"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "Control how closely the result follows the prompt"
-msgstr ""
+msgstr "Contrôle à quel point le résultat suit la consigne"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "Fixed Seed"
@@ -6758,101 +6659,90 @@ msgstr ""
 
 #: src/ui/window/local_images/profiles.rs
 msgid "Use the same starting noise for repeatable results"
-msgstr ""
+msgstr "Utilise le même bruit de départ pour des résultats reproductibles"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "Processing"
-msgstr ""
+msgstr "Traitement"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "Use CPU"
-msgstr ""
+msgstr "Utilise CPU"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "Use when the graphics card cannot load the model"
-msgstr ""
+msgstr "Utilisé lorsque la carte graphique ne peut pas charger le modèle"
 
 #: src/ui/window/local_images/profiles.rs
-#, fuzzy
 msgid "Custom"
-msgstr "Personnaliser"
+msgstr "Personnalisé"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "{steps} steps required by this model"
-msgstr ""
+msgstr "{steps} étapes requises par ce modèle"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "{size} · {steps} step"
 msgid_plural "{size} · {steps} steps"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{size} · {steps} étape"
+msgstr[1] "{size} · {steps} étapes"
 
 #: src/ui/window/local_images/profiles.rs
-#, fuzzy
 msgid "CPU selected"
-msgstr "Aucun modèle sélectionné"
+msgstr "CPU sélectionné"
 
 #: src/ui/window/local_images/profiles.rs
-#, fuzzy
 msgid "Checking GPU…"
-msgstr "Vérification"
+msgstr "Vérification du GPU …"
 
 #: src/ui/window/local_images/profiles.rs
-#, fuzzy
 msgid "GPU available"
-msgstr "Mise à jour disponible"
+msgstr "GPU disponible"
 
 #: src/ui/window/local_images/profiles.rs
-#, fuzzy
 msgid "No GPU detected"
-msgstr "Aucun modèle sélectionné"
+msgstr "Aucun GPU détecté"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "Device unverified"
-msgstr ""
+msgstr "Appareil non vérifié"
 
 #: src/ui/window/local_images/profiles.rs
 msgid "{summary} · {device}"
 msgstr ""
 
 #: src/ui/window/local_images/upscale.rs
-#, fuzzy
 msgid "Download {size} to increase the resolution of images on this device."
-msgstr "Télécharge vers {arg1} sur cet appareil."
+msgstr ""
+"Télécharger {size} pour augmenter la résolution des images sur cet appareil."
 
 #: src/ui/window/local_images/upscale.rs
-#, fuzzy
 msgid "Download Real-ESRGAN?"
-msgstr "Télécharger modèle"
+msgstr "Télécharger Real-ESRGAN ?"
 
 #: src/ui/window/local_images/upscale.rs
-#, fuzzy
 msgid "Download and Upscale"
-msgstr "Téléchargement annulé"
+msgstr "Télécharger et améliorer la résolution"
 
 #: src/ui/window/local_images/upscale.rs
-#, fuzzy
 msgid "Upscaling was interrupted."
-msgstr "L’extraction de page a été interrompue."
+msgstr "La mise à l'échelle a été interrompue."
 
 #: src/ui/window/local_images/upscale.rs
 msgid "Increase Resolution"
-msgstr ""
+msgstr "Augmenter résolution"
 
 #: src/ui/window/local_images/upscale.rs
-#, fuzzy
 msgid "Downloading Real-ESRGAN…"
-msgstr "Téléchargement …"
+msgstr "Téléchargement de Real-ESRGAN …"
 
 #: src/ui/window/local_images/upscale.rs
-#, fuzzy
 msgid "Increasing image resolution…"
-msgstr "Vérification de la prise en charge des images …"
+msgstr "Augmentation de la résolution de l'image …"
 
 #: src/ui/window/local_images/upscale.rs
-#, fuzzy
 msgid "Save Upscaled Image"
-msgstr "Coller image"
+msgstr "Sauvegarder l'image Upscaled"
 
 #: src/ui/window/managed_install.rs
 msgid "Verifying {arg1}"
@@ -7170,7 +7060,7 @@ msgstr "Basculer versions pour restaurer leur conversation"
 
 #: src/ui/window/message_actions.rs
 msgid "Increase Resolution…"
-msgstr ""
+msgstr "Augmentation résolution …"
 
 #: src/ui/window/message_actions.rs
 msgid "Continue in New Chat"
@@ -7189,23 +7079,20 @@ msgid "Copied"
 msgstr "Copié"
 
 #: src/ui/window/message_actions.rs
-#, fuzzy
 msgid "Save Image…"
-msgstr "Enregistrer sous …"
+msgstr "Sauvegarde image …"
 
 #: src/ui/window/message_actions.rs
-#, fuzzy
 msgid "Retry Image"
-msgstr "Image suivante"
+msgstr "Réessayer l’image"
 
 #: src/ui/window/message_actions.rs
-#, fuzzy
 msgid "Generate Again"
-msgstr "Générés"
+msgstr "Générer à nouveau"
 
 #: src/ui/window/message_actions.rs
 msgid "Edit with AI"
-msgstr ""
+msgstr "Éditer avec l’IA"
 
 #: src/ui/window/message_actions.rs
 msgid "New chat created. The original conversation is unchanged."
@@ -8356,7 +8243,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Recent edge-friendly Mistral family"
-msgstr ""
+msgstr "Famille Mistral récente, adaptée à l’edge computing"
 
 #: src/ui/window/model_manager.rs
 msgid ""
@@ -8389,6 +8276,9 @@ msgid ""
 "screenshots and charts. Suitable for local systems with more memory or a "
 "remote Ollama provider."
 msgstr ""
+"Modèle 30B pour le tchat multilingue, la programmation et les questions "
+"relatives aux images, captures d'écran et graphiques. Convient aux systèmes "
+"locaux disposant de plus de mémoire ou à un fournisseur Ollama distant."
 
 #: src/ui/window/model_manager.rs
 msgid "Large local model with image understanding and reasoning support."
@@ -8479,7 +8369,7 @@ msgstr "Variante de raisonnement quantifiée."
 
 #: src/ui/window/model_manager.rs
 msgid "Reasoning-plus variant."
-msgstr ""
+msgstr "Variante raisonnement-plus."
 
 #: src/ui/window/model_manager.rs
 msgid "Small Microsoft models"
@@ -8509,6 +8399,9 @@ msgid ""
 "Popular code-focused models for completion, explanation and software tasks. "
 "The 7B tag is a good local start."
 msgstr ""
+"Modèles populaires axés sur le code pour la complétion, l'explication et les "
+"tâches liées aux logiciels. Le tag « 7B » constitue un bon point de départ "
+"sur ce site."
 
 #: src/ui/window/model_manager.rs
 msgid "Small code model."
@@ -8577,6 +8470,9 @@ msgid ""
 "An 8B text model for code generation, programming explanations, mathematics "
 "and science. A smaller option alongside the larger coding families."
 msgstr ""
+"Un modèle textuel 8B dédié à la génération de code, aux explications de "
+"programmation, aux mathématiques et aux sciences. Une option plus compacte "
+"venant compléter les grandes familles de modèles de codage."
 
 #: src/ui/window/model_manager.rs
 msgid "Local coding model for programming and technical questions."
@@ -8620,7 +8516,7 @@ msgstr "Grand modèle de programmation."
 
 #: src/ui/window/model_manager.rs
 msgid "Popular open code model family"
-msgstr ""
+msgstr "Famille populaire de modèles à code ouvert"
 
 #: src/ui/window/model_manager.rs
 msgid ""
@@ -8630,7 +8526,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Balanced code model."
-msgstr ""
+msgstr "Modèle de code équilibré."
 
 #: src/ui/window/model_manager.rs
 msgid "Larger code model."
@@ -8765,11 +8661,11 @@ msgstr "Petit modèle de vision de LLaVA."
 
 #: src/ui/window/model_manager.rs
 msgid "Medium LLaVA vision model."
-msgstr ""
+msgstr "Moyen modèle de vision LLaVA."
 
 #: src/ui/window/model_manager.rs
 msgid "Large LLaVA vision model."
-msgstr ""
+msgstr "Grand modèle de vision LLaVA."
 
 #: src/ui/window/model_manager.rs
 msgid "Popular compact multimodal model"
@@ -8814,6 +8710,9 @@ msgid ""
 "practical local alternative for understanding screenshots, charts and visual "
 "content."
 msgstr ""
+"Un modèle multimodal 9B dédié aux conversations textuelles et aux questions "
+"sur les images. Une alternative locale pratique pour comprendre les captures "
+"d'écran, les graphiques et les contenus visuels."
 
 #: src/ui/window/model_manager.rs
 msgid "Balanced local model for chat and image understanding."
@@ -8821,21 +8720,24 @@ msgstr "Modèle local équilibré pour la compréhension du tchat et de l’imag
 
 #: src/ui/window/model_manager.rs
 msgid "Fully open 7B and 13B models"
-msgstr ""
+msgstr "Modèles 7B et 13B entièrement ouverts"
 
 #: src/ui/window/model_manager.rs
 msgid ""
 "Popular fully open models from Ai2. Good to include for users who prefer "
 "open training data and transparent model families."
 msgstr ""
+"Modèles populaires entièrement ouverts d'Ai2. À inclure pour les "
+"utilisateurs qui privilégient les données d'entraînement ouvertes et les "
+"familles de modèles transparents."
 
 #: src/ui/window/model_manager.rs
 msgid "Small OLMo 2 model."
-msgstr ""
+msgstr "Petit modèle OLMo 2."
 
 #: src/ui/window/model_manager.rs
 msgid "Recommended OLMo 2 model."
-msgstr ""
+msgstr "Modèle OLMo 2 recommandé."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized instruction tag."
@@ -8875,6 +8777,8 @@ msgstr ""
 #: src/ui/window/model_manager.rs
 msgid "Quantized model for local coding and reasoning with lower memory use."
 msgstr ""
+"Modèle quantifié pour le codage local et le raisonnement avec une "
+"utilisation réduite de la mémoire."
 
 #: src/ui/window/model_manager.rs
 msgid "Qwen reasoning model"
@@ -8885,10 +8789,12 @@ msgid ""
 "A popular Qwen reasoning model. Useful as a dedicated thinking model "
 "alongside DeepSeek R1 and Qwen 3."
 msgstr ""
+"Un modèle de raisonnement Qwen populaire. Utile comme modèle de pensée dédié "
+"aux côtés de DeepSeek R1 et Qwen 3."
 
 #: src/ui/window/model_manager.rs
 msgid "Default QwQ reasoning model."
-msgstr ""
+msgstr "Modèle de raisonnement QwQ par défaut."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized QwQ reasoning tag."
@@ -8903,6 +8809,9 @@ msgid ""
 "A high-pull DeepSeek MoE model. It is too large for most local machines, but "
 "useful when Moose points to a powerful remote Ollama provider."
 msgstr ""
+"Un modèle DeepSeek MoE très attractif. Il est trop grand pour la plupart des "
+"machines locales, mais utile lorsque Moose pointe vers un puissant "
+"fournisseur distant Ollama."
 
 #: src/ui/window/model_manager.rs
 msgid "Default very large DeepSeek V3 tag."
@@ -8914,7 +8823,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Updated local coding model from Poolside"
-msgstr ""
+msgstr "Modèle de codage local mis à jour depuis Poolside"
 
 #: src/ui/window/model_manager.rs
 msgid ""
@@ -8929,13 +8838,15 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Recent local MoE model for coding and long-horizon work"
-msgstr ""
+msgstr "Modèle local récent MoE pour le codage et les travaux à long terme"
 
 #: src/ui/window/model_manager.rs
 msgid ""
 "A recent model in Ollama's newest list, designed for agentic coding with a "
 "compact active parameter count."
 msgstr ""
+"Un modèle récent dans la plus récente liste d’Ollama, conçu pour le codage "
+"agentique avec un nombre compact de paramètres actifs."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized Laguna XS.2 tag."
@@ -8976,6 +8887,9 @@ msgid ""
 "mixture-of-experts architecture has 8B total parameters and 1B active "
 "parameters per token."
 msgstr ""
+"Un modèle de texte conçu pour les assistants locaux et le suivi des "
+"instructions. Son architecture mixte d’experts a 8B de paramètres totaux et "
+"1B de paramètres actifs par jeton."
 
 #: src/ui/window/model_manager.rs
 msgid "Efficient local assistant model with reasoning support."
@@ -9622,6 +9536,9 @@ msgid ""
 "Run inference on this device using Moose-managed engines. Cloud providers, "
 "external connections and web tools are blocked."
 msgstr ""
+"Exécuter l’inférence sur cet appareil à l’aide des moteurs gérés par Moose. "
+"Les fournisseurs de cloud, les connexions externes et les outils Web sont "
+"bloqués."
 
 #: src/ui/window/privacy.rs
 msgid "Privacy setting could not be saved"
