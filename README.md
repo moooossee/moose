@@ -11,6 +11,13 @@ GTK and libadwaita app. Download a local model, ask a question, or bring your ow
 files into the conversation.
 Your chats and drafts are saved on your computer, so you can pick up where you left off.
 
+<p align="center">
+  <a href="data/screenshots/01-chat-folders.png"><img src="data/screenshots/01-chat-folders.png" alt="Chat folders and a formatted answer in Moose" width="800"></a>
+</p>
+<p align="center">
+  <a href="data/screenshots/03-generated-image-preview.png"><img src="data/screenshots/03-generated-image-preview.png" alt="Locally generated artwork in the image viewer" width="392"></a>
+  <a href="data/screenshots/04-text-recognition-models.png"><img src="data/screenshots/04-text-recognition-models.png" alt="Downloadable languages for local text recognition" width="392"></a>
+</p>
 
 ## Install
 
@@ -25,15 +32,21 @@ flatpak install flathub io.github.moooossee.Moose
 
 - **Manage your models.** Browse and download models without leaving the app.
 - **Chat with your files.** Attach images, PDFs, text files, Markdown, or code.
-- **Keep a document library.** Search your documents and use them in conversations.
-- **Read answers clearly.** View formatted code, math formulas, and model reasoning.
-- **Rework a conversation.** Edit a message, retry an answer, or continue from an earlier message while keeping previous versions.
+  Extract text from photos and scans on your computer.
+- **Create images locally.** Generate, edit, and upscale images with downloadable models.
+- **Create and find documents.** Make a PDF, spreadsheet, or presentation from a
+  chat. Search your attachments and finished documents in Files.
+- **Organize your chats.** Group chats in folders and see how much of the model's
+  context is in use.
+- **Read and rework answers.** View formatted code, math, and reasoning. Edit a
+  message, retry an answer, or return to an earlier version.
+- **Use tools in chat.** Search the web and run calculations with compatible models.
 - **Come back later.** Drafts save automatically, and you can export your chats whenever you need them.
 - **Choose your connection.** Use Ollama managed by Moose, an existing Ollama instance,
   Ollama Cloud, OpenRouter, Groq, OpenAI, Anthropic Claude, or Google Gemini.
-- **Protect your API keys.** Save cloud credentials securely in your desktop keyring.
 - **Control what you share.** Local Only mode blocks remote inference, and remote
-  chats ask permission before sharing messages or files.
+  chats ask permission before sharing messages or files. Cloud credentials are
+  stored in your desktop keyring.
 
 
 ## Getting started
@@ -42,12 +55,14 @@ Open Moose and follow the setup steps. The Flatpak version can install and manag
 Ollama for you. Choose a model, download it, and start chatting.
 
 To ask about a file, use the attachment button, drop it into the chat, or paste a
-screenshot. Images need a model with vision support. PDFs need selectable text;
-scanned pages are not read automatically.
+screenshot. Use a vision model to ask about an image. For photos and scanned
+PDFs, download the languages you need in **Preferences → Text Recognition**.
 
-Chats and your document library are stored on your computer. Local model inference
-uses Ollama managed by Moose. Cloud and external Ollama requests send the approved
-conversation context to the selected provider.
+To create images, open **Create Image** and use **Image Models** to install the
+local image engine and a model. You can also open an image from a chat or Files to edit it.
+
+Chats and your document library are stored on your computer. Cloud and external
+Ollama requests send the approved conversation context to the selected provider.
 
 ## Help translate
 
@@ -87,7 +102,8 @@ flatpak run io.github.moooossee.Moose
 ### Native build
 
 You will need Rust, Meson, GTK 4, libadwaita, GtkSourceView 5, SQLite with FTS5,
-and Poppler's `pdftotext` tool.
+and Poppler's `pdftotext` tool. For local text recognition, install Tesseract and
+Poppler's `pdftoppm` tool too.
 
 ```sh
 meson setup builddir-native -Dgui=true

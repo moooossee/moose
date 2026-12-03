@@ -11,11 +11,9 @@
   <translation type="gettext">moose</translation>
   <description>
     <p>Ask questions, work on your writing or get help with code. Chat with AI running on your computer through Ollama, or use an online service such as OpenRouter with your own key. Browse models for the things you want to do, or download compatible models from Hugging Face.</p>
-    <p>Bring photos, PDFs and text files into the conversation. Your attachments and the documents you create are together in Files, where you can preview them, search your library and return to a related chat. Answers can show passages from your documents so you can check where information came from. Pictures need a model that can understand them, and PDFs need text you can select.</p>
-    <p>Ask Moose to write a report, put together a budget or prepare a presentation. Describe what you need or use an answer you already have, then choose PDF, Word, Excel, PowerPoint, OpenDocument or a text or data format. Your documents stay with the answer, so you can preview them, open them in another application or save a copy whenever you need.</p>
-    <p>Edit a message, try a different answer or go back to an earlier version. If an answer reaches its limit, you can ask it to continue. Drafts save as you go, and code and math are formatted to make them easier to read.</p>
-    <p>When you want to look something up or check a calculation, turn on Web or Calculator with a compatible Ollama or Ollama Cloud model. You can read the sources and see what the tools did alongside the answer.</p>
-    <p>Your chats, drafts and document library are saved on your device. You decide whether messages or files can be shared with an online service, with separate permissions you can reset in Privacy settings. Web asks for its own permission: search services receive your searches, websites receive requests for the pages you read, and results are shared with the model answering your chat. Each service's privacy policy applies to what you share. Local Only uses only Ollama managed by Moose and turns off web tools. Keys for online services are kept in your desktop's secure key storage.</p>
+    <p>Ask a vision model about a photo or use local text recognition to read a scan. Create, edit and enlarge images on your device with downloadable models. You can also turn a chat into a report, spreadsheet or presentation, and find your attachments and finished documents together in Files.</p>
+    <p>Keep related chats in folders, edit a message or go back to an earlier answer. See how much of the model's context is in use as you write. With a compatible local or cloud model, you can look things up on the web and check calculations right in the chat.</p>
+    <p>Your chats, drafts and files are saved on your device. You choose what to share with online services, and web search asks for its own permission. Searches go to the search service, and results go to the model answering your chat. Local Only keeps chat inference on your device and turns off web tools.</p>
   </description>
   <keywords>
     <keyword>AI</keyword>
@@ -37,6 +35,10 @@
     <keyword>Vision</keyword>
     <keyword>Reasoning</keyword>
     <keyword>Web search</keyword>
+    <keyword>OCR</keyword>
+    <keyword>Text recognition</keyword>
+    <keyword>Image generation</keyword>
+    <keyword>Image editing</keyword>
   </keywords>
   <launchable type="desktop-id">io.github.moooossee.Moose.desktop</launchable>
   <url type="homepage">https://moooossee.github.io/</url>
@@ -49,32 +51,65 @@
   </branding>
   <screenshots>
     <screenshot type="default">
-      <image type="source" width="1650" height="982">https://raw.githubusercontent.com/moooossee/moose/v0.6.0/data/screenshots/main.png</image>
-      <caption>Chat with AI models and read formatted answers</caption>
+      <image type="source" width="1651" height="992">https://raw.githubusercontent.com/moooossee/moose/v1.0.0/data/screenshots/01-chat-folders.png</image>
+      <caption>Organize chats in folders and read formatted answers</caption>
     </screenshot>
     <screenshot>
-      <image type="source" width="1650" height="982">https://raw.githubusercontent.com/moooossee/moose/v0.6.0/data/screenshots/2.png</image>
-      <caption>Ask questions about images with vision models</caption>
+      <image type="source" width="1651" height="992">https://raw.githubusercontent.com/moooossee/moose/v1.0.0/data/screenshots/02-local-image-generation.png</image>
+      <caption>Create images locally from a prompt and see the results in chat</caption>
     </screenshot>
     <screenshot>
-      <image type="source" width="1650" height="982">https://raw.githubusercontent.com/moooossee/moose/v0.6.0/data/screenshots/4.png</image>
-      <caption>Browse, search and filter attachments in Files</caption>
+      <image type="source" width="1651" height="992">https://raw.githubusercontent.com/moooossee/moose/v1.0.0/data/screenshots/03-generated-image-preview.png</image>
+      <caption>Open generated images in the viewer to see the details</caption>
     </screenshot>
     <screenshot>
-      <image type="source" width="1650" height="982">https://raw.githubusercontent.com/moooossee/moose/v0.6.0/data/screenshots/3.png</image>
-      <caption>Explore math with clear, formatted explanations</caption>
+      <image type="source" width="1651" height="992">https://raw.githubusercontent.com/moooossee/moose/v1.0.0/data/screenshots/04-text-recognition-models.png</image>
+      <caption>Choose language models for local text recognition</caption>
     </screenshot>
     <screenshot>
-      <image type="source" width="1650" height="982">https://raw.githubusercontent.com/moooossee/moose/v0.6.0/data/screenshots/5.png</image>
-      <caption>Review and approve context shared with cloud providers</caption>
+      <image type="source" width="1651" height="992">https://raw.githubusercontent.com/moooossee/moose/v1.0.0/data/screenshots/05-document-creation.png</image>
+      <caption>Create a document in chat and preview or save it</caption>
     </screenshot>
     <screenshot>
-      <image type="source" width="1650" height="982">https://raw.githubusercontent.com/moooossee/moose/v0.6.0/data/screenshots/6.png</image>
-      <caption>Control remote connections and reset sharing permissions</caption>
+      <image type="source" width="1651" height="992">https://raw.githubusercontent.com/moooossee/moose/v1.0.0/data/screenshots/06-web-search-in-chat.png</image>
+      <caption>Look up information on the web while you chat</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source" width="1651" height="992">https://raw.githubusercontent.com/moooossee/moose/v1.0.0/data/screenshots/07-files-library.png</image>
+      <caption>Find imported files and generated documents in one place</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source" width="1651" height="992">https://raw.githubusercontent.com/moooossee/moose/v1.0.0/data/screenshots/08-chat-models.png</image>
+      <caption>Browse available models and switch between installed ones</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source" width="1651" height="992">https://raw.githubusercontent.com/moooossee/moose/v1.0.0/data/screenshots/09-image-generation-settings.png</image>
+      <caption>Choose an image model and adjust its generation settings</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source" width="1651" height="992">https://raw.githubusercontent.com/moooossee/moose/v1.0.0/data/screenshots/10-vision-chat.png</image>
+      <caption>Ask a vision model about a photo</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source" width="1651" height="992">https://raw.githubusercontent.com/moooossee/moose/v1.0.0/data/screenshots/11-chat-tool-history.png</image>
+      <caption>See which tool actions ran alongside an earlier answer</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source" width="1651" height="992">https://raw.githubusercontent.com/moooossee/moose/v1.0.0/data/screenshots/12-privacy-controls.png</image>
+      <caption>Manage local connections and reset sharing permissions</caption>
     </screenshot>
   </screenshots>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.0.0" date="2026-12-03" type="stable">
+      <url type="details">https://github.com/moooossee/moose/releases/tag/v1.0.0</url>
+      <description>
+        <p>You can now create, edit and enlarge images right on your computer. Download an engine and a model in Image Models, pick a preset or adjust the settings yourself, and see whether Moose can use your GPU. Open an image from a chat or from Files to edit it. JSON chat exports include the image requests and their files.</p>
+        <p>Moose can now pull text out of photos and scanned PDFs on your device. Download the recognition languages you need in Preferences, review numbers Moose is unsure about and use the extracted text in your chats. Attachment progress stays in the compose bar while you write.</p>
+        <p>Drag chats into folders, browse a tidier sidebar and customize shortcuts in Preferences. The context meter shows how much room your chat is using and lets you adjust the context window for Ollama. It’s easier to read and select text while an answer is coming in, and tables and formulas render more reliably.</p>
+        <p>Web and Calculator now work with more cloud models that support tools. We also made the Save button easier to see in light mode when editing a provider.</p>
+      </description>
+    </release>
     <release version="0.8.5" date="2026-11-12" type="stable">
       <url type="details">https://github.com/moooossee/moose/releases/tag/v0.8.5</url>
       <description>
