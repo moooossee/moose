@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
 "POT-Creation-Date: 2026-12-02 00:27-0600\n"
-"PO-Revision-Date: 2026-12-03 20:51+0000\n"
+"PO-Revision-Date: 2026-12-05 02:08+0000\n"
 "Last-Translator: \"David D.\" <dadu042@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/moose/moose/fr/>\n"
 "Language: fr\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.1.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: data/io.github.moooossee.Moose.desktop
 #: data/io.github.moooossee.Moose.metainfo.xml.in
@@ -1655,7 +1655,7 @@ msgstr "Modification avec instructions"
 
 #: src/local_images/catalog.rs
 msgid "Quick square drafts in one step at 512 px"
-msgstr ""
+msgstr "Ébauches carrées rapides en une seule étape, en 512 px"
 
 #: src/local_images/catalog.rs
 msgid "Everyday images and variations at 512 px with a small download"
@@ -2616,7 +2616,7 @@ msgstr "Fournisseur personnalisé"
 #: src/providers/mod.rs src/ui/window/managed_runtime.rs
 #: src/ui/window/provider_controls.rs
 msgid "Managed Ollama"
-msgstr ""
+msgstr "Ollama géré"
 
 #: src/providers/mod.rs
 msgid "Local Ollama"
@@ -3306,7 +3306,7 @@ msgstr "Préférences reconnaissance de texte ouvert"
 
 #: src/ui/window/attachments/language_manager.rs
 msgid "Text Recognition"
-msgstr "Reconnaissance de texte"
+msgstr "Reconn. de texte"
 
 #: src/ui/window/attachments/language_manager.rs
 msgid "Local Text Recognition"
@@ -6173,7 +6173,7 @@ msgstr "Obtenir modèles"
 
 #: src/ui/window/local_images.rs
 msgid "Set Up"
-msgstr ""
+msgstr "Paramétrage"
 
 #: src/ui/window/local_images.rs
 msgid "The image prompt is too long."
@@ -6256,7 +6256,7 @@ msgstr "Vos modèles d’images et de tchats sont conservés."
 
 #: src/ui/window/local_images/managed_engine.rs
 msgid "Managed Stable Diffusion"
-msgstr ""
+msgstr "Stable Diffusion géré"
 
 #: src/ui/window/local_images/managed_engine.rs
 #: src/ui/window/managed_runtime.rs
@@ -6782,14 +6782,14 @@ msgstr "Configurer l’instance gérée"
 
 #: src/ui/window/managed_install.rs src/ui/window/preferences.rs
 msgid "Managed by Moose"
-msgstr "Gérée par Moose"
+msgstr "Géré par Moose"
 
 #: src/ui/window/managed_install.rs
 msgid ""
 "Choose the local settings Moose should use for this managed Ollama instance."
 msgstr ""
-"Choisissez les paramètres locaux que Moose doit utiliser pour cette instance "
-"gérée d’Ollama."
+"Choisissez les paramètres locaux que Moose devrait utiliser pour cette "
+"instance gérée d’Ollama."
 
 #: src/ui/window/managed_install.rs
 msgid "Host"
@@ -7456,7 +7456,7 @@ msgstr "Quantification ou nom de fichier"
 
 #: src/ui/window/model_download.rs
 msgid "Overrides the variant in the model name or link"
-msgstr ""
+msgstr "Outrepasse la variante figurant dans le nom du modèle ou dans le lien"
 
 #: src/ui/window/model_download.rs
 msgid "Variant"
@@ -7635,7 +7635,7 @@ msgid ""
 "longer contexts and images can use substantially more memory."
 msgstr ""
 "Moose utilise par défaut les jetons {arg1}. Les paramètres de tchat peuvent "
-"remplacer cette valeur ; des contextes et des images plus longs peuvent "
+"outrepasser cette valeur ; des contextes et des images plus longs peuvent "
 "utiliser beaucoup plus de mémoire."
 
 #: src/ui/window/model_manager/requirements.rs
@@ -8622,7 +8622,7 @@ msgstr "Modèle de vision plus large basé sur un mélange d’experts."
 
 #: src/ui/window/model_manager.rs
 msgid "Popular Qwen vision-language model family"
-msgstr ""
+msgstr "Famille populaire de modèles de langage-vision de Qwen"
 
 #: src/ui/window/model_manager.rs
 msgid ""
