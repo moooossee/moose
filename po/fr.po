@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
 "POT-Creation-Date: 2026-12-02 00:27-0600\n"
-"PO-Revision-Date: 2026-12-05 02:08+0000\n"
+"PO-Revision-Date: 2026-12-05 14:44+0000\n"
 "Last-Translator: \"David D.\" <dadu042@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/moose/moose/fr/>\n"
 "Language: fr\n"
@@ -3366,7 +3366,7 @@ msgstr ""
 
 #: src/ui/window/attachments/language_manager.rs
 msgid "Scripts"
-msgstr ""
+msgstr "Écritures"
 
 #: src/ui/window/attachments/language_manager.rs
 msgid "Writing Systems"
@@ -3419,7 +3419,7 @@ msgstr "Utilise cette langue pour la reconnaissance de texte"
 
 #: src/ui/window/attachments/language_manager.rs
 msgid "Orientation and Script Detection"
-msgstr "Détection de script et d'orientation"
+msgstr "Détection d'écriture et d'orientation"
 
 #: src/ui/window/attachments/language_manager.rs
 msgid ""
