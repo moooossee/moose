@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
 "POT-Creation-Date: 2026-12-02 00:27-0600\n"
-"PO-Revision-Date: 2026-12-05 14:44+0000\n"
+"PO-Revision-Date: 2026-12-08 15:51+0000\n"
 "Last-Translator: \"David D.\" <dadu042@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/moose/moose/fr/>\n"
 "Language: fr\n"
@@ -8122,6 +8122,9 @@ msgid ""
 "A 27B model for chat, programming, research and image understanding. "
 "Suitable for local systems with more memory or a remote Ollama provider."
 msgstr ""
+"Un modèle 27B pour le tchat, la programmation, la recherche et la "
+"compréhension des images. Convient aux systèmes locaux avec plus de mémoire "
+"ou à un fournisseur Ollama distant."
 
 #: src/ui/window/model_manager.rs
 msgid "Large Qwen model with image support and reasoning."
@@ -8463,7 +8466,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Compact coding and STEM model from Essential AI"
-msgstr ""
+msgstr "Codage compact et modèle STEM d’Essential AI"
 
 #: src/ui/window/model_manager.rs
 msgid ""
@@ -8489,6 +8492,9 @@ msgid ""
 "A 24B model specialized in software engineering, code understanding and tool "
 "use, with image support. Requires Ollama 0.13.3 or later."
 msgstr ""
+"Un modèle 24B spécialisé dans l’ingénierie logicielle, la compréhension du "
+"code et l’utilisation d’outils, avec prise en charge des images. Nécessite "
+"Ollama 0.13.3 ou supérieur."
 
 #: src/ui/window/model_manager.rs
 msgid "Coding-focused model for systems with more available memory."
@@ -8523,6 +8529,9 @@ msgid ""
 "A code-focused family with small, medium and larger tags. Good to expose "
 "alongside Qwen and DeepSeek coder models."
 msgstr ""
+"Une famille axée sur la programmation avec des balises petites, moyennes et "
+"grandes. C’est bien à exposer aux côtés des modèles de programmation Qwen et "
+"DeepSeek."
 
 #: src/ui/window/model_manager.rs
 msgid "Balanced code model."
@@ -8541,6 +8550,8 @@ msgid ""
 "A popular coding family with 2B and 7B variants for code completion and "
 "instruction-style coding tasks."
 msgstr ""
+"Une famille de codage populaire avec des variantes 2B et 7B pour la "
+"complétion du code et les tâches de codage de type instruction."
 
 #: src/ui/window/model_manager.rs
 msgid "Small code completion model."
@@ -8629,6 +8640,8 @@ msgid ""
 "Qwen's earlier flagship vision-language family remains popular on Ollama and "
 "includes practical 3B and 7B local sizes."
 msgstr ""
+"Famille de langage-vision phare précédente de Qwen, reste populaire chez "
+"Ollama et comprend des tailles locales pratiques 3B et 7B."
 
 #: src/ui/window/model_manager.rs
 msgid "Small vision-language model."
@@ -8773,6 +8786,9 @@ msgid ""
 "for programming and multi-step reasoning. Requires a higher-memory system "
 "and Ollama 0.14.3 or later."
 msgstr ""
+"Un modèle de texte avec 30B de paramètres totaux et 3B de paramètres actifs "
+"par jeton pour la programmation et le raisonnement multi-étapes. Nécessite "
+"un système à mémoire supérieure et Ollama 0.14.3 ou supérieur."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized model for local coding and reasoning with lower memory use."
@@ -8831,10 +8847,14 @@ msgid ""
 "total parameters and 3B active parameters per token. Supports reasoning and "
 "requires more memory than smaller coding models."
 msgstr ""
+"Un modèle Laguna mis à jour pour la programmation et la compréhension du "
+"code, avec 33B paramètres totaux et 3B paramètres actifs par jeton. Soutient "
+"le raisonnement et nécessite plus de mémoire que les modèles de codage plus "
+"petits."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized Laguna XS 2.1 model for local programming assistance."
-msgstr ""
+msgstr "Modèle Laguna XS 2.1 quantifié pour l’aide à la programmation locale."
 
 #: src/ui/window/model_manager.rs
 msgid "Recent local MoE model for coding and long-horizon work"
@@ -9282,7 +9302,7 @@ msgstr "Utiliser {model}"
 
 #: src/ui/window/model_manager.rs
 msgid "Modified {arg1}"
-msgstr ""
+msgstr "{arg1} modifié"
 
 #: src/ui/window/model_manager.rs
 msgid "Installed locally"
