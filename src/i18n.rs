@@ -3,14 +3,12 @@ pub(crate) const fn gettext_noop(message: &str) -> &str {
 }
 
 pub(crate) fn gettext(message: impl Into<String>) -> String {
+    let message = message.into();
     #[cfg(feature = "i18n")]
-    {
-        gettextrs::gettext(message)
+    if !message.is_empty() {
+        return gettextrs::gettext(message);
     }
-    #[cfg(not(feature = "i18n"))]
-    {
-        message.into()
-    }
+    message
 }
 
 pub(crate) fn document_title(title: &str) -> String {
