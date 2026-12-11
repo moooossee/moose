@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
 "POT-Creation-Date: 2026-12-02 00:27-0600\n"
-"PO-Revision-Date: 2026-11-28 19:51+0000\n"
-"Last-Translator: \"David D.\" <dadu042@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Spanish <https://hosted.weblate.org/projects/moose/moose/es/"
-">\n"
+"PO-Revision-Date: 2026-12-12 09:57+0000\n"
+"Last-Translator: bracodev <brayan262@gmail.com>\n"
+"Language-Team: Spanish <https://hosted.weblate.org/projects/moose/moose/es/>"
+"\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/io.github.moooossee.Moose.desktop
 #: data/io.github.moooossee.Moose.metainfo.xml.in
@@ -35,6 +35,11 @@ msgid ""
 "Face;GGUF;LLM;Chatbot;Models;PDF;Documents;Spreadsheets;Presentations;OpenDocument;Vision;Reasoning;Web "
 "search;"
 msgstr ""
+"Inteligencia artificial;inteligencia artificial local;inteligencia "
+"artificial local;inteligencia artificial en la "
+"nube;Ollama;OpenRouter;Hugging Face;GGUF;Sistema de lenguaje de aprendizaje "
+"automático;chatbot;Modelos;PDF;documentos;hojas de "
+"cálculo;presentaciones;OpenDocument;visión;razonamiento; búsqueda en la web;"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "moooossee"
@@ -101,6 +106,9 @@ msgid ""
 "Calculator with a compatible Ollama or Ollama Cloud model. You can read the "
 "sources and see what the tools did alongside the answer."
 msgstr ""
+"Cuando quieras buscar algo o comprobar un cálculo, activa la búsqueda o el "
+"cálculo con un modelo Ollama o Ollama en la nube compatible. Puedes leer las "
+"fuentes y ver lo que hicieron las herramientas junto con la respuesta."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -138,7 +146,7 @@ msgstr "IA local"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Cloud AI"
-msgstr ""
+msgstr "Inteligencia artificial en la nube"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Ollama"
@@ -158,11 +166,11 @@ msgstr "GGUF"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "LLM"
-msgstr ""
+msgstr "Sistema de lenguaje de aprendizaje automático"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Chatbot"
-msgstr ""
+msgstr "chatbot"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 #: src/ui/window/custom_provider.rs src/ui/window/model_manager.rs
@@ -185,7 +193,7 @@ msgstr "Hojas de cálculo"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Presentations"
-msgstr ""
+msgstr "Presentaciones"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "OpenDocument"
@@ -202,7 +210,7 @@ msgstr "Razonamiento"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Web search"
-msgstr ""
+msgstr "Búsqueda web"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Chat with AI models and read formatted answers"
@@ -214,7 +222,7 @@ msgstr "Hacer preguntas sobre imágenes con modelos de visión"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Browse, search and filter attachments in Files"
-msgstr ""
+msgstr "Navega, busca y filtra adjuntos en Archivos"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Explore math with clear, formatted explanations"
@@ -222,11 +230,12 @@ msgstr "Explora las matemáticas con explicaciones claras y formateadas"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Review and approve context shared with cloud providers"
-msgstr ""
+msgstr "Revisa y aprueba el contexto compartido con proveedores de nube"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Control remote connections and reset sharing permissions"
 msgstr ""
+"Controla las conexiones remotas y restablece los permisos de compartición"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -237,6 +246,12 @@ msgid ""
 "Your finished files stay with the answer, so you can come back to preview, "
 "open or save them later."
 msgstr ""
+"Puedes pedir a Moose que prepare un informe, un presupuesto o un conjunto de "
+"diapositivas directamente en tu chat. Usa Crear Documento para describir lo "
+"que necesitas, o convierte una respuesta que ya tienes en un archivo. Elige "
+"PDF, Word, Excel, PowerPoint o OpenDocument, así como Markdown, texto puro, "
+"CSV, HTML, JSON y XML. Tus archivos finalizados permanecen con la respuesta, "
+"por lo que puedes volver a revisar, abrir o guardarlos más tarde."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -246,6 +261,12 @@ msgid ""
 "behind a document. When you export a chat, JSON includes copies of the "
 "files, while Markdown and plain text include their names."
 msgstr ""
+"También encontrarás estos documentos en Archivos. Hay un nuevo filtro "
+"Generado, y puedes buscarlos por nombre, contenido o título del chat. Hemos "
+"simplificado el diseño para que sea más fácil de navegar, y Abrir Chat te "
+"lleva directamente a la respuesta detrás del documento. Al exportar un chat, "
+"JSON incluye copias de los archivos, mientras que Markdown e texto puro "
+"incluyen sus nombres."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -256,6 +277,13 @@ msgid ""
 "buttons and arrow keys to browse the other images in that message. We also "
 "fixed a freeze when pasting images on X11."
 msgstr ""
+"Puedes buscar ahora un modelo en la selección de chats y Configuración de "
+"Chat. Los anexos dejan más espacio para escribir, y los anexos de documentos "
+"muestran el tipo de archivo, su tamaño y el número de páginas de PDF antes "
+"de abrirlos. Al ver una imagen, puedes ajustarla al tamaño de la ventana, "
+"verla a su tamaño original o usar los botones y las teclas de flecha para "
+"navegar por las otras imágenes en ese mensaje. También hemos solucionado un "
+"congelamiento al pegar imágenes en X11."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -267,6 +295,14 @@ msgid ""
 "Local Only mode. Sources and tool results stay with your chats when you "
 "return to them, export them or continue in a new chat."
 msgstr ""
+"Puedes buscar información en internet y comprobar cálculos sin salir de tu "
+"chat. Con un modelo Ollama o Ollama Cloud compatible, activa Web o "
+"Calculadora en Configuración de Chat, o escribe /web o /calculator. Web usa "
+"DuckDuckGo por defecto sin necesidad de una cuenta de búsqueda, y puedes "
+"elegir otro servicio de búsqueda en Preferencias. Pide permiso primero y "
+"permanece apagado en el modo Solo Local. Las fuentes y los resultados de las "
+"herramientas permanecen con tus chats cuando vuelves a ellos, los exportas o "
+"continúas en un nuevo chat."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -277,6 +313,13 @@ msgid ""
 "computer. You can start a chat with an installed model right away, and "
 "progress messages make downloads and removals easier to follow."
 msgstr ""
+"La nueva vista de Modelos te ayuda a encontrar un modelo para preguntas "
+"cotidianas, codificación, imágenes o documentos. Los filtros te permiten "
+"acotar las opciones, y los detalles del modelo muestran el tamaño de "
+"descarga y las necesidades estimadas de memoria y almacenamiento. Si Moose "
+"gestiona Ollama, las sugerencias también consideran la memoria disponible en "
+"tu ordenador. Puedes iniciar un chat con un modelo instalado de inmediato, y "
+"los mensajes de progreso facilitan las descargas y eliminaciones."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -285,6 +328,11 @@ msgid ""
 "made it easier to switch between services and find your chat settings. Chat "
 "titles now better reflect your topic and language."
 msgstr ""
+"OpenRouter ahora está disponible como otra forma de chatear. Añade tu clave "
+"y elige un modelo, con opciones de imágenes y razonamiento donde se permita. "
+"También hemos facilitado el cambio entre servicios y la localización de tus "
+"ajustes de chat. Los títulos de los chats ahora reflejan mejor el tema y el "
+"idioma."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -294,6 +342,12 @@ msgid ""
 "preference, with reasoning off by default where supported. We've also "
 "improved message spacing to make conversations easier to read."
 msgstr ""
+"Los chats más largos con Ollama ahora dejan más espacio para una respuesta. "
+"Si una respuesta se detiene porque alcanza su límite de longitud, el texto "
+"se guarda y puedes elegir Continuar para retomar desde donde se detuvo. "
+"Moose recuerda tu preferencia de razonamiento, con razonamiento desactivado "
+"por defecto donde se permita. También hemos mejorado el espacio entre "
+"mensajes para que las conversaciones sean más fáciles de leer."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -301,6 +355,10 @@ msgid ""
 "connection. Paste a model link, an Ollama model name or an ollama run or "
 "ollama pull command, and optionally choose a quantization or GGUF filename."
 msgstr ""
+"Descarga modelos compatibles GGUF desde Hugging Face a través de tu conexión "
+"Ollama. Pega un enlace de modelo, un nombre de modelo Ollama o un comando "
+"ollama run o ollama pull, y opcionalmente elige una cuantización o nombre de "
+"archivo GGUF."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -309,6 +367,10 @@ msgid ""
 "with clearer guidance, and download progress now clears when a transfer "
 "finishes, fails or is cancelled."
 msgstr ""
+"Inicia un nuevo chat desde una descarga completada o usa un modelo ya "
+"instalado desde el diálogo de descargas. Las descargas fallidas ofrecen una "
+"acción Editar y Repetir con mayor guía, y el progreso de la descarga se "
+"borra cuando una transferencia finaliza, falla o se cancela."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -316,6 +378,10 @@ msgid ""
 "or cloud connection. Chat bubble backgrounds display correctly with custom "
 "GTK themes, and model search fits better in narrow windows."
 msgstr ""
+"La configuración inicial ahora abre el selector de proveedores para que "
+"puedas seleccionar una conexión local o en la nube. Los fondos de las "
+"burbujas de chat se muestran correctamente con temas GTK personalizados, y "
+"la búsqueda de modelos se adapta mejor en ventanas estrechas."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -324,6 +390,11 @@ msgid ""
 "This release comes with Ollama 0.40.6, lets you pick up interrupted engine "
 "downloads and brings back the previous installation if an update fails."
 msgstr ""
+"Ahora puedes comprobar las actualizaciones, actualizar o reparar la "
+"instalación de Ollama gestionada por Moose desde Preferencias. Tus modelos y "
+"conversaciones permanecen inalterados. Esta versión incluye Ollama 0.40.6, "
+"permite continuar descargas interrumpidas de motores y restaura la "
+"instalación anterior en caso de que la actualización falle."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -333,6 +404,12 @@ msgid ""
 "needs a newer Ollama version, Moose offers to update its managed "
 "installation and try the download again."
 msgstr ""
+"Hemos mejorado las pantallas de configuración para proveedores locales y en "
+"la nube. Si algo sale mal, puedes ver y copiar los registros de Moose y "
+"Ollama desde Diagnósticos, o copiar los detalles de la descarga o "
+"eliminación de un modelo. Si un modelo necesita una versión de Ollama más "
+"reciente, Moose ofrece actualizar su instalación gestionada e intentar la "
+"descarga nuevamente."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -340,6 +417,10 @@ msgid ""
 "We also fixed chat bubble sizing. When selecting a long passage, you can "
 "drag toward the edge of the chat to scroll and keep selecting."
 msgstr ""
+"Ahora las tablas en las conversaciones se ajustan mejor y tienen un botón "
+"para copiarlas como Markdown. También hemos corregido el tamaño de las "
+"burbujas de chat. Al seleccionar un pasaje largo, puedes arrastrar hacia el "
+"borde del chat para desplazarte y seguir seleccionando."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -348,6 +429,10 @@ msgid ""
 "IDs containing spaces now work with compatible cloud providers and custom "
 "connections."
 msgstr ""
+"Conecta con NVIDIA NIM y Cloudflare Workers AI, con descubrimiento de "
+"modelos, respuestas en streaming, razonamiento y soporte para imágenes en "
+"modelos compatibles. Ahora los IDs de modelos con espacios funcionan con "
+"proveedores de nube y conexiones personalizadas compatibles."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -355,6 +440,10 @@ msgid ""
 "arrive, with scrolling that lets you review earlier content. Chat messages "
 "now size correctly, and completed responses remain visible if saving fails."
 msgstr ""
+"Selecciona el texto con más fiabilidad y lee el Markdown, el código y las "
+"fórmulas como respuestas, con desplazamiento que permite revisar el "
+"contenido anterior. Ahora las mensajes de chat se ajustan correctamente y "
+"las respuestas completas permanecen visibles si la guardado falla."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -362,12 +451,19 @@ msgid ""
 "instances from using the same installation. Model downloads report provider "
 "errors and incomplete transfers instead of appearing to finish successfully."
 msgstr ""
+"Ollama gestionada ahora se detiene cuando Moose se cierra y previene que "
+"instancias en conflicto utilicen la misma instalación. Los modelos "
+"descargados informan de errores del proveedor y transferencias incompletas "
+"en lugar de parecerse a que se hayan completado con éxito."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Connect to Mistral AI and DeepSeek, or add a custom cloud provider with your "
 "own server address and authentication settings."
 msgstr ""
+"Conéctese con el AI Mistral y DeepSeek, o agregue un proveedor de nube "
+"personalizado con la dirección del servidor y las configuraciones de "
+"autenticación propias."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -383,17 +479,24 @@ msgid ""
 "models and fixes managed Ollama installation in folders accessed through "
 "symbolic links."
 msgstr ""
+"Esta actualización también añade controles de razonamiento para los modelos "
+"de Mistral y DeepSeek soportados y corrige la instalación manejada de Ollama "
+"en carpetas accedidas a través de enlaces simbólicos."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Connect securely to cloud providers using your own API key and control what "
 "you share."
 msgstr ""
+"Conéctese de forma segura a proveedores de nube usando su propia clave API y "
+"controle lo que comparte."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Enable Local Only mode to restrict inference to Ollama managed by Moose."
 msgstr ""
+"Active el modo Solo Local para restringir la inferencia a Ollama gestionado "
+"por Moose."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -401,6 +504,9 @@ msgid ""
 "sharing requires separate permission. Review context before sending and "
 "reset permissions in Privacy settings."
 msgstr ""
+"Permitir mensajes en todos los chats con un proveedor o preguntar en cada "
+"chat. El intercambio de archivos requiere una permiso separado. Revisar el "
+"contexto antes de enviar y restablecer los permisos en Ajustes de privacidad."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -408,22 +514,31 @@ msgid ""
 "library documents. Preview files, find their original folder, reopen related "
 "chats or attach them to the current chat."
 msgstr ""
+"Abrir archivos desde el panel lateral para navegar, buscar y filtrar "
+"adjuntos y documentos de la biblioteca. Previsualizar archivos, encontrar su "
+"carpeta original, reabrir chats relacionados o adjuntarlos al chat actual."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Browse more local models for chat, vision, reasoning and coding."
 msgstr ""
+"Explorar modelos locales adicionales para chat, visión, razonamiento y "
+"codificación."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "See clearer waiting and reasoning indicators that disappear when the answer "
 "starts arriving."
 msgstr ""
+"Ver indicadores de espera y razonamiento más claros que desaparecen cuando "
+"comienza la respuesta."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "External Ollama connections now require HTTPS, with HTTP available only for "
 "connections on this device."
 msgstr ""
+"Conexiones externas con Ollama ahora requieren HTTPS, con HTTP disponible "
+"solo para conexiones en este dispositivo."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
@@ -431,145 +546,193 @@ msgid ""
 "text and code, or search your local document library with source excerpts "
 "and page references."
 msgstr ""
+"Introduce imágenes y documentos en tus conversaciones. Adjunta fotos, PDFs, "
+"texto y código, o busca en tu biblioteca de documentos locales con extractos "
+"de origen y referencias de página."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Edit messages in place, regenerate answers and switch between saved versions "
 "or continue in a separate chat."
 msgstr ""
+"Edita mensajes en su lugar, regenera respuestas y cambia entre versiones "
+"guardadas o continúa en un chat separado."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "View model reasoning separately and choose the reasoning options supported "
 "by your model."
 msgstr ""
+"Visualiza la razonamiento del modelo por separado y elige las opciones de "
+"razonamiento soportadas por tu modelo."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Keep drafts and attachments between sessions, move between chats during a "
 "response and receive a completion notification."
 msgstr ""
+"Guarda borradores y adjuntos entre sesiones, pasa entre chats durante una "
+"respuesta y recibe una notificación de finalización de la tarea."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Review model download history, retry interrupted downloads and keep chatting "
 "while a model downloads."
 msgstr ""
+"Revisa el historial de descargas del modelo, vuelve a intentar descargas "
+"interrumpidas y continúa chateando mientras se descarga un modelo."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Read mathematical formulas with local rendering, scrolling for long "
 "expressions and access to the original LaTeX."
 msgstr ""
+"Leer fórmulas matemáticas con renderizado local, desplazamiento para "
+"expresiones largas y acceso a la fórmula original en LaTeX."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Use a wider, aligned chat and composer, compact model controls, clearer "
 "attachment previews and helpful starting suggestions."
 msgstr ""
+"Utilizar un chat y un compositor alineados y más anchos, controles de modelo "
+"compactos, previstas de adjuntos más claras y sugerencias iniciales útiles."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Adds GPU acceleration support for managed Ollama through Vulkan when "
 "available."
 msgstr ""
+"Añade soporte de aceleración gráfica mediante Vulkan cuando esté disponible "
+"para Ollama gestionada."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Adds a managed hardware preference so GPU acceleration can be enabled or "
 "disabled."
 msgstr ""
+"Añade una preferencia de hardware gestionada para poder habilitar o "
+"deshabilitar la aceleración gráfica."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Shows the active managed Ollama acceleration backend in the provider status."
 msgstr ""
+"Muestra el backend de aceleración gráfica gestionada de Ollama en el estado "
+"del proveedor."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Adds configurable keyboard shortcuts for common chat, model and navigation "
 "actions."
 msgstr ""
+"Añade atajos de teclado configurables para acciones comunes de chat, modelo "
+"y navegación."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Adds a shortcuts page to preferences so shortcuts can be changed, cleared or "
 "reset."
 msgstr ""
+"Añade una página de atajos a las preferencias para cambiar, borrar o "
+"restablecerlos."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Shows when the active conversation is generating a response in the "
 "conversation list."
 msgstr ""
+"Muestra cuando la conversación activa está generando una respuesta en la "
+"lista de conversaciones."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Adds tools to organize conversation history so older chats are easier to "
 "review and manage."
 msgstr ""
+"Añade herramientas para organizar el historial de conversaciones para que "
+"los chats más antiguos sean más fáciles de revisar y gestionar."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Adds conversation export support for saving chats outside Moose."
 msgstr ""
+"Añade soporte para exportar conversaciones para guardar chats fuera de Moose."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Conversations now include recent message history so models can follow the "
 "thread."
 msgstr ""
+"Ahora las conversaciones incluyen el historial de mensajes recientes para "
+"que los modelos puedan seguir el hilo."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Adds per-chat settings for system prompts, preferred models, context limits "
 "and Ollama generation options."
 msgstr ""
+"Añade configuraciones por chat para los prompts del sistema, modelos "
+"preferidos, límites de contexto y opciones de generación de Ollama."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Introduces built-in chat profiles and reusable custom profiles that stay on "
 "your device."
 msgstr ""
+"Introduce perfiles de chat integrados y perfiles personalizados "
+"reutilizables que permanecen en tu dispositivo."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Improves the sidebar and provider switcher with a cleaner layout."
 msgstr ""
+"Mejora el lateral y el cambiador de proveedores con un diseño más limpio."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Fixes visual bugs that appeared when using light mode."
-msgstr ""
+msgstr "Corrige los errores visuales que aparecieron al usar el modo claro."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Moose now renders chat messages with Markdown formatting for clearer model "
 "responses."
 msgstr ""
+"Moose ahora renderiza los mensajes del chat con formato Markdown para "
+"respuestas del modelo más claras."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Code blocks include syntax highlighting, line numbers and a copy action so "
 "generated code is easier to read and reuse."
 msgstr ""
+"Los bloques de código incluyen resaltado sintáctico, números de línea y una "
+"acción de copia para que el código generado sea más fácil de leer y "
+"reutilizar."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Moose now opens just once when launched from Flathub."
-msgstr ""
+msgstr "Moose ahora se abre solo la primera vez que se lanza desde Flathub."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "Adds Moose-managed Ollama so the Flatpak works without a host Ollama "
 "installation."
 msgstr ""
+"Añade Ollama gestionado por Moose, de manera que el Flatpak funcione sin "
+"instalación de Ollama en el host."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Fresh installs can create an instance, download a model and chat. Nice."
 msgstr ""
+"Las instalaciones frescas pueden crear una instancia, descargar un modelo y "
+"chatear. Genial."
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid ""
 "First version of Moose, with local Ollama chat, saved conversations, "
 "provider settings and basic model management."
 msgstr ""
+"Primera versión de Moose, con chat local Ollama, conversaciones guardadas, "
+"configuración del proveedor y gestión básica del modelo."
 
 #: data/io.github.moooossee.Moose.gschema.xml
 msgid "Selected models"
@@ -577,7 +740,7 @@ msgstr "Modelos seleccionados"
 
 #: data/io.github.moooossee.Moose.gschema.xml
 msgid "The last model selected by the user for each provider."
-msgstr ""
+msgstr "Último modelo seleccionado por el usuario para cada proveedor."
 
 #: data/io.github.moooossee.Moose.gschema.xml
 msgid "Selected chat folder"
@@ -589,46 +752,48 @@ msgstr ""
 
 #: data/io.github.moooossee.Moose.gschema.xml
 msgid "Keyboard shortcuts"
-msgstr ""
+msgstr "Atajos de teclado"
 
 #: data/io.github.moooossee.Moose.gschema.xml
 msgid "User-defined global keyboard shortcuts."
-msgstr ""
+msgstr "Atajos de teclado definidos por el usuario globalmente."
 
 #: data/io.github.moooossee.Moose.gschema.xml
 msgid "Managed GPU acceleration"
-msgstr ""
+msgstr "Gestión de la aceleración gráfica GPU"
 
 #: data/io.github.moooossee.Moose.gschema.xml
 msgid ""
 "Whether Moose should ask managed Ollama to use Vulkan acceleration when "
 "available."
 msgstr ""
+"Moose debería preguntar al Ollama administrado si debe utilizar la "
+"aceleración de Vulkan cuando esté disponible."
 
 #: src/attachments.rs
 msgid "This UTF-16 file is incomplete"
-msgstr ""
+msgstr "Este archivo UTF-16 es incompleto"
 
 #: src/attachments.rs
 msgid "This document contains invalid UTF-16 text"
-msgstr ""
+msgstr "Este documento contiene texto UTF-16 no válido"
 
 #: src/attachments.rs
 msgid "Use a UTF-8 or UTF-16 text document"
-msgstr ""
+msgstr "Utilice un documento de texto UTF-8 o UTF-16"
 
 #: src/attachments.rs src/attachments/ocr.rs
 #: src/storage/attachment_repository.rs
 msgid "Documents can contain up to 4 MB of extracted text"
-msgstr ""
+msgstr "Los documentos pueden contener hasta 4 MB de texto extraído"
 
 #: src/attachments.rs
 msgid "This file is not a supported text document"
-msgstr ""
+msgstr "Este archivo no es un documento de texto soportado"
 
 #: src/attachments.rs
 msgid "This document is empty"
-msgstr ""
+msgstr "Este documento está vacío"
 
 #: src/attachments/ocr.rs src/ui/window/attachments.rs
 msgid "Import canceled"
@@ -739,10 +904,12 @@ msgid ""
 "Continue the previous response from where it stopped. Do not repeat what is "
 "already written. Preserve its language, style and continuity."
 msgstr ""
+"Continúe la respuesta anterior desde donde se detuvo. No repita lo ya "
+"escrito. Preserva su idioma, estilo y continuidad."
 
 #: src/chat/mod.rs
 msgid "No response generated."
-msgstr ""
+msgstr "No se generó respuesta."
 
 #: src/chat/runner.rs
 msgid "This tool is not available."
@@ -751,29 +918,38 @@ msgstr ""
 #: src/chat/runner.rs
 msgid "Tools are unavailable for this model. This response does not use tools."
 msgstr ""
+"Las herramientas no están disponibles para este modelo. Esta respuesta no "
+"utiliza herramientas."
 
 #: src/chat/runner.rs
 msgid ""
 "Tool availability could not be checked. This response does not use tools."
 msgstr ""
+"No se pudo comprobar la disponibilidad de las herramientas. Esta respuesta "
+"no utiliza herramientas."
 
 #: src/chat/runner.rs
 msgid "The model requested a tool that is not enabled for this chat."
 msgstr ""
+"El modelo solicitó una herramienta que no está habilitada para este chat."
 
 #: src/chat/runner.rs
 msgid "The response took too long. Try a more specific question."
-msgstr ""
+msgstr "La respuesta tardó demasiado. Prueba con una pregunta más específica."
 
 #: src/chat/runner.rs
 msgid ""
 "The context budget for tools was reached. Answering with the available "
 "context."
 msgstr ""
+"Se alcanzó el presupuesto de contexto para las herramientas. Se responde con "
+"el contexto disponible."
 
 #: src/chat/runner.rs
 msgid "The model reached the tool limit. Try a more specific question."
 msgstr ""
+"El modelo alcanzó el límite de la herramienta. Intenta una pregunta más "
+"específica."
 
 #: src/chat/runner.rs
 msgid "The model returned an invalid tool call."
@@ -784,14 +960,16 @@ msgid ""
 "The model did not provide an answer. Try another model or turn off tools in "
 "Chat Settings."
 msgstr ""
+"El modelo no proporcionó una respuesta. Prueba otro modelo o desactiva las "
+"herramientas en Ajustes de Chat."
 
 #: src/chat/runner.rs
 msgid "The model could not finish this response."
-msgstr ""
+msgstr "El modelo no pudo finalizar esta respuesta."
 
 #: src/conversations/mod.rs
 msgid "Empty conversation"
-msgstr ""
+msgstr "Conversación vacía"
 
 #: src/conversations/mod.rs src/ui/window/chat_view.rs
 msgid "Generating response..."
@@ -811,37 +989,39 @@ msgstr "Generación fallida"
 
 #: src/documents/archive.rs
 msgid "The document is too large to package."
-msgstr ""
+msgstr "El documento es demasiado grande para empaquetarlo."
 
 #: src/documents/archive.rs
 msgid "The document contains too many parts."
-msgstr ""
+msgstr "El documento contiene demasiadas partes."
 
 #: src/documents/archive.rs
 msgid "The generated document exceeds the size limit."
-msgstr ""
+msgstr "El documento generado supera el límite de tamaño."
 
 #: src/documents/content.rs
 msgid "Use a non-empty document with up to 512 KB of text."
-msgstr ""
+msgstr "Utilice un documento no vacío con hasta 512 KB de texto."
 
 #: src/documents/content.rs
 msgid "The document contains unsupported control characters."
-msgstr ""
+msgstr "El documento contiene caracteres de control no soportados."
 
 #: src/documents/content.rs
 msgid "Sheet 1"
-msgstr ""
+msgstr "Hoja 1"
 
 #: src/documents/content.rs
 msgid "The document contains too many sections."
-msgstr ""
+msgstr "El documento contiene demasiadas secciones."
 
 #: src/documents/content.rs
 msgid ""
 "Use tables with up to 100 columns, 20,000 rows, and 32,767 characters per "
 "cell."
 msgstr ""
+"Utilice tablas con hasta 100 columnas, 20.000 filas y 32.767 caracteres por "
+"celda."
 
 #: src/documents/content.rs src/documents/mod.rs
 #: src/ui/window/attachments/document.rs src/ui/window/attachments/library.rs
@@ -863,19 +1043,19 @@ msgstr "Documento Excel"
 
 #: src/documents/mod.rs
 msgid "PowerPoint Presentation"
-msgstr ""
+msgstr "Presentación de PowerPoint"
 
 #: src/documents/mod.rs
 msgid "OpenDocument Text"
-msgstr ""
+msgstr "Texto de OpenDocument"
 
 #: src/documents/mod.rs
 msgid "OpenDocument Spreadsheet"
-msgstr ""
+msgstr "Hoja de cálculo de OpenDocument"
 
 #: src/documents/mod.rs
 msgid "OpenDocument Presentation"
-msgstr ""
+msgstr "Presentación de OpenDocument"
 
 #: src/documents/mod.rs
 msgid "Markdown"
@@ -883,59 +1063,59 @@ msgstr "Markdown"
 
 #: src/documents/mod.rs src/ui/window/conversation_export.rs
 msgid "Plain Text"
-msgstr ""
+msgstr "Texto en blanco y negro"
 
 #: src/documents/mod.rs
 msgid "CSV Table"
-msgstr ""
+msgstr "Tabla CSV"
 
 #: src/documents/mod.rs
 msgid "HTML Document"
-msgstr ""
+msgstr "Documento HTML"
 
 #: src/documents/mod.rs
 msgid "JSON Data"
-msgstr ""
+msgstr "Datos JSON"
 
 #: src/documents/mod.rs
 msgid "XML Document"
-msgstr ""
+msgstr "Documento XML"
 
 #: src/documents/office.rs
 msgid "Tables can contain up to 100 columns."
-msgstr ""
+msgstr "Las tablas pueden contener hasta 100 columnas."
 
 #: src/documents/office.rs
 msgid "A workbook needs between 1 and 64 tables or worksheets."
-msgstr ""
+msgstr "Un libro de trabajo necesita entre 1 y 64 tablas o hojas de cálculo."
 
 #: src/documents/office.rs
 msgid "Use tables with 1 to 100 columns and up to 20,000 rows."
-msgstr ""
+msgstr "Utilice tablas con entre 1 y 100 columnas y hasta 20.000 filas."
 
 #: src/documents/office.rs
 msgid "A spreadsheet cell can contain up to 32,767 characters."
-msgstr ""
+msgstr "Un celda de hoja de cálculo puede contener hasta 32.767 caracteres."
 
 #: src/documents/office.rs
 msgid "Sheet"
-msgstr ""
+msgstr "Hoja"
 
 #: src/documents/opendocument.rs
 msgid "This OpenDocument format is not supported."
-msgstr ""
+msgstr "Este formato OpenDocument no está soportado."
 
 #: src/documents/opendocument.rs
 msgid "A spreadsheet needs between 1 and 64 Markdown tables."
-msgstr ""
+msgstr "Una hoja de cálculo necesita entre 1 y 64 tablas Markdown."
 
 #: src/documents/opendocument.rs
 msgid "Slide {number}"
-msgstr ""
+msgstr "Diapositiva {number}"
 
 #: src/documents/presentation.rs
 msgid "Use a presentation with between 1 and 300 slides."
-msgstr ""
+msgstr "Utilice una presentación con entre 1 y 300 diapositivas."
 
 #: src/documents/presentation.rs
 msgid "Title"
@@ -953,83 +1133,103 @@ msgstr "Página"
 #: src/documents/render.rs
 msgid "PDF documents must be rendered through the native print service."
 msgstr ""
+"Los documentos PDF deben renderizarse a través del servicio de impresión "
+"nativo."
 
 #: src/documents/render.rs
 msgid ""
 "The response is not valid JSON. Ask the model to correct the JSON and try "
 "again."
 msgstr ""
+"La respuesta no es un JSON válido. Pide al modelo que corrija el JSON y "
+"vuelve a intentarlo."
 
 #: src/documents/render.rs
 msgid "The JSON document could not be formatted."
-msgstr ""
+msgstr "No se pudo formatear el documento JSON."
 
 #: src/documents/render.rs
 msgid "The generated file exceeds the 32 MB limit."
-msgstr ""
+msgstr "El archivo generado supera el límite de 32 MB."
 
 #: src/documents/render.rs
 msgid ""
 "No table was found. Ask for a spreadsheet with a header row and columns, or "
 "choose a text document format."
 msgstr ""
+"No se encontró ninguna tabla. Pide una hoja de cálculo con una fila de "
+"encabezados y columnas, o elige un formato de documento de texto."
 
 #: src/documents/render.rs
 msgid ""
 "CSV supports one table. Choose Excel or OpenDocument Spreadsheet to keep "
 "multiple tables."
 msgstr ""
+"CSV soporta una tabla. Elija Excel o Hoja de cálculo de OpenDocument para "
+"mantener múltiples tablas."
 
 #: src/documents/render.rs
 msgid ""
 "The response contains malformed CSV. Ask the model to return only a CSV "
 "table."
 msgstr ""
+"La respuesta contiene CSV malformado. Solicite al modelo que devuelva solo "
+"una tabla CSV."
 
 #: src/documents/render.rs
 msgid "Use up to 100 columns and 20,000 rows."
-msgstr ""
+msgstr "Use hasta 100 columnas y 20.000 filas."
 
 #: src/documents/render.rs
 msgid ""
 "The CSV response ends inside a quoted field. Continue or retry the response."
 msgstr ""
+"La respuesta CSV termina dentro de un campo citado. Continúe o intente de "
+"nuevo la respuesta."
 
 #: src/documents/render.rs
 msgid "Each CSV row must have the same number of columns."
-msgstr ""
+msgstr "Cada fila CSV debe tener el mismo número de columnas."
 
 #: src/i18n.rs src/ui/window/document_creation.rs
 msgid "Untitled Document"
-msgstr ""
+msgstr "Documento sin título"
 
 #: src/i18n.rs
 msgid ""
 "secure credential storage is unavailable; unlock your desktop keyring or "
 "enable the Secret portal and try again"
 msgstr ""
+"el almacenamiento de credenciales seguras no está disponible; desbloquea tu "
+"cinturón de claves del escritorio o habilita el Portal Secreto e inténtalo "
+"de nuevo"
 
 #: src/i18n.rs
 msgid "no API key is saved for this provider; add one in Preferences"
 msgstr ""
+"no se ha guardado una clave de API para este proveedor; añádela en "
+"Preferencias"
 
 #: src/i18n.rs
 msgid "invalid API key; enter the key without spaces or line breaks"
 msgstr ""
+"clave de API inválida; introduce la clave sin espacios ni saltos de línea"
 
 #: src/i18n.rs
 msgid ""
 "this connection is blocked by Local Only mode; only Ollama managed by Moose "
 "is allowed"
 msgstr ""
+"esta conexión está bloqueada por el modo Solo Local; solo se permite Ollama "
+"administrado por Moose"
 
 #: src/i18n.rs
 msgid "invalid provider response: {detail}"
-msgstr ""
+msgstr "Respuesta inválida: {detail}"
 
 #: src/i18n.rs
 msgid "Response incomplete: the model reached its generation limit."
-msgstr ""
+msgstr "Respuesta incompleta: el modelo alcanzó su límite de generación."
 
 #: src/i18n.rs
 msgid ""
@@ -1037,18 +1237,21 @@ msgid ""
 "little room for a response. Shorten the message, use fewer attachments, or "
 "increase Context Window in Chat Settings."
 msgstr ""
+"El mensaje actual, las instrucciones, los anexos u resultados de las "
+"herramientas dejan poco espacio para una respuesta. Reduce el mensaje, usa "
+"menos anexos o aumenta el Ventana de contexto en Ajustes de chat."
 
 #: src/i18n.rs
 msgid "I/O failed: {detail}"
-msgstr ""
+msgstr "Fallo de entrada/salida: {detail}"
 
 #: src/i18n.rs
 msgid "database operation failed: {detail}"
-msgstr ""
+msgstr "Operación en la base de datos falló: {detail}"
 
 #: src/i18n.rs
 msgid "HTTP request failed: {detail}"
-msgstr ""
+msgstr "Solicitud HTTP fallida: {detail}"
 
 #: src/i18n.rs
 msgid "generation stream stalled after {seconds} second"
@@ -1058,39 +1261,39 @@ msgstr[1] ""
 
 #: src/i18n.rs
 msgid "HTTP request returned status {status}: {message}"
-msgstr ""
+msgstr "Solicitud HTTP devolvió el estado {status}: {message}"
 
 #: src/i18n.rs
 msgid "JSON parsing failed: {detail}"
-msgstr ""
+msgstr "Parsing de JSON fallido: {detail}"
 
 #: src/i18n.rs
 msgid "URL parsing failed: {detail}"
-msgstr ""
+msgstr "Parsing de URL fallido: {detail}"
 
 #: src/i18n.rs
 msgid "stream text decoding failed: {detail}"
-msgstr ""
+msgstr "no se pudo decodificar el texto del flujo: {detail}"
 
 #: src/i18n.rs
 msgid "missing home directory"
-msgstr ""
+msgstr "directorio de inicio de sesión faltante"
 
 #: src/i18n.rs
 msgid "invalid provider URL"
-msgstr ""
+msgstr "URL del proveedor no válida"
 
 #: src/i18n.rs
 msgid "invalid provider name"
-msgstr ""
+msgstr "nombre del proveedor no válido"
 
 #: src/i18n.rs
 msgid "invalid model name"
-msgstr ""
+msgstr "nombre del modelo no válido"
 
 #: src/i18n.rs
 msgid "invalid conversation title"
-msgstr ""
+msgstr "título de conversación no válido"
 
 #: src/i18n.rs
 msgid "Use a folder name with 1 to 80 characters and no control characters"
@@ -1106,159 +1309,171 @@ msgstr ""
 
 #: src/i18n.rs
 msgid "invalid message content"
-msgstr ""
+msgstr "contenido de mensaje no válido"
 
 #: src/i18n.rs
 msgid "invalid message role"
-msgstr ""
+msgstr "rol de mensaje no válido"
 
 #: src/i18n.rs
 msgid "invalid message status"
-msgstr ""
+msgstr "estado de mensaje no válido"
 
 #: src/i18n.rs
 msgid "invalid identifier"
-msgstr ""
+msgstr "identificador no válido"
 
 #: src/i18n.rs
 msgid "invalid generation settings"
-msgstr ""
+msgstr "configuración de generación no válida"
 
 #: src/i18n.rs
 msgid "invalid profile name"
-msgstr ""
+msgstr "nombre de perfil no válido"
 
 #: src/i18n.rs
 msgid "invalid profile description"
-msgstr ""
+msgstr "descripción de perfil no válida"
 
 #: src/i18n.rs
 msgid "invalid system prompt"
-msgstr ""
+msgstr "pista del sistema no válida"
 
 #: src/i18n.rs
 msgid "invalid download job status"
-msgstr ""
+msgstr "estado de trabajo de descarga no válido"
 
 #: src/i18n.rs
 msgid "invalid download job progress"
-msgstr ""
+msgstr "progreso de la descarga de trabajo no válido"
 
 #: src/i18n.rs
 msgid "conversation was not found"
-msgstr ""
+msgstr "conversación no encontrada"
 
 #: src/i18n.rs
 msgid "message was not found"
-msgstr ""
+msgstr "mensajería no encontrada"
 
 #: src/i18n.rs
 msgid "generation settings were not found"
-msgstr ""
+msgstr "configuración de generación no encontrada"
 
 #: src/i18n.rs
 msgid "profile was not found"
-msgstr ""
+msgstr "perfil no encontrado"
 
 #: src/i18n.rs
 msgid "a profile with that name already exists"
-msgstr ""
+msgstr "ya existe un perfil con ese nombre"
 
 #: src/i18n.rs
 msgid "built-in profiles cannot be deleted"
-msgstr ""
+msgstr "los perfiles integrados no se pueden eliminar"
 
 #: src/i18n.rs
 msgid "download job was not found"
-msgstr ""
+msgstr "no se encontró la tarea de descarga"
 
 #: src/i18n.rs
 msgid "no provider is configured"
-msgstr ""
+msgstr "no se ha configurado ningún proveedor"
 
 #: src/i18n.rs
 msgid "invalid Ollama response: {detail}"
-msgstr ""
+msgstr "respuesta no válida de Ollama: {detail}"
 
 #: src/i18n.rs
 msgid "Ollama must be updated to download this model: {detail}"
-msgstr ""
+msgstr "Es necesario actualizar Ollama para descargar este modelo: {detail}"
 
 #: src/i18n.rs
 msgid "managed Ollama update failed: {detail}"
-msgstr ""
+msgstr "Falló la actualización administrada de Ollama: {detail}"
 
 #: src/i18n.rs
 msgid "managed Ollama installation was cancelled"
-msgstr ""
+msgstr "La instalación administrada de Ollama fue cancelada"
 
 #: src/i18n.rs
 msgid "managed Ollama does not support architecture {detail}"
-msgstr ""
+msgstr "Ollama administrada no admite la arquitectura {detail}"
 
 #: src/i18n.rs
 msgid "managed Ollama manifest is invalid: {detail}"
-msgstr ""
+msgstr "El manifest administrado de Ollama es inválido: {detail}"
 
 #: src/i18n.rs
 msgid "managed Ollama download failed: {detail}"
-msgstr ""
+msgstr "se ha producido un error en el descarga de Ollama gestionada: {detail}"
 
 #: src/i18n.rs
 msgid "managed Ollama checksum mismatch: expected {expected}, got {actual}"
 msgstr ""
+"se ha producido un error en la comprobación de la integridad de Ollama: se "
+"esperaba {expected}, se obtuvo {actual}"
 
 #: src/i18n.rs
 msgid "managed Ollama extraction failed: {detail}"
 msgstr ""
+"se ha producido un error en la extracción de Ollama gestionada: {detail}"
 
 #: src/i18n.rs
 msgid "managed Ollama binary is missing at {detail}"
 msgstr ""
+"se ha producido un error, no se ha encontrado el binario de Ollama "
+"gestionada en {detail}"
 
 #: src/i18n.rs
 msgid "managed Ollama is unavailable"
-msgstr ""
+msgstr "se ha producido un error, Ollama gestionada no está disponible"
 
 #: src/i18n.rs
 msgid "managed Ollama failed to start: {detail}"
-msgstr ""
+msgstr "el inicio de Ollama administrado falló: {detail}"
 
 #: src/i18n.rs
 msgid "managed Ollama did not become ready in time"
 msgstr ""
+"el Ollama administrado no se volvió a estar disponible en tiempo adecuado"
 
 #: src/i18n.rs
 msgid ""
 "managed Ollama is already running in another Moose instance; close that "
 "instance and retry"
 msgstr ""
+"el Ollama administrado ya está en ejecución en otra instancia Moose; cierra "
+"esa instancia e inténtalo de nuevo"
 
 #: src/i18n.rs
 msgid ""
 "managed Ollama port is already in use: {detail}; close any previous Moose "
 "instances or choose another managed port"
 msgstr ""
+"el puerto de Ollama administrado {detail} ya está en uso; cierra cualquier "
+"instancia anterior de Moose o elige otro puerto de Ollama administrado"
 
 #: src/i18n.rs
 msgid "managed Ollama port {detail} is invalid; use 1024-65535 except 11434"
 msgstr ""
+"el puerto de Ollama administrado {detail} no es válido; usa 1024-65535 "
+"excepto 11434"
 
 #: src/i18n.rs
 msgid "numeric conversion failed: {detail}"
-msgstr ""
+msgstr "la conversión numérica falló: {detail}"
 
 #: src/i18n.rs
 msgid "General"
-msgstr ""
+msgstr "General"
 
 #: src/i18n.rs
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #: src/i18n.rs
 msgid "Writing"
-msgstr ""
+msgstr "Escribiendo"
 
 #: src/i18n.rs src/ui/window/model_manager/discovery.rs
 msgid "Translation"
@@ -1266,23 +1481,23 @@ msgstr "Traducción"
 
 #: src/i18n.rs
 msgid "Everyday questions, explanations and practical help"
-msgstr ""
+msgstr "Preguntas cotidianas, explicaciones y ayuda práctica"
 
 #: src/i18n.rs
 msgid "Programming, debugging and technical explanations"
-msgstr ""
+msgstr "Programación, depuración y explicaciones técnicas"
 
 #: src/i18n.rs
 msgid "Drafting, rewriting, ideas and tone"
-msgstr ""
+msgstr "Redacción, reescritura, ideas y tono"
 
 #: src/i18n.rs
 msgid "Translation and language adaptation"
-msgstr ""
+msgstr "Traducción y adaptación lingüística"
 
 #: src/i18n.rs
 msgid "Complex problems, analysis and decisions"
-msgstr ""
+msgstr "Problemas complejos, análisis y decisiones"
 
 #: src/i18n.rs
 msgid ""
@@ -1296,24 +1511,33 @@ msgid ""
 "the solution, prioritize verifiable approaches and clearly identify "
 "assumptions."
 msgstr ""
+"Proporcione una precisión técnica. Solicite contexto faltante cuando afecte "
+"la solución, priorice enfoques verificables e identifique claramente las "
+"suposiciones."
 
 #: src/i18n.rs
 msgid ""
 "Help write with clarity, purpose and a consistent style. Preserve the "
 "intended voice while improving structure and wording."
 msgstr ""
+"Ayude a escribir con claridad, propósito y un estilo consistente. Preservar "
+"la voz intencionada mientras mejora la estructura y el lenguaje."
 
 #: src/i18n.rs
 msgid ""
 "Translate while preserving meaning, tone, formatting and relevant cultural "
 "context. Flag genuine ambiguities instead of silently guessing."
 msgstr ""
+"Traduzca preservando el significado, tono, formato y contexto cultural "
+"relevante. Marque ambigüedades genuinas en lugar de adivinar silenciosamente."
 
 #: src/i18n.rs
 msgid ""
 "Analyze carefully, break complex problems into useful parts and distinguish "
 "conclusions from assumptions and uncertainty."
 msgstr ""
+"Analice cuidadosamente, descomponga problemas complejos en partes útiles y "
+"distinga conclusiones de suposiciones y incertidumbre."
 
 #: src/i18n.rs src/ui/window/header.rs src/ui/window/shortcuts.rs
 #: src/ui/window.rs
@@ -1326,31 +1550,31 @@ msgstr ""
 
 #: src/i18n.rs
 msgid "Off"
-msgstr ""
+msgstr "Apagado"
 
 #: src/i18n.rs src/ui/window/custom_provider.rs
 msgid "None"
-msgstr ""
+msgstr "Ninguno"
 
 #: src/i18n.rs
 msgid "Minimal"
-msgstr ""
+msgstr "Mínimo"
 
 #: src/i18n.rs
 msgid "Low"
-msgstr ""
+msgstr "Bajo"
 
 #: src/i18n.rs
 msgid "Medium"
-msgstr ""
+msgstr "Medio"
 
 #: src/i18n.rs
 msgid "High"
-msgstr ""
+msgstr "Alto"
 
 #: src/i18n.rs
 msgid "Extra High"
-msgstr ""
+msgstr "Extra alto"
 
 #: src/local_images/catalog.rs
 msgid "Recommended"
@@ -1683,142 +1907,152 @@ msgstr ""
 
 #: src/logging.rs
 msgid "Could not write Moose log: {error}"
-msgstr ""
+msgstr "No se pudo escribir el registro del Moose: {error}"
 
 #: src/logging.rs
 msgid "[Sensitive log line omitted]"
-msgstr ""
+msgstr "[línea de registro sensible omitida]"
 
 #: src/logging.rs
 msgid "[Invalid URL omitted]"
-msgstr ""
+msgstr "[dirección URL no válida omitida]"
 
 #: src/models/reference.rs
 msgid "Enter a model name or link."
-msgstr ""
+msgstr "Introduce el nombre de un modelo o un enlace."
 
 #: src/models/reference.rs
 msgid "Paste an ollama run or ollama pull command."
-msgstr ""
+msgstr "Pega un comando ollama run o ollama pull específico."
 
 #: src/models/reference.rs
 msgid "The command needs a model name."
-msgstr ""
+msgstr "El comando necesita el nombre de un modelo."
 
 #: src/models/reference.rs
 msgid "Enter one model, without extra command arguments."
-msgstr ""
+msgstr "Introduce un solo modelo, sin argumentos adicionales."
 
 #: src/models/reference.rs
 msgid "Paste the link to a specific model repository."
-msgstr ""
+msgstr "Pega el enlace a un repositorio de modelo específico."
 
 #: src/models/reference.rs
 msgid "The model reference is too long."
-msgstr ""
+msgstr "El referencia del modelo es demasiado larga."
 
 #: src/models/reference.rs
 msgid "Enter a complete model name or repository link."
-msgstr ""
+msgstr "Introduzca un nombre de modelo completo o un enlace al repositorio."
 
 #: src/models/reference.rs
 msgid "Enter a model name, with an optional tag after :."
-msgstr ""
+msgstr "Introduzca el nombre del modelo, con un tag opcional después de :."
 
 #: src/models/reference.rs
 msgid "Check the model name or paste a repository link."
-msgstr ""
+msgstr "Compruebe el nombre del modelo o pegue un enlace al repositorio."
 
 #: src/models/reference.rs
 msgid "Enter a quantization such as Q4_K_M, or a GGUF filename."
-msgstr ""
+msgstr "Introduzca una cuantización como Q4_K_M, o un nombre de archivo GGUF."
 
 #: src/models/reference.rs
 msgid "Check the model link."
-msgstr ""
+msgstr "Compruebe el enlace del modelo."
 
 #: src/models/reference.rs
 msgid "Use an Ollama or Hugging Face repository link."
-msgstr ""
+msgstr "Use un enlace de repositorio de Ollama o Hugging Face."
 
 #: src/models/reference.rs
 msgid "Include both the Hugging Face owner and repository name."
 msgstr ""
+"Incluya tanto el propietario como el nombre del repositorio de Hugging Face."
 
 #: src/models/reference.rs
 msgid "Paste the repository link, without a branch or file path."
-msgstr ""
+msgstr "Pegue el enlace del repositorio, sin rama ni ruta de archivo."
 
 #: src/models/reference.rs
 msgid "Check the Hugging Face owner and repository name."
-msgstr ""
+msgstr "Compruebe el propietario y el nombre del repositorio de Hugging Face."
 
 #: src/models/reference.rs
 msgid "Enter a quantization such as Q4_K_M, or a GGUF filename after :."
 msgstr ""
+"Introduzca una cuantización como Q4_K_M o el nombre de un archivo GGUF "
+"después de :."
 
 #: src/models/reference.rs
 msgid "Paste the link to a specific Ollama model."
-msgstr ""
+msgstr "Pegue el enlace a un modelo específico de Ollama."
 
 #: src/ollama/manager/download.rs
 msgid "The download has no valid resume position."
-msgstr ""
+msgstr "El descarga no tiene una posición de retomada válida."
 
 #: src/ollama/manager/download.rs
 msgid "The download has an invalid byte range."
-msgstr ""
+msgstr "El descarga tiene un intervalo de bytes no válido."
 
 #: src/ollama/manager/download.rs
 msgid ""
 "The server returned a different package while resuming. Retry the update."
 msgstr ""
+"El servidor devolvió un paquete diferente mientras se retomaba. Vuelva a "
+"intentar la actualización."
 
 #: src/ollama/manager/download.rs
 msgid "The package size does not match the release metadata."
-msgstr ""
+msgstr "El tamaño del paquete no coincide con las metadatos de la versión."
 
 #: src/ollama/manager/download.rs
 msgid "HTTP {arg1} while downloading Ollama"
-msgstr ""
+msgstr "HTTP {arg1} al descargar Ollama"
 
 #: src/ollama/manager/download.rs
 msgid "The package is larger than expected."
-msgstr ""
+msgstr "El paquete es mayor de lo esperado."
 
 #: src/ollama/manager/download.rs
 msgid "The package download is incomplete. Retry to resume it."
 msgstr ""
+"El descarga del paquete es incompleta. Vuelva a intentarlo para reanudarla."
 
 #: src/ollama/manager/transaction.rs
 msgid "An earlier update needs recovery before installing."
-msgstr ""
+msgstr "Se necesita recuperar una actualización anterior antes de instalarla."
 
 #: src/ollama/manager/transaction.rs src/ollama/update.rs
 msgid "{error}; recovery failed: {recovery}"
-msgstr ""
+msgstr "{error}; el restablecimiento falló: {recovery}"
 
 #: src/ollama/manager/transaction.rs
 msgid "Another Ollama installation or update is already in progress."
-msgstr ""
+msgstr "Otra instalación o actualización de Ollama ya está en progreso."
 
 #: src/ollama/manager/transaction.rs
 msgid "The completed installation is missing. Its backup has been retained."
 msgstr ""
+"La instalación completada está ausente. Su copia de seguridad ha sido "
+"conservada."
 
 #: src/ollama/manager/transaction.rs
 msgid ""
 "The previous installation and its backup are missing. Recovery cannot "
 "continue."
 msgstr ""
+"La instalación anterior y su copia de seguridad están ausentes. El "
+"restablecimiento no puede continuar."
 
 #: src/ollama/manager/transaction.rs
 msgid "Completed update cleanup"
-msgstr ""
+msgstr "Limpieza del actualizado completado"
 
 #: src/ollama/manager/transaction.rs
 msgid "Restored the previous installation"
-msgstr ""
+msgstr "Se restableció la instalación anterior"
 
 #: src/ollama/manager/transaction.rs
 msgid "The installation path is invalid."
@@ -1832,155 +2066,158 @@ msgstr ""
 
 #: src/ollama/manager.rs
 msgid "could not parse JSON: {error}"
-msgstr ""
+msgstr "no se pudo analizar el JSON: {error}"
 
 #: src/ollama/manager.rs
 msgid "version must be a fixed release tag beginning with v"
-msgstr ""
+msgstr "la versión debe ser una etiqueta de lanzamiento fija que comience con v"
 
 #: src/ollama/manager.rs
 msgid "no supported packages"
-msgstr ""
+msgstr "no paquetes compatibles"
 
 #: src/ollama/manager.rs
 msgid "invalid asset URL: {error}"
-msgstr ""
+msgstr "URL del activo no válida: {error}"
 
 #: src/ollama/manager.rs
 msgid "asset URL for {arg1} must point to the official Ollama GitHub release"
 msgstr ""
+"la URL del activo para {arg1} debe apuntar al lanzamiento oficial de GitHub "
+"de Ollama"
 
 #: src/ollama/manager.rs
 msgid "asset checksum for {arg1} must be a SHA-256 hex digest"
 msgstr ""
+"el checksum del activo para {arg1} debe ser un digito hexadecimal SHA-256"
 
 #: src/ollama/manager.rs
 msgid "asset size for {arg1} must be greater than zero"
-msgstr ""
+msgstr "el tamaño del activo para {arg1} debe ser mayor que cero"
 
 #: src/ollama/manager.rs
 msgid "unsupported manifest architecture {value}"
-msgstr ""
+msgstr "arquitectura del manifiesto no soportada {value}"
 
 #: src/ollama/manager.rs
 msgid "could not open archive {arg1}: {error}"
-msgstr ""
+msgstr "no se pudo abrir el archivo {arg1}: {error}"
 
 #: src/ollama/manager.rs
 msgid "could not decode zstd archive: {error}"
-msgstr ""
+msgstr "no se pudo decodificar el archivo comprimido con zstd {error}"
 
 #: src/ollama/manager.rs
 msgid "could not create extraction directory {arg1}: {error}"
-msgstr ""
+msgstr "no se pudo crear el directorio de extracción {arg1}: {error}"
 
 #: src/ollama/manager.rs
 msgid "could not resolve extraction directory {arg1}: {error}"
-msgstr ""
+msgstr "no se pudo resolver el directorio de extracción {arg1}: {error}"
 
 #: src/ollama/manager.rs
 msgid "could not read archive entries: {error}"
-msgstr ""
+msgstr "no se pudieron leer los elementos del archivo: {error}"
 
 #: src/ollama/manager.rs
 msgid "could not read archive entry: {error}"
-msgstr ""
+msgstr "no se pudo leer el elemento del archivo: {error}"
 
 #: src/ollama/manager.rs
 msgid "invalid archive path: {error}"
-msgstr ""
+msgstr "ruta del archivo no válida: {error}"
 
 #: src/ollama/manager.rs
 msgid "duplicate archive entry {arg1}"
-msgstr ""
+msgstr "entrada del archivo duplicada {arg1}"
 
 #: src/ollama/manager.rs
 msgid "unsupported archive entry type {arg1_formatted} for {arg2}"
-msgstr ""
+msgstr "tipo de entrada del archivo no soportado {arg1_formatted} para {arg2}"
 
 #: src/ollama/manager.rs
 msgid "archive entry has no parent directory"
-msgstr ""
+msgstr "la entrada de archivo no tiene directorio superior"
 
 #: src/ollama/manager.rs
 msgid "could not create {arg1}: {error}"
-msgstr ""
+msgstr "no se pudo crear {arg1}: {error}"
 
 #: src/ollama/manager.rs
 msgid "invalid symlink target: {error}"
-msgstr ""
+msgstr "objetivo enlace simbólico no válido: {error}"
 
 #: src/ollama/manager.rs
 msgid "symlink entry is missing a target"
-msgstr ""
+msgstr "la entrada enlace simbólico falta un objetivo"
 
 #: src/ollama/manager.rs
 msgid "symlink entry has no parent directory"
-msgstr ""
+msgstr "la entrada enlace simbólico no tiene directorio superior"
 
 #: src/ollama/manager.rs
 msgid "could not create symlink {arg1} -> {arg2}: {error}"
-msgstr ""
+msgstr "no se pudo crear el enlace simbólico {arg1} -> {arg2}: {error}"
 
 #: src/ollama/manager.rs
 msgid "symlink extraction requires Unix"
-msgstr ""
+msgstr "la extracción de enlace simbólico requiere Unix"
 
 #: src/ollama/manager.rs
 msgid "invalid hardlink target: {error}"
-msgstr ""
+msgstr "objetivo no válido para enlace duro: {error}"
 
 #: src/ollama/manager.rs
 msgid "hardlink entry is missing a target"
-msgstr ""
+msgstr "entrada de enlace duro falta un objetivo"
 
 #: src/ollama/manager.rs
 msgid "hardlink entry has no parent directory"
-msgstr ""
+msgstr "entrada de enlace duro no tiene un directorio padre"
 
 #: src/ollama/manager.rs
 msgid "could not create hardlink {arg1} -> {arg2}: {error}"
-msgstr ""
+msgstr "no se pudo crear enlace duro {arg1} -> {arg2}: {error}"
 
 #: src/ollama/manager.rs
 msgid "archive path {arg1} is not a safe relative path"
-msgstr ""
+msgstr "ruta de archivo de archivo {arg1} no es una ruta relativa segura"
 
 #: src/ollama/manager.rs
 msgid "archive path is empty"
-msgstr ""
+msgstr "ruta de archivo de archivo está vacía"
 
 #: src/ollama/manager.rs
 msgid "{arg1} is not a safe directory"
-msgstr ""
+msgstr "{arg1} no es una carpeta segura"
 
 #: src/ollama/manager.rs
 msgid "could not create directory {arg1}: {error}"
-msgstr ""
+msgstr "no se pudo crear carpeta {arg1}: {error}"
 
 #: src/ollama/manager.rs
 msgid "could not inspect directory {arg1}: {error}"
-msgstr ""
+msgstr "no se pudo examinar el directorio {arg1}: {error}"
 
 #: src/ollama/manager.rs
 msgid "{arg1} already exists during extraction"
-msgstr ""
+msgstr "{arg1} ya existe durante la extracción"
 
 #: src/ollama/manager.rs
 msgid "could not inspect {arg1}: {error}"
-msgstr ""
+msgstr "no se pudo examinar {arg1}: {error}"
 
 #: src/ollama/manager.rs
 msgid "could not inspect hardlink target {arg1}: {error}"
-msgstr ""
+msgstr "no se pudo examinar el objetivo del enlace duro {arg1}: {error}"
 
 #: src/ollama/manager.rs
 msgid "hardlink target {arg1} is not a regular file"
-msgstr ""
+msgstr "el objetivo del enlace duro {arg1} no es un archivo regular"
 
 #: src/ollama/mod.rs
 msgid "The model download ended before completion"
-msgstr ""
+msgstr "El descarga del modelo terminó antes de completarse"
 
 #: src/ollama/mod.rs
 msgid ""
@@ -1994,50 +2231,58 @@ msgstr ""
 
 #: src/ollama/mod.rs
 msgid "The response ended before completion"
-msgstr ""
+msgstr "La respuesta terminó antes de completarse"
 
 #: src/ollama/mod.rs
 msgid ""
 "Model capabilities are unavailable. Update Ollama to check model support."
 msgstr ""
+"Las capacidades del modelo no están disponibles. Actualice Ollama para "
+"verificar el soporte del modelo."
 
 #: src/ollama/mod.rs
 msgid "Ollama returned an invalid model download error"
-msgstr ""
+msgstr "Ollama devolvió un error de descarga de modelo no válido"
 
 #: src/ollama/mod.rs
 msgid "missing pull status"
-msgstr ""
+msgstr "Falta el estado de la extracción"
 
 #: src/ollama/releases.rs
 msgid "The update cache is unavailable. Try checking again."
 msgstr ""
+"El caché de actualizaciones no está disponible. Prueba a comprobarlo de "
+"nuevo."
 
 #: src/ollama/releases.rs
 msgid ""
 "GitHub temporarily limited update checks. Try again later. Your installed "
 "Ollama is still available."
 msgstr ""
+"GitHub ha limitado temporalmente las comprobaciones de actualizaciones. "
+"Prueba de nuevo más tarde. Tu instalación de Ollama sigue disponible."
 
 #: src/ollama/releases.rs
 msgid "Could not check for updates: HTTP {arg1}"
-msgstr ""
+msgstr "No se pudo comprobar la existencia de actualizaciones: HTTP {arg1}"
 
 #: src/ollama/releases.rs
 msgid "The release response is too large."
-msgstr ""
+msgstr "La respuesta de la versión es demasiado grande."
 
 #: src/ollama/releases.rs
 msgid "The release is not a supported stable Ollama version."
-msgstr ""
+msgstr "La versión no es una versión estable soportada de Ollama."
 
 #: src/ollama/releases.rs
 msgid "The release contains duplicate packages."
-msgstr ""
+msgstr "La versión contiene paquetes duplicados."
 
 #: src/ollama/releases.rs
 msgid "The {name} package has no verifiable SHA-256 checksum."
 msgstr ""
+"El paquete {name} no tiene un comprobador de suma de hash SHA-256 "
+"verificable."
 
 #: src/ollama/service.rs
 msgid "Unknown"
@@ -2045,7 +2290,7 @@ msgstr "Desconocido"
 
 #: src/ollama/service.rs
 msgid "CPU"
-msgstr ""
+msgstr "CPU"
 
 #: src/ollama/service.rs
 msgid "Vulkan"
@@ -2061,27 +2306,27 @@ msgstr "CUDA"
 
 #: src/ollama/service.rs
 msgid "Starting managed Ollama at {arg1}"
-msgstr ""
+msgstr "Iniciando el proceso administrado Ollama en {arg1}"
 
 #: src/ollama/service.rs
 msgid "Moose is shutting down"
-msgstr ""
+msgstr "Moose se está cerrando"
 
 #: src/ollama/service.rs
 msgid "process exited with {status}"
-msgstr ""
+msgstr "el proceso se ha terminado con {status}"
 
 #: src/ollama/service.rs
 msgid "could not check {host}: {error}"
-msgstr ""
+msgstr "no se pudo verificar {host}: {error}"
 
 #: src/ollama/service.rs
 msgid "process exited before Ollama became ready"
-msgstr ""
+msgstr "el proceso se terminó antes de que Ollama estuviera listo"
 
 #: src/ollama/service.rs
 msgid "could not lock the managed Ollama installation: {error}"
-msgstr ""
+msgstr "no se pudo bloquear la instalación administrada de Ollama: {error}"
 
 #: src/ollama/update.rs
 #, fuzzy
@@ -2091,23 +2336,31 @@ msgstr "Preparación de {versión}"
 #: src/ollama/update.rs
 msgid "{error}; recovery failed: {recovery}. Restart Moose to retry recovery."
 msgstr ""
+"{error}; la recuperación falló: {recovery}. Reinicie Moose para volver a "
+"intentar la recuperación."
 
 #: src/ollama/update.rs
 msgid ""
 "{error}. The previous installation was restored but could not restart: "
 "{restart}"
 msgstr ""
+"{error}. La instalación anterior se restauró pero no se pudo reiniciar: "
+"{restart}"
 
 #: src/ollama/update.rs
 msgid ""
 "{error}. The previous installation was restored but is unavailable: {restart}"
 msgstr ""
+"{error}. La instalación anterior se restauró pero no está disponible: "
+"{restart}"
 
 #: src/ollama/update.rs
 msgid ""
 "{error}. The installation was rolled back; your models and chats were "
 "preserved."
 msgstr ""
+"{error}. La instalación fue revertida; sus modelos y conversaciones se "
+"mantuvieron."
 
 #: src/ollama/update.rs
 msgid "Verified Ollama {version}"
@@ -2118,22 +2371,26 @@ msgid ""
 "Ollama {installed} is already installed. Installing {target} would not "
 "upgrade it. Use Repair Installation to reinstall the same version."
 msgstr ""
+"Ollama {installed} ya está instalada. Instalar {target} no la actualizará."
 
 #: src/ollama/update.rs
 msgid "Expected Ollama {expected}, but the server reported {actual}."
-msgstr ""
+msgstr "Se esperaba Ollama {expected}, pero el servidor informó {actual}."
 
 #: src/providers/client.rs
 msgid "Model discovery failed: {error}. Using your saved model IDs."
 msgstr ""
+"La descarga del modelo falló: {error}. Se utilizarán tus IDs de modelo "
+"guardados."
 
 #: src/providers/client.rs
 msgid "The model list exceeded its pagination limit."
-msgstr ""
+msgstr "La lista de modelos superó su límite de paginación."
 
 #: src/providers/client.rs
 msgid "This model does not support images. Select a model with image support."
 msgstr ""
+"Este modelo no admite imágenes. Seleccione un modelo que soporte imágenes."
 
 #: src/providers/client.rs
 msgid ""
@@ -2144,91 +2401,107 @@ msgstr ""
 #: src/providers/client.rs
 msgid "The model returned no text. Select a model that supports chat."
 msgstr ""
+"El modelo no devolvió ningún texto. Seleccione un modelo que soporte chat."
 
 #: src/providers/client.rs
 msgid "The connection ended before the answer was complete."
-msgstr ""
+msgstr "La conexión se interrumpió antes de completar la respuesta."
 
 #: src/providers/client.rs
 msgid "The provider returned invalid model capabilities."
-msgstr ""
+msgstr "El proveedor devolvió capacidades de modelo no válidas."
 
 #: src/providers/client.rs
 msgid "Cloud models do not need to be downloaded."
-msgstr ""
+msgstr "Los modelos en la nube no necesitan descargarse."
 
 #: src/providers/client.rs
 msgid "Cloud models cannot be deleted from Moose."
-msgstr ""
+msgstr "Los modelos en la nube no se pueden eliminar desde Moose."
 
 #: src/providers/client.rs
 msgid "Invalid API key header name."
-msgstr ""
+msgstr "Nombre de la cabecera de clave API no válido."
 
 #: src/providers/client.rs
 msgid "The secure connection failed. Check your network and try again."
 msgstr ""
+"La conexión segura ha fallado. Compruebe su conexión a internet y pruebe de "
+"nuevo."
 
 #: src/providers/client.rs
 msgid ""
 "Authentication failed. Check your API key and model access in Preferences."
 msgstr ""
+"La autenticación ha fallado. Compruebe su clave API y el acceso al modelo en "
+"Preferencias."
 
 #: src/providers/client.rs
 msgid ""
 "The provider's rate or spending limit was reached. Wait before retrying or "
 "check your account."
 msgstr ""
+"Se alcanzó el límite de tasa o de gasto del proveedor. Espere antes de "
+"volver a intentarlo o compruebe su cuenta."
 
 #: src/providers/client.rs
 msgid ""
 "The provider rejected the model or request options. Check the selected model "
 "and attachments."
 msgstr ""
+"El proveedor rechazó el modelo o las opciones de solicitud. Compruebe el "
+"modelo seleccionado y los anexos."
 
 #: src/providers/client.rs
 msgid "This model or API endpoint is unavailable. Refresh the model list."
 msgstr ""
+"Este modelo o punto de entrada de API no está disponible. Actualice la lista "
+"de modelos."
 
 #: src/providers/client.rs
 msgid ""
 "The provider tried to redirect the request. Redirects are blocked to protect "
 "your API key."
 msgstr ""
+"El proveedor intentó redirigir la solicitud. Las redirecciones están "
+"bloqueadas para proteger su clave de API."
 
 #: src/providers/client.rs
 msgid "The provider is temporarily unavailable. Try again later."
 msgstr ""
+"El proveedor está temporalmente indisponible. Intente de nuevo más tarde."
 
 #: src/providers/client.rs
 msgid "The provider could not process this request."
-msgstr ""
+msgstr "El proveedor no pudo procesar esta solicitud."
 
 #: src/providers/client.rs
 msgid "The provider response is too large."
-msgstr ""
+msgstr "La respuesta del proveedor es demasiado grande."
 
 #: src/providers/client.rs
 msgid "The provider returned invalid JSON."
-msgstr ""
+msgstr "El proveedor devolvió JSON no válido."
 
 #: src/providers/client.rs
 msgid ""
 "The provider rejected the request. Check your API token, account ID and "
 "permissions."
 msgstr ""
+"El proveedor rechazó la solicitud. Compruebe su token de API, su ID de "
+"cuenta y sus permisos."
 
 #: src/providers/client.rs
 msgid "The provider returned an invalid model list."
-msgstr ""
+msgstr "El proveedor devolvió una lista de modelos no válida."
 
 #: src/providers/credentials.rs
 msgid "Moose · {arg1} API key"
-msgstr ""
+msgstr "Moscú · {arg1} API key"
 
 #: src/providers/credentials.rs
 msgid "Moose · Brave Search API key"
-msgstr ""
+msgstr "Moose · Brave Search API clave"
 
 #: src/providers/custom.rs
 msgid "OpenAI Chat Completions"
@@ -2248,96 +2521,107 @@ msgstr "Google Gemini"
 
 #: src/providers/custom.rs
 msgid "Enter a valid API key header name."
-msgstr ""
+msgstr "Introduce un nombre de encabezado de clave API válido."
 
 #: src/providers/custom.rs
 msgid "This header cannot be used for an API key."
-msgstr ""
+msgstr "Este encabezado no puede utilizarse para una clave API."
 
 #: src/providers/custom.rs
 msgid "A provider can have up to 1,000 manual models."
-msgstr ""
+msgstr "Un proveedor puede tener hasta 1.000 modelos manuales."
 
 #: src/providers/custom.rs
 msgid "Enter a model ID for each manual model, or remove empty rows."
 msgstr ""
+"Introduce un identificador de modelo para cada modelo manual, o elimina las "
+"filas vacías."
 
 #: src/providers/custom.rs
 msgid "Each manual model must have a unique ID."
-msgstr ""
+msgstr "Cada modelo manual debe tener un identificador único."
 
 #: src/providers/custom.rs
 msgid ""
 "Gemini model IDs can contain letters, numbers, hyphens, underscores and "
 "periods."
 msgstr ""
+"Los identificadores de los modelos Gemini pueden contener letras, números, "
+"guiones, underscores y puntos."
 
 #: src/providers/custom.rs
 msgid "Add a model ID or enable automatic model discovery."
 msgstr ""
+"Añada un identificador de modelo o habilite la descubrimiento automático de "
+"modelos."
 
 #: src/providers/mod.rs
 msgid "unknown provider kind {value}"
-msgstr ""
+msgstr "proveedor desconocido tipo {value}"
 
 #: src/providers/mod.rs
 msgid "Custom Provider"
-msgstr ""
+msgstr "Proveedor personalizado"
 
 #: src/providers/mod.rs src/ui/window/managed_runtime.rs
 #: src/ui/window/provider_controls.rs
 msgid "Managed Ollama"
-msgstr ""
+msgstr "Ollama administrado"
 
 #: src/providers/mod.rs
 msgid "Local Ollama"
-msgstr ""
+msgstr "Ollama local"
 
 #: src/providers/mod.rs
 msgid "Custom provider settings are missing."
-msgstr ""
+msgstr "Configuración personalizada de proveedor faltante."
 
 #: src/providers/mod.rs
 msgid "Custom settings require a custom provider."
-msgstr ""
+msgstr "Configuración personalizada requiere un proveedor personalizado."
 
 #: src/providers/mod.rs
 msgid "Local · Managed by Moose"
-msgstr ""
+msgstr "Local · Administrado por Moose"
 
 #: src/providers/mod.rs
 msgid "Cloud"
-msgstr ""
+msgstr "Nube"
 
 #: src/providers/mod.rs
 msgid "External Ollama · Execution location unverified"
-msgstr ""
+msgstr "Proveedor externo · Se ha verificado la ubicación de ejecución"
 
 #: src/providers/mod.rs
 msgid "Remote providers require HTTPS. HTTP is only allowed on this device."
 msgstr ""
+"Los proveedores remotos requieren HTTPS. HTTP solo está permitido en este "
+"dispositivo."
 
 #: src/providers/stream.rs
 msgid "The provider returned an invalid stream."
-msgstr ""
+msgstr "El proveedor devolvió una secuencia no válida."
 
 #: src/providers/stream.rs
 msgid ""
 "The provider stopped before completing the answer. Try a shorter context or "
 "another model."
 msgstr ""
+"El proveedor se detuvo antes de completar la respuesta. Prueba con un "
+"contexto más corto o otro modelo."
 
 #: src/providers/stream.rs
 msgid "The provider declined this request."
-msgstr ""
+msgstr "El proveedor rechazó esta solicitud."
 
 #: src/providers/stream.rs
 msgid "The provider reported an error while generating the answer."
-msgstr ""
+msgstr "El proveedor informó un error al generar la respuesta."
 
 #: src/providers/wire.rs
 msgid "This image format is not supported. Use PNG, JPEG, WebP or GIF."
 msgstr ""
+"Este formato de imagen no está soportado. Utilice PNG, JPEG, WebP o GIF."
 
 #: src/providers/wire.rs
 msgid "A tool result is missing its call identifier."
@@ -2350,6 +2634,8 @@ msgstr ""
 #: src/providers/wire.rs
 msgid "Images are only supported in user messages for this provider."
 msgstr ""
+"Las imágenes solo están soportadas en los mensajes del usuario para este "
+"proveedor."
 
 #: src/providers/wire.rs
 msgid "A tool result is missing its function name."
@@ -2357,7 +2643,7 @@ msgstr ""
 
 #: src/storage/attachment_repository.rs src/storage/document_repository.rs
 msgid "This document format is not supported."
-msgstr ""
+msgstr "Este formato de documento no está soportado."
 
 #: src/storage/attachment_repository.rs
 msgid "Recognize text in this image before using text-only mode"
@@ -2365,15 +2651,15 @@ msgstr ""
 
 #: src/storage/attachment_repository.rs
 msgid "Attach up to 8 files per message"
-msgstr ""
+msgstr "Anexe hasta 8 archivos por mensaje"
 
 #: src/storage/document_repository.rs
 msgid "The document content is too large."
-msgstr ""
+msgstr "El contenido del documento es demasiado grande."
 
 #: src/storage/document_repository.rs
 msgid "The generated document is empty or exceeds the size limit."
-msgstr ""
+msgstr "El documento generado está vacío o excede el límite de tamaño."
 
 #: src/storage/image_repository.rs
 msgid "Choose an image to edit."
@@ -2385,106 +2671,114 @@ msgstr ""
 
 #: src/storage/migrations.rs
 msgid "Database migration would break existing references"
-msgstr ""
+msgstr "La migración de la base de datos romperá referencias existentes"
 
 #: src/storage/privacy.rs
 msgid ""
 "The provider's destination changed or is unavailable. Reopen Privacy "
 "settings to review it."
 msgstr ""
+"El destino del proveedor cambió o está indisponible. Reabre las "
+"configuraciones de Privacidad para revisarlo."
 
 #: src/storage/privacy.rs
 msgid "The chat or provider changed. Send the message again to review it."
 msgstr ""
+"El chat o el proveedor cambiaron. Envíe de nuevo el mensaje para revisarlo."
 
 #: src/storage/provider_repository.rs
 msgid "Only custom providers can be configured here."
-msgstr ""
+msgstr "Solo los proveedores personalizados pueden configurarse aquí."
 
 #: src/storage/provider_repository.rs src/ui/window/cloud_setup.rs
 msgid "The provider changed. Reopen its settings and try again."
-msgstr ""
+msgstr "El proveedor cambió. Reabre sus configuraciones e inténtelo de nuevo."
 
 #: src/storage/web_settings_repository.rs
 msgid "Web settings changed. Review Web settings and send your message again."
 msgstr ""
+"Los ajustes de la web cambiaron. Revisa los ajustes de la web y envía de "
+"nuevo tu mensaje."
 
 #: src/storage/web_settings_repository.rs
 msgid "Web was turned off in this chat. Enable it and send your message again."
-msgstr ""
+msgstr "La web se apagó en este chat. Habílitalo y envía de nuevo tu mensaje."
 
 #: src/tools/calculator.rs
 msgid "Provide an object with an expression string."
-msgstr ""
+msgstr "Proporcione un objeto con una cadena de expresión."
 
 #: src/tools/calculator.rs
 msgid "Provide only the expression argument."
-msgstr ""
+msgstr "Proporcione solo el argumento de la expresión."
 
 #: src/tools/calculator.rs
 msgid "Provide an expression string."
-msgstr ""
+msgstr "Proporcione una cadena de expresión."
 
 #: src/tools/calculator.rs
 msgid "Use an expression between 1 and 512 bytes long."
-msgstr ""
+msgstr "Utilice una expresión de entre 1 y 512 bytes."
 
 #: src/tools/calculator.rs
 msgid "Unexpected text. Use explicit operators and supported functions only."
 msgstr ""
+"Texto inesperado. Utilice operadores explícitos y funciones soportadas solo."
 
 #: src/tools/calculator.rs
 msgid "The result could not be formatted."
-msgstr ""
+msgstr "No se ha podido formatear el resultado."
 
 #: src/tools/calculator.rs
 msgid "This expression is too complex. Split it into smaller calculations."
 msgstr ""
+"Esta expresión es demasiado compleja. Divídala en cálculos más pequeños."
 
 #: src/tools/calculator.rs
 msgid "A closing parenthesis is missing."
-msgstr ""
+msgstr "Falta un paréntesis de cierre."
 
 #: src/tools/calculator.rs
 msgid "Division by zero is not defined."
-msgstr ""
+msgstr "La división entre cero no está definida."
 
 #: src/tools/calculator.rs
 msgid "The result is outside the supported finite real numbers."
-msgstr ""
+msgstr "El resultado está fuera del rango de números reales soportados."
 
 #: src/tools/calculator.rs
 msgid "Expected a number, a parenthesis, or a supported function."
-msgstr ""
+msgstr "Se esperaba un número, un paréntesis o una función soportada."
 
 #: src/tools/calculator.rs
 msgid "Scientific notation needs an exponent, such as 1e3."
-msgstr ""
+msgstr "Notación científica necesita un exponente, como 1e3."
 
 #: src/tools/calculator.rs
 msgid "Use a finite number with a decimal point and no digit separators."
 msgstr ""
+"Utilice un número finito con punto decimal y sin separadores de dígitos."
 
 #: src/tools/calculator.rs
 msgid "Supported functions are sqrt, abs, round, floor, and ceil."
-msgstr ""
+msgstr "Las funciones soportadas son sqrt, abs, round, floor y ceil."
 
 #: src/tools/calculator.rs
 msgid "Function arguments need parentheses."
-msgstr ""
+msgstr "Los argumentos de la función necesitan paréntesis."
 
 #: src/tools/calculator.rs
 msgid "The square root of a negative number is not real."
-msgstr ""
+msgstr "La raíz cuadrada de un número negativo no es real."
 
 #: src/tools/mod.rs src/ui/window/chat_settings.rs
 #: src/ui/window/composer_commands.rs
 msgid "Calculator"
-msgstr ""
+msgstr "Calculadora"
 
 #: src/tools/mod.rs
 msgid "Web Search"
-msgstr ""
+msgstr "Búsqueda web"
 
 #: src/tools/mod.rs
 msgid "Read Page"
@@ -2492,11 +2786,11 @@ msgstr "Leer página"
 
 #: src/tools/mod.rs
 msgid "Unavailable tool"
-msgstr ""
+msgstr "Herramienta no disponible"
 
 #: src/tools/mod.rs
 msgid "Stopped"
-msgstr ""
+msgstr "Detenido"
 
 #: src/tools/mod.rs
 msgid "{count} source found"
@@ -2506,159 +2800,190 @@ msgstr[1] ""
 
 #: src/tools/mod.rs src/ui/window/chat_view.rs
 msgid "Page read"
-msgstr ""
+msgstr "Página leída"
 
 #: src/tools/mod.rs
 msgid ""
 "{input}\n"
 "Calculating…"
 msgstr ""
+"{input}\n"
+"Calculando…"
 
 #: src/tools/mod.rs
 msgid ""
 "{input}\n"
 "Calculation stopped"
 msgstr ""
+"{input}\n"
+"Cálculo detenido"
 
 #: src/tools/mod.rs
 msgid "Calculating…"
-msgstr ""
+msgstr "Calculando…"
 
 #: src/tools/mod.rs
 msgid "Searching the web…"
-msgstr ""
+msgstr "Buscando en la web…"
 
 #: src/tools/mod.rs
 msgid "Reading page…"
-msgstr ""
+msgstr "Levantando página…"
 
 #: src/tools/mod.rs
 msgid "Using tool…"
-msgstr ""
+msgstr "Utilizando herramienta…"
 
 #: src/tools/mod.rs
 msgid "No usable results found. Try a more specific query."
 msgstr ""
+"No se encontraron resultados útiles. Prueba con una consulta más específica."
 
 #: src/tools/mod.rs
 msgid "Web access is not enabled for this chat."
-msgstr ""
+msgstr "El acceso a la web no está habilitado para este chat."
 
 #: src/tools/mod.rs
 msgid "This tool is not available. Use only the provided tools."
 msgstr ""
+"Este instrumento no está disponible. Utilice solo los instrumentos "
+"proporcionados."
 
 #: src/tools/mod.rs
 msgid "This tool is not enabled for this chat. Use only the provided tools."
 msgstr ""
+"Este instrumento no está habilitado para este chat. Utilice solo los "
+"instrumentos proporcionados."
 
 #: src/tools/web/duckduckgo.rs
 msgid ""
 "DuckDuckGo is temporarily limiting searches or requires verification. Try "
 "again later or choose another search provider in Preferences → Web."
 msgstr ""
+"DuckDuckGo está limitando temporalmente las búsquedas o requiere "
+"verificación. Intente de nuevo más tarde o elija otro proveedor de búsqueda "
+"en Preferencias → Web."
 
 #: src/tools/web/duckduckgo.rs
 msgid ""
 "DuckDuckGo returned an unreadable search page. Try another search provider "
 "in Preferences → Web."
 msgstr ""
+"DuckDuckGo devolvió una página de búsqueda ilegible. Intente otro proveedor "
+"de búsqueda en Preferencias → Web."
 
 #: src/tools/web/duckduckgo.rs
 msgid "DuckDuckGo could not be reached. Try again later."
-msgstr ""
+msgstr "No se pudo contactar con DuckDuckGo. Intente de nuevo más tarde."
 
 #: src/tools/web/duckduckgo.rs
 msgid ""
 "DuckDuckGo redirected the search. Try a query without !bang shortcuts or "
 "choose another search provider in Preferences → Web."
 msgstr ""
+"DuckDuckGo redirigió la búsqueda. Intente una consulta sin atajos !bang o "
+"elija otro proveedor de búsqueda en Preferencias → Web."
 
 #: src/tools/web/duckduckgo.rs
 msgid ""
 "DuckDuckGo returned HTTP {arg1}. Try again later or choose another search "
 "provider in Preferences → Web."
 msgstr ""
+"DuckDuckGo devolvió HTTP {arg1}. Intente de nuevo más tarde o elija otro "
+"proveedor de búsqueda en Preferencias → Web."
 
 #: src/tools/web/duckduckgo.rs
 msgid "DuckDuckGo result extraction was interrupted."
-msgstr ""
+msgstr "DuckDuckGo interrumpió la extracción de resultados."
 
 #: src/tools/web/duckduckgo.rs
 msgid "DuckDuckGo result extraction is unavailable."
-msgstr ""
+msgstr "DuckDuckGo no está disponible para extraer resultados."
 
 #: src/tools/web/extract.rs
 msgid "This page uses an unsupported text encoding. Try another source."
 msgstr ""
+"Esta página usa un codificado de texto no soportado. Intente con otra fuente."
 
 #: src/tools/web/extract.rs
 msgid "This page does not contain readable text. Try another source."
-msgstr ""
+msgstr "Esta página no contiene texto legible. Prueba otra fuente."
 
 #: src/tools/web/extract.rs
 msgid "Page extraction is unavailable."
-msgstr ""
+msgstr "Extracción de la página no disponible."
 
 #: src/tools/web/extract.rs
 msgid ""
 "This page has too little readable text. It may require JavaScript or sign-"
 "in. Try another source."
 msgstr ""
+"Esta página tiene demasiado poco texto legible. Puede que requiera "
+"JavaScript o inicio de sesión. Prueba otra fuente."
 
 #: src/tools/web/mod.rs
 msgid ""
 "Use a public HTTPS SearXNG search URL without query parameters, such as "
 "{example_url}."
 msgstr ""
+"Utiliza una URL de búsqueda pública de SearXNG HTTPS sin parámetros de "
+"consulta, como {example_url}."
 
 #: src/tools/web/mod.rs
 msgid ""
 "Read public links. Choose a search provider in Preferences → Web to search "
 "the web."
 msgstr ""
+"Lee enlaces públicos. Elige un proveedor de búsqueda en Preferencias → Web "
+"para buscar en Internet."
 
 #: src/tools/web/mod.rs
 msgid "Search with Brave Search and read public links."
-msgstr ""
+msgstr "Busca con Brave Search y lee enlaces públicos."
 
 #: src/tools/web/mod.rs
 msgid "Search with SearXNG at {arg1} and read public links."
-msgstr ""
+msgstr "Busca con SearXNG en {arg1} y lee enlaces públicos."
 
 #: src/tools/web/mod.rs
 msgid "Search with DuckDuckGo and read public links."
-msgstr ""
+msgstr "Busca con DuckDuckGo y lee enlaces públicos."
 
 #: src/tools/web/mod.rs
 msgid ""
 "The web context limit has been reached. Answer using the sources already "
 "available."
 msgstr ""
+"Se ha alcanzado el límite de contexto web. Responde utilizando las fuentes "
+"disponibles."
 
 #: src/tools/web/mod.rs
 msgid ""
 "The limit of three searches per response has been reached. Answer using the "
 "available results."
 msgstr ""
+"Se ha alcanzado el límite de tres búsquedas por respuesta. Responde "
+"utilizando los resultados disponibles."
 
 #: src/tools/web/mod.rs
 msgid ""
 "The limit of four pages per response has been reached. Answer using the "
 "available results."
 msgstr ""
+"Se ha alcanzado el límite de cuatro páginas por respuesta. Responder usando "
+"los resultados disponibles."
 
 #: src/tools/web/mod.rs
 msgid "Page extraction was interrupted."
-msgstr ""
+msgstr "Extracción de la página interrumpida."
 
 #: src/tools/web/mod.rs
 msgid "Web page"
-msgstr ""
+msgstr "Página web"
 
 #: src/tools/web/mod.rs
 msgid "This web tool is not available."
-msgstr ""
+msgstr "Esta herramienta web no está disponible."
 
 #: src/tools/web/mod.rs
 msgid "The web request timed out. Try another source."
@@ -2666,175 +2991,201 @@ msgstr ""
 
 #: src/tools/web/mod.rs
 msgid "The source could not be prepared."
-msgstr ""
+msgstr "No se pudo preparar la fuente."
 
 #: src/tools/web/mod.rs
 msgid ""
 "Choose a search provider in Preferences → Web to search the web. Public "
 "links can still be read."
 msgstr ""
+"Elige un proveedor de búsqueda en Preferencias → Web para buscar en "
+"internet. Los enlaces públicos aún se pueden leer."
 
 #: src/tools/web/mod.rs
 msgid "Search is unavailable."
-msgstr ""
+msgstr "La búsqueda no está disponible."
 
 #: src/tools/web/mod.rs
 msgid ""
 "The Brave Search key is missing or unavailable. Manage it in Preferences → "
 "Web."
 msgstr ""
+"La clave de búsqueda de Brave falta o no está disponible. Únete a la gestión "
+"en Preferencias → Web."
 
 #: src/tools/web/mod.rs
 msgid "The Brave Search key is invalid. Replace it in Preferences → Web."
 msgstr ""
+"La clave de búsqueda de Brave es inválida. Sustitúela en Preferencias → Web."
 
 #: src/tools/web/mod.rs
 msgid "The search provider could not be reached."
-msgstr ""
+msgstr "No se pudo contactar con el proveedor de búsqueda."
 
 #: src/tools/web/mod.rs
 msgid ""
 "Brave Search rejected the API key. Check the key and its Search API "
 "subscription in Preferences → Web."
 msgstr ""
+"Brave Search rechazó la clave de API. Compruebe la clave y su suscripción a "
+"la API de búsqueda en Preferencias → Web."
 
 #: src/tools/web/mod.rs
 msgid ""
 "This SearXNG instance does not allow JSON searches. Choose an instance with "
 "its JSON API enabled."
 msgstr ""
+"Esta instancia de SearXNG no permite búsquedas JSON. Elija una instancia con "
+"su API JSON habilitada."
 
 #: src/tools/web/mod.rs
 msgid "The search provider's rate or usage limit was reached. Try again later."
 msgstr ""
+"Se alcanzó el límite de velocidad o de uso del proveedor de búsqueda. "
+"Intente de nuevo más tarde."
 
 #: src/tools/web/mod.rs
 msgid ""
 "Search returned HTTP {status}. Check Preferences → Web or try again later."
 msgstr ""
+"La búsqueda devolvió HTTP {status}. Compruebe Preferencias → Web o intente "
+"de nuevo más tarde."
 
 #: src/tools/web/mod.rs
 msgid ""
 "The search provider returned an invalid response. SearXNG must have its JSON "
 "API enabled."
 msgstr ""
+"El proveedor de búsqueda devolvió una respuesta inválida. SearXNG debe tener "
+"habilitada su API JSON."
 
 #: src/tools/web/mod.rs
 msgid "The search provider returned an unexpected response."
-msgstr ""
+msgstr "El proveedor de búsqueda devolvió una respuesta inesperada."
 
 #: src/tools/web/mod.rs
 msgid "Tool arguments must be an object."
-msgstr ""
+msgstr "Los argumentos de la herramienta deben ser un objeto."
 
 #: src/tools/web/mod.rs
 msgid "Provide only the {name} argument."
-msgstr ""
+msgstr "Proporciona solo el argumento {name}."
 
 #: src/tools/web/mod.rs
 msgid "Provide a {name} string."
-msgstr ""
+msgstr "Proporciona una cadena {name}."
 
 #: src/tools/web/mod.rs
 msgid "The {name} must contain 1–{limit} bytes without control characters."
 msgstr ""
+"El {name} debe contener entre 1 y {limit} bytes sin caracteres de control."
 
 #: src/tools/web/network.rs
 msgid ""
 "Web access is blocked by Local Only. Turn it off in Preferences → Privacy to "
 "use the web."
 msgstr ""
+"El acceso web está bloqueado por Local Solo. Desactivelo en Preferencias → "
+"Privacidad para usar la web."
 
 #: src/tools/web/network.rs
 msgid "Enter a complete public HTTP or HTTPS URL."
-msgstr ""
+msgstr "Introduzca una URL pública completa HTTP o HTTPS."
 
 #: src/tools/web/network.rs
 msgid ""
 "Only public HTTP and HTTPS pages without credentials on ports 80 or 443 can "
 "be read."
 msgstr ""
+"Sólo se pueden leer páginas públicas HTTP y HTTPS sin credenciales en los "
+"puertos 80 o 443."
 
 #: src/tools/web/network.rs
 msgid "Local, private and reserved network addresses cannot be read."
-msgstr ""
+msgstr "Direcciones de red locales, privadas y reservadas no pueden ser leídas."
 
 #: src/tools/web/network.rs
 msgid "The URL has no host."
-msgstr ""
+msgstr "El URL no tiene un host."
 
 #: src/tools/web/network.rs
 msgid "The URL has no port."
-msgstr ""
+msgstr "El URL no tiene un puerto."
 
 #: src/tools/web/network.rs
 msgid "The website address could not be resolved."
-msgstr ""
+msgstr "No se pudo resolver la dirección del sitio web."
 
 #: src/tools/web/network.rs
 msgid "Local, private and reserved network addresses cannot be accessed."
 msgstr ""
+"Las direcciones de red locales, privadas y reservadas no pueden ser "
+"accedidas."
 
 #: src/tools/web/network.rs
 msgid "The web connection could not be prepared."
-msgstr ""
+msgstr "No se pudo preparar la conexión web."
 
 #: src/tools/web/network.rs
 msgid "The page exceeds the 1 MB download limit."
-msgstr ""
+msgstr "La página supera el límite de descarga de 1 MB."
 
 #: src/tools/web/network.rs
 msgid "The website stopped responding."
-msgstr ""
+msgstr "El sitio web ha parado de responder."
 
 #: src/tools/web/network.rs
 msgid "The page could not be reached. Try another source."
-msgstr ""
+msgstr "No se puede acceder a la página. Prueba con otra fuente."
 
 #: src/tools/web/network.rs
 msgid "The website redirected too many times."
-msgstr ""
+msgstr "El sitio web ha redirigido demasiadas veces."
 
 #: src/tools/web/network.rs
 msgid "The website returned an invalid redirect."
-msgstr ""
+msgstr "El sitio web ha devuelto una redirección no válida."
 
 #: src/tools/web/network.rs
 msgid "The website redirected to an insecure connection."
-msgstr ""
+msgstr "El sitio web se redirigió a una conexión insegura."
 
 #: src/tools/web/network.rs
 msgid "The website returned HTTP {arg1}. Try another source."
-msgstr ""
+msgstr "El sitio web devolvió HTTP {arg1}. Prueba otra fuente."
 
 #: src/tools/web/network.rs
 msgid ""
 "This link is not an HTML or plain-text page. Downloads, images and PDFs are "
 "not supported by Web."
 msgstr ""
+"Este enlace no es una página HTML o de texto plano. Descargas, imágenes y "
+"PDFs no están soportados por Web."
 
 #: src/tools/web/network.rs
 msgid "The page could not be read."
-msgstr ""
+msgstr "No se pudo leer esta página."
 
 #: src/ui/window/attachments/clipboard.rs
 msgid "No image could be read from the clipboard"
-msgstr ""
+msgstr "No se pudo leer ninguna imagen del portapapeles"
 
 #: src/ui/window/attachments/clipboard.rs
 msgid "Copy an image or screenshot first"
-msgstr ""
+msgstr "Copie una imagen o captura de pantalla primero"
 
 #: src/ui/window/attachments/clipboard.rs src/ui/window/attachments/import.rs
 #: src/ui/window/attachments.rs
 msgid "Choose a file smaller than 25 MB"
-msgstr ""
+msgstr "Elige un archivo menor a 25 MB"
 
 #: src/ui/window/attachments/composer.rs
 msgid ""
 "Preview {arg1}\n"
 "{size}"
 msgstr ""
+"Previo {arg1}\n"
+"{size}"
 
 #: src/ui/window/attachments/composer.rs
 msgid "Use recognized text instead of sending the image"
@@ -2851,10 +3202,12 @@ msgid ""
 "Preview {arg1}\n"
 "{description}"
 msgstr ""
+"Previo {arg1}\n"
+"{description}"
 
 #: src/ui/window/attachments/import.rs
 msgid "This file is empty"
-msgstr ""
+msgstr "Este archivo está vacío"
 
 #: src/ui/window/attachments/import.rs
 msgid "This file is not a supported image"
@@ -2862,7 +3215,7 @@ msgstr ""
 
 #: src/ui/window/attachments/import.rs
 msgid "This file is not a valid PDF"
-msgstr ""
+msgstr "Este archivo no es un PDF válido"
 
 #: src/ui/window/attachments/import.rs
 msgid "This image could not be decoded with the installed image codecs."
@@ -2870,23 +3223,23 @@ msgstr ""
 
 #: src/ui/window/attachments/import.rs
 msgid "This image is incomplete or damaged"
-msgstr ""
+msgstr "Esta imagen está incompleta o dañada"
 
 #: src/ui/window/attachments/import.rs
 msgid "Choose an image with fewer than 40 million pixels"
-msgstr ""
+msgstr "Elige una imagen con menos de 40 millones de píxeles"
 
 #: src/ui/window/attachments/import.rs
 msgid "This image could not be opened"
-msgstr ""
+msgstr "Esta imagen no pudo ser abierta"
 
 #: src/ui/window/attachments/import.rs
 msgid "This image could not be prepared"
-msgstr ""
+msgstr "Esta imagen no pudo ser preparada"
 
 #: src/ui/window/attachments/import.rs
 msgid "This image is too large after processing"
-msgstr ""
+msgstr "Esta imagen es demasiado grande después del procesamiento"
 
 #: src/ui/window/attachments/language_manager.rs
 msgid "Preferences…"
@@ -3092,11 +3445,11 @@ msgstr ""
 
 #: src/ui/window/attachments/library.rs
 msgid "Files"
-msgstr ""
+msgstr "Archivos"
 
 #: src/ui/window/attachments/library.rs
 msgid "Files you upload and create in your chats."
-msgstr ""
+msgstr "Archivos que subes y creas en tus chats."
 
 #: src/ui/window/attachments/library.rs
 msgid "Import…"
@@ -5464,7 +5817,7 @@ msgstr ""
 
 #: src/ui/window/header.rs
 msgid "Back to Chat"
-msgstr ""
+msgstr "Volver al chat"
 
 #: src/ui/window/header.rs
 msgid "Source Code"
