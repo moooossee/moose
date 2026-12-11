@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
 "POT-Creation-Date: 2026-12-02 00:27-0600\n"
-"PO-Revision-Date: 2026-12-08 15:51+0000\n"
+"PO-Revision-Date: 2026-12-12 09:57+0000\n"
 "Last-Translator: \"David D.\" <dadu042@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/moose/moose/fr/>\n"
 "Language: fr\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/io.github.moooossee.Moose.desktop
 #: data/io.github.moooossee.Moose.metainfo.xml.in
@@ -7303,6 +7303,8 @@ msgstr ""
 msgid ""
 "Delete \"{model}\" from {arg1} at {arg2}? This changes the remote provider."
 msgstr ""
+"Supprimer « {model} » de {arg1} à {arg2} ? Cela change le fournisseur "
+"distant."
 
 #: src/ui/window/model_actions.rs
 msgid "Delete Model?"
@@ -7479,7 +7481,7 @@ msgstr "Télécharge vers {arg1} sur cet appareil."
 
 #: src/ui/window/model_download.rs
 msgid "Downloads to {arg1} at {arg2}."
-msgstr ""
+msgstr "Téléchargements vers {arg1} à {arg2}."
 
 #: src/ui/window/model_download.rs
 msgid "The connection changed. Reopen this dialog to choose the destination."
@@ -8201,11 +8203,11 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Earlier Mistral Small tag."
-msgstr ""
+msgstr "Ancienne étiquette « Mistral Small »."
 
 #: src/ui/window/model_manager.rs
 msgid "Newer Mistral Small tag."
-msgstr ""
+msgstr "Nouvelle étiquette « Mistral Small »."
 
 #: src/ui/window/model_manager.rs
 msgid "Modern 24B Mistral instruction model"
@@ -8238,7 +8240,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Default Mistral Medium 3.5 tag."
-msgstr ""
+msgstr "Balise \"Mistral Medium 3.5\" par défaut."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized large Mistral Medium tag."
@@ -8455,6 +8457,9 @@ msgid ""
 "A newer Qwen coding model from Ollama's recent list. Include it for users "
 "who want the freshest coding tag."
 msgstr ""
+"Un modèle de codage Qwen plus récent, issu de la liste récente d'Ollama. "
+"Ajoutez-le pour les utilisateurs qui souhaitent disposer de la balise de "
+"codage la plus récente."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized local coding tag."
@@ -8511,6 +8516,8 @@ msgid ""
 "A high-pull coding model family on Ollama. Useful for users who want a "
 "lightweight code-specific model."
 msgstr ""
+"Une famille de modèles de codage « high-pull » sur Ollama. Utile pour les "
+"utilisateurs qui recherchent un modèle léger et spécifique au code."
 
 #: src/ui/window/model_manager.rs
 msgid "Balanced local code model."
