@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
 "POT-Creation-Date: 2026-12-02 00:27-0600\n"
-"PO-Revision-Date: 2026-12-12 09:57+0000\n"
-"Last-Translator: \"David D.\" <dadu042@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-15 14:29+0000\n"
+"Last-Translator: Sou <picsou@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/moose/moose/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -166,7 +166,7 @@ msgstr "GGUF"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "LLM"
-msgstr ""
+msgstr "GML"
 
 #: data/io.github.moooossee.Moose.metainfo.xml.in
 msgid "Chatbot"
@@ -2829,7 +2829,7 @@ msgstr "La racine carrée d’un nombre négatif n’est pas réelle."
 #: src/tools/mod.rs src/ui/window/chat_settings.rs
 #: src/ui/window/composer_commands.rs
 msgid "Calculator"
-msgstr ""
+msgstr "Calculatrice"
 
 #: src/tools/mod.rs
 msgid "Web Search"
@@ -4169,7 +4169,7 @@ msgstr "Texte reconnu"
 
 #: src/ui/window/attachments.rs
 msgid "[{arg1}] {arg2} · Page {arg3}"
-msgstr ""
+msgstr "[{arg1}] {arg2} · Page {arg3}"
 
 #: src/ui/window/attachments.rs
 msgid "Sources ({arg1})"
@@ -5080,7 +5080,7 @@ msgstr "Copier code"
 
 #: src/ui/window/code_view.rs
 msgid "Shell"
-msgstr ""
+msgstr "Terminal"
 
 #: src/ui/window/composer_commands.rs
 msgid "Turn off {arg1} in this chat"
@@ -5548,7 +5548,7 @@ msgstr "Authentification"
 
 #: src/ui/window/custom_provider.rs
 msgid "Bearer token"
-msgstr ""
+msgstr "Jeton d'accès"
 
 #: src/ui/window/custom_provider.rs
 msgid "API key header"
@@ -7737,7 +7737,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Default Llama 3.3 70B tag."
-msgstr ""
+msgstr "Tag Llama 3.3 70B par défaut."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized instruction variant for large local systems."
@@ -7862,7 +7862,7 @@ msgstr "Variante Gemma 3n plus efficace et plus performante."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized instruction-tuned tag."
-msgstr ""
+msgstr "Tag du modèle quantifié et ajusté pour suivre les instructions."
 
 #: src/ui/window/model_manager.rs
 msgid "Very popular efficient Google model family"
@@ -8244,7 +8244,7 @@ msgstr "Balise \"Mistral Medium 3.5\" par défaut."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized large Mistral Medium tag."
-msgstr ""
+msgstr "Tag du modèle Mistral Medium quantifié."
 
 #: src/ui/window/model_manager.rs
 msgid "Recent edge-friendly Mistral family"
@@ -8438,7 +8438,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Default local Qwen 3 Coder tag."
-msgstr ""
+msgstr "Identifiant du modèle Qwen 3 Coder local par défaut."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized local coding variant."
@@ -8463,11 +8463,11 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized local coding tag."
-msgstr ""
+msgstr "Tag du modèle de codage local quantifié."
 
 #: src/ui/window/model_manager.rs
 msgid "Higher precision local coding tag."
-msgstr ""
+msgstr "Tag du modèle de programmation local de haute précision."
 
 #: src/ui/window/model_manager.rs
 msgid "Compact coding and STEM model from Essential AI"
@@ -8566,7 +8566,7 @@ msgstr "Petit modèle de complétion de code."
 
 #: src/ui/window/model_manager.rs
 msgid "Recommended CodeGemma local tag."
-msgstr ""
+msgstr "Tag CodeGemma local recommandé."
 
 #: src/ui/window/model_manager.rs
 msgid "Code-focused Llama family"
@@ -8701,7 +8701,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Default MiniCPM-V local tag."
-msgstr ""
+msgstr "Tag MiniCPM-V local par défaut."
 
 #: src/ui/window/model_manager.rs
 msgid "Small vision model for images and screenshots"
@@ -8761,7 +8761,7 @@ msgstr "Modèle OLMo 2 recommandé."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized instruction tag."
-msgstr ""
+msgstr "Tag d'instructions quantifié."
 
 #: src/ui/window/model_manager.rs
 msgid "Popular Mistral mixture-of-experts models"
@@ -8838,7 +8838,7 @@ msgstr ""
 
 #: src/ui/window/model_manager.rs
 msgid "Default very large DeepSeek V3 tag."
-msgstr ""
+msgstr "Tag DeepSeek V3 très volumineux par défaut."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized very large DeepSeek V3 tag."
