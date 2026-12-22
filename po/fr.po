@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
 "POT-Creation-Date: 2026-12-02 00:27-0600\n"
-"PO-Revision-Date: 2026-12-15 14:29+0000\n"
-"Last-Translator: Sou <picsou@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-23 17:51+0000\n"
+"Last-Translator: \"David D.\" <dadu042@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/moose/moose/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -8821,7 +8821,7 @@ msgstr "Modèle de raisonnement QwQ par défaut."
 
 #: src/ui/window/model_manager.rs
 msgid "Quantized QwQ reasoning tag."
-msgstr ""
+msgstr "Tag de raisonnement QwQ quantifié."
 
 #: src/ui/window/model_manager.rs
 msgid "Very large MoE model for remote providers"
