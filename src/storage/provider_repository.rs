@@ -6,10 +6,10 @@ use rusqlite::{Connection, OptionalExtension, Row, params};
 
 use crate::{
     core::utc_now,
-    error::Result,
+    error::{MooseError, Result},
     providers::{
-        NewProvider, Provider, ProviderKind, ProviderUpdate, policy::destination,
-        validate_provider_name,
+        NewProvider, Provider, ProviderCaCertificate, ProviderKind, ProviderUpdate,
+        policy::destination, validate_provider_name,
     },
 };
 
@@ -25,7 +25,7 @@ impl ProviderRepository {
 
     pub fn list(&self) -> Result<Vec<Provider>> {
         let mut statement = self.connection.prepare(
-            "SELECT id, kind, name, base_url, is_managed, is_default, created_at, updated_at, custom_config
+            "SELECT id, kind, name, base_url, is_managed, is_default, created_at, updated_at, custom_config, ca_certificate
              FROM providers
              ORDER BY is_default DESC, updated_at DESC, name ASC",
         )?;
@@ -38,7 +38,7 @@ impl ProviderRepository {
     pub fn get(&self, id: &str) -> Result<Option<Provider>> {
         self.connection
             .query_row(
-                "SELECT id, kind, name, base_url, is_managed, is_default, created_at, updated_at, custom_config
+                "SELECT id, kind, name, base_url, is_managed, is_default, created_at, updated_at, custom_config, ca_certificate
                  FROM providers
                  WHERE id = ?1",
                 params![id],
@@ -51,7 +51,7 @@ impl ProviderRepository {
     pub fn default_provider(&self) -> Result<Option<Provider>> {
         self.connection
             .query_row(
-                "SELECT id, kind, name, base_url, is_managed, is_default, created_at, updated_at, custom_config
+                "SELECT id, kind, name, base_url, is_managed, is_default, created_at, updated_at, custom_config, ca_certificate
                  FROM providers
                  WHERE is_default = 1
                  LIMIT 1",
@@ -65,7 +65,7 @@ impl ProviderRepository {
     pub fn managed_provider(&self) -> Result<Option<Provider>> {
         self.connection
             .query_row(
-                "SELECT id, kind, name, base_url, is_managed, is_default, created_at, updated_at, custom_config
+                "SELECT id, kind, name, base_url, is_managed, is_default, created_at, updated_at, custom_config, ca_certificate
                  FROM providers
                  WHERE is_managed = 1
                  ORDER BY is_default DESC, updated_at DESC
@@ -121,9 +121,9 @@ impl ProviderRepository {
 
         self.connection.execute(
             "INSERT INTO providers (
-                id, kind, name, base_url, is_managed, is_default, created_at, updated_at, custom_config
+                id, kind, name, base_url, is_managed, is_default, created_at, updated_at, custom_config, ca_certificate
              )
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
             params![
                 provider.id,
                 provider.kind.as_str(),
@@ -134,6 +134,7 @@ impl ProviderRepository {
                 provider.created_at,
                 provider.updated_at,
                 custom_config,
+                provider.ca_certificate.as_ref().map(ProviderCaCertificate::der),
             ],
         )?;
 
@@ -142,41 +143,52 @@ impl ProviderRepository {
     }
 
     pub fn update(&self, update: ProviderUpdate) -> Result<Provider> {
-        let name = validate_provider_name(&update.name)?;
-        let current = self.get(&update.id)?;
-        let base_url = if current.as_ref().is_some_and(|provider| provider.is_managed) {
-            crate::providers::validate_managed_provider_base_url(&update.base_url)?
-        } else {
-            current
-                .as_ref()
-                .ok_or(crate::error::MooseError::ProviderNotConfigured)?
-                .kind
-                .validate_url(&update.base_url)?
-        };
-        let timestamp = utc_now();
-        let transaction = self.connection.unchecked_transaction()?;
+        let current = self
+            .get(&update.id)?
+            .ok_or(MooseError::ProviderNotConfigured)?;
+        self.update_if_current(&current, update)
+    }
 
-        if current
-            .as_ref()
-            .is_some_and(|provider| provider.base_url != base_url)
-        {
-            self.clear_remote_permissions(&update.id)?;
+    pub(crate) fn update_if_current(
+        &self,
+        expected: &Provider,
+        update: ProviderUpdate,
+    ) -> Result<Provider> {
+        let provider = update.apply_to(expected)?;
+        let transaction = self.connection.unchecked_transaction()?;
+        if self.get(&provider.id)?.as_ref() != Some(expected) {
+            return Err(MooseError::ProviderRequest(gettext(
+                "The provider changed. Reopen its settings and try again.",
+            )));
+        }
+        if destination(expected) != destination(&provider) {
+            self.clear_remote_permissions(&provider.id)?;
         }
 
-        if update.is_default {
+        if provider.is_default {
             self.connection
                 .execute("UPDATE providers SET is_default = 0", [])?;
         }
 
         self.connection.execute(
             "UPDATE providers
-             SET name = ?1, base_url = ?2, is_default = ?3, updated_at = ?4
-             WHERE id = ?5",
-            params![name, base_url, update.is_default, timestamp, update.id],
+             SET name = ?1, base_url = ?2, is_default = ?3, updated_at = ?4, ca_certificate = ?5
+             WHERE id = ?6",
+            params![
+                provider.name,
+                provider.base_url,
+                provider.is_default,
+                utc_now(),
+                provider
+                    .ca_certificate
+                    .as_ref()
+                    .map(ProviderCaCertificate::der),
+                provider.id,
+            ],
         )?;
 
         let provider = self
-            .get(&update.id)?
+            .get(&provider.id)?
             .expect("provider exists immediately after update");
         transaction.commit()?;
         Ok(provider)
@@ -208,8 +220,15 @@ impl ProviderRepository {
             self.clear_remote_permissions(&provider.id)?;
         }
         self.connection.execute(
-            "UPDATE providers SET name = ?1, base_url = ?2, custom_config = ?3, updated_at = ?4 WHERE id = ?5",
-            params![provider.name, provider.base_url, config, utc_now(), provider.id],
+            "UPDATE providers SET name = ?1, base_url = ?2, custom_config = ?3, updated_at = ?4, ca_certificate = ?5 WHERE id = ?6",
+            params![
+                provider.name,
+                provider.base_url,
+                config,
+                utc_now(),
+                provider.ca_certificate.as_ref().map(ProviderCaCertificate::der),
+                provider.id,
+            ],
         )?;
         let provider = self
             .get(&provider.id)?
@@ -275,6 +294,17 @@ fn provider_from_row(row: &Row<'_>) -> rusqlite::Result<Provider> {
         created_at: row.get(6)?,
         updated_at: row.get(7)?,
         custom_config,
+        ca_certificate: row
+            .get::<_, Option<Vec<u8>>>(9)?
+            .map(ProviderCaCertificate::from_der)
+            .transpose()
+            .map_err(|error| {
+                rusqlite::Error::FromSqlConversionFailure(
+                    9,
+                    rusqlite::types::Type::Blob,
+                    Box::new(error),
+                )
+            })?,
     })
 }
 
@@ -319,6 +349,7 @@ mod tests {
                 name: "Workstation Ollama".to_string(),
                 base_url: "https://192.168.1.21:11434/api".to_string(),
                 is_default: true,
+                ca_certificate: None,
             })
             .unwrap();
         let first = repository.get(&first.id).unwrap().unwrap();

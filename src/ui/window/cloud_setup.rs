@@ -50,7 +50,7 @@ fn show_connection(ui: &Rc<WindowUi>, backend: &Rc<Backend>, previous: Option<Pr
     );
     let dialog = setup.dialog.clone();
     let description = gtk::Label::builder()
-        .label(gettext("Changing the server, API format or authentication resets sharing permissions and requires a new API key. Leave the key blank to keep it when these settings stay the same."))
+        .label(gettext("Changing the server, API format, authentication or CA certificate resets sharing permissions. If the provider uses a key, enter it again after changing any of these settings."))
         .wrap(true)
         .wrap_mode(gtk::pango::WrapMode::WordChar)
         .width_chars(1)
@@ -147,11 +147,29 @@ fn show_connection(ui: &Rc<WindowUi>, backend: &Rc<Backend>, previous: Option<Pr
     key.set_height_request(44);
     custom_fields.clear_key_on_destination_change(&key);
     let target_key = key.downgrade();
+    let target_message_permission = message_permission.clone();
     custom_url.connect_text_notify(move |_| {
         if let Some(key) = target_key.upgrade() {
             key.set_text("");
         }
+        target_message_permission.set_selected(0);
     });
+    let target_key = key.downgrade();
+    let target_message_permission = message_permission.clone();
+    let certificate = provider_connection::CertificateControls::new(
+        &custom_url,
+        ProviderKind::Custom,
+        previous
+            .as_ref()
+            .and_then(|provider| provider.ca_certificate.clone()),
+        move || {
+            if let Some(key) = target_key.upgrade() {
+                key.set_text("");
+            }
+            target_message_permission.set_selected(0);
+        },
+    );
+    group.add(&certificate.row);
     let target_key = key.downgrade();
     let target_endpoint = endpoint.downgrade();
     let target_message_permission = message_permission.clone();
@@ -280,22 +298,20 @@ fn show_connection(ui: &Rc<WindowUi>, backend: &Rc<Backend>, previous: Option<Pr
     let target_ui = Rc::clone(ui);
     let target_backend = Rc::clone(backend);
     let target_dialog = dialog.downgrade();
-    connect_button.connect_clicked(move |_| {
+    let target_content = setup.content.clone();
+    connect_button.connect_clicked(move |button| {
         let Some(dialog) = target_dialog.upgrade() else {
             return;
         };
-        if provider_change_is_blocked(&target_ui, &target_backend) {
+        if !button.is_sensitive()
+            || certificate.is_loading()
+            || provider_change_is_blocked(&target_ui, &target_backend)
+        {
             return;
         }
         let kind = ProviderKind::CLOUD[kinds.selected() as usize];
         let result = (|| -> Result<(Provider, Option<ApiKey>)> {
-            if let Some(previous) = &previous
-                && target_backend.repository.get(&previous.id)?.as_ref() != Some(previous)
-            {
-                return Err(MooseError::ProviderRequest(
-                    gettext("The provider changed. Reopen its settings and try again."),
-                ));
-            }
+            ensure_connection_is_current(&target_backend, previous.as_ref())?;
             let mut provider = if let Some(previous) = &previous {
                 let mut provider = previous.clone();
                 provider.name = validate_provider_name(&name.text())?;
@@ -322,6 +338,7 @@ fn show_connection(ui: &Rc<WindowUi>, backend: &Rc<Backend>, previous: Option<Pr
             };
             if kind == ProviderKind::Custom {
                 provider.custom_config = Some(custom_fields.config()?);
+                provider.ca_certificate = certificate.certificate_for(&provider.base_url);
             }
             provider.validate_configuration()?;
             let keeping_key = previous
@@ -331,7 +348,7 @@ fn show_connection(ui: &Rc<WindowUi>, backend: &Rc<Backend>, previous: Option<Pr
                 Some(ApiKey::new(key.text().to_string())?)
             } else if provider.requires_key() && !keeping_key {
                 return Err(MooseError::ProviderRequest(
-                    gettext("Enter an API key for this server and authentication method."),
+                    gettext("Enter an API key for this connection."),
                 ));
             } else {
                 None
@@ -349,22 +366,74 @@ fn show_connection(ui: &Rc<WindowUi>, backend: &Rc<Backend>, previous: Option<Pr
             show_error(&dialog, &gettext("Draft could not be saved"), &error);
             return;
         }
-        key.set_text("");
         let permissions = RemotePermissions {
             messages: message_permission.selected() == 1,
             files: false,
         };
-        save_connection(
-            &target_ui,
-            &target_backend,
-            &dialog,
-            provider,
-            previous.clone(),
-            api_key,
-            permissions,
-        );
+        let check_certificate = provider.ca_certificate.is_some()
+            && previous.as_ref().is_none_or(|previous| {
+                previous.ca_certificate != provider.ca_certificate
+                    || previous.base_url != provider.base_url
+            });
+        let candidate = check_certificate.then(|| provider.clone());
+        let ui = target_ui.clone();
+        let backend = target_backend.clone();
+        let previous = previous.clone();
+        let key = key.clone();
+        let save = {
+            let dialog = dialog.clone();
+            let backend = backend.clone();
+            move || {
+                if provider_change_is_blocked(&ui, &backend) {
+                    return;
+                }
+                if let Err(error) = ensure_connection_is_current(&backend, previous.as_ref()) {
+                    show_error(&dialog, &gettext("Provider could not be saved"), &error);
+                    return;
+                }
+                key.set_text("");
+                save_connection(&ui, &backend, &dialog, provider, previous, api_key, permissions);
+            }
+        };
+        let Some(candidate) = candidate else {
+            save();
+            return;
+        };
+        let content = target_content.clone();
+        let button = button.clone();
+        let label = button.label();
+        content.set_sensitive(false);
+        button.set_sensitive(false);
+        button.set_label(&gettext("Checking Connection…"));
+        gtk::glib::spawn_future_local(async move {
+            let result = provider_connection::verify(&dialog, &backend, candidate.clone(), !editing).await;
+            content.set_sensitive(true);
+            button.set_sensitive(true);
+            if let Some(label) = label {
+                button.set_label(&label);
+            }
+            let Some(result) = result else {
+                return;
+            };
+            if let Err(error) = result.and_then(|()| backend.network_policy.check(&candidate)) {
+                show_error(&dialog, &gettext("The server could not be verified"), &error);
+                return;
+            }
+            save();
+        });
     });
     dialog.present(Some(&ui.window));
+}
+
+fn ensure_connection_is_current(backend: &Backend, previous: Option<&Provider>) -> Result<()> {
+    if let Some(previous) = previous
+        && backend.repository.get(&previous.id)?.as_ref() != Some(previous)
+    {
+        return Err(MooseError::ProviderRequest(gettext(
+            "The provider changed. Reopen its settings and try again.",
+        )));
+    }
+    Ok(())
 }
 
 fn save_connection(

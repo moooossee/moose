@@ -5,6 +5,7 @@ use std::rc::Rc;
 use adw::prelude::*;
 use gtk::{Align, Orientation, pango};
 
+use crate::error::Result;
 use crate::providers::{
     DEFAULT_OLLAMA_BASE_URL, MANAGED_OLLAMA_DEFAULT_PORT, NewProvider, Provider, ProviderKind,
     managed_ollama_port_from_base_url, managed_ollama_port_is_available, policy::RemotePermissions,
@@ -12,7 +13,8 @@ use crate::providers::{
 
 use super::{
     Backend, WindowUi, active_provider, apply_active_provider, clear_active_provider,
-    managed_install, provider_change_is_blocked, refresh_models, show_chat, show_error, widgets,
+    managed_install, provider_change_is_blocked, provider_connection, refresh_models, show_chat,
+    show_error, widgets,
 };
 
 pub(super) struct Switcher {
@@ -484,6 +486,16 @@ pub(super) fn show_connect_external_dialog(ui: &Rc<WindowUi>, backend: &Rc<Backe
         .build();
     let message_permission = super::privacy::message_permission_row();
     sharing_group.add(&message_permission);
+    let target_message_permission = message_permission.clone();
+    let certificate = provider_connection::CertificateControls::new(
+        &url_row,
+        ProviderKind::Ollama,
+        None,
+        move || {
+            target_message_permission.set_selected(0);
+        },
+    );
+    connection_group.add(&certificate.row);
     let description = gtk::Label::builder()
         .label(gettext(
             "Connecting enables external connections. Moose cannot verify where this server runs.",
@@ -512,9 +524,11 @@ pub(super) fn show_connect_external_dialog(ui: &Rc<WindowUi>, backend: &Rc<Backe
     url_row.connect_text_notify(move |_| {
         target_message_permission.set_selected(0);
     });
-    let target_button = connect.clone();
+    let target_button = connect.downgrade();
     url_row.connect_entry_activated(move |_| {
-        target_button.emit_clicked();
+        if let Some(button) = target_button.upgrade() {
+            button.emit_clicked();
+        }
     });
 
     let target_dialog = dialog.downgrade();
@@ -527,28 +541,98 @@ pub(super) fn show_connect_external_dialog(ui: &Rc<WindowUi>, backend: &Rc<Backe
     let target_ui = Rc::clone(ui);
     let target_backend = Rc::clone(backend);
     let target_dialog = dialog.downgrade();
-    connect.connect_clicked(move |_| {
+    connect.connect_clicked(move |connect| {
         let Some(dialog) = target_dialog.upgrade() else {
             return;
         };
-        if provider_change_is_blocked(&target_ui, &target_backend) {
+        if !connect.is_sensitive() || provider_change_is_blocked(&target_ui, &target_backend) {
             return;
         }
-        if add_provider_from_sidebar(
-            &target_ui,
-            &target_backend,
-            name_row.text().to_string(),
-            url_row.text().to_string(),
-            RemotePermissions {
-                messages: message_permission.selected() == 1,
-                files: false,
-            },
-        ) {
-            dialog.close();
+        if certificate.is_loading() {
+            return;
         }
+        let result = (|| -> Result<Provider> {
+            let mut provider = NewProvider {
+                kind: ProviderKind::Ollama,
+                name: name_row.text().to_string(),
+                base_url: url_row.text().to_string(),
+                is_managed: false,
+                is_default: true,
+            }
+            .into_provider()?;
+            provider.ca_certificate = certificate.certificate_for(&provider.base_url);
+            provider.validate_configuration()?;
+            Ok(provider)
+        })();
+        let provider = match result {
+            Ok(provider) => provider,
+            Err(error) => {
+                show_error(&dialog, &gettext("Provider could not be added"), &error);
+                return;
+            }
+        };
+        let permissions = RemotePermissions {
+            messages: message_permission.selected() == 1,
+            files: false,
+        };
+        let ui = target_ui.clone();
+        let backend = target_backend.clone();
+        let content = setup.content.clone();
+        let connect = connect.clone();
+        content.set_sensitive(false);
+        connect.set_sensitive(false);
+        connect.set_label(&gettext("Connecting…"));
+        gtk::glib::spawn_future_local(async move {
+            let result =
+                connect_external_provider(&ui, &backend, &dialog, provider, permissions).await;
+            content.set_sensitive(true);
+            connect.set_sensitive(true);
+            connect.set_label(&gettext("Connect"));
+            match result {
+                Some(Ok(())) => {
+                    dialog.close();
+                }
+                Some(Err(error)) => {
+                    show_error(&dialog, &gettext("Ollama could not be connected"), &error)
+                }
+                None => {}
+            }
+        });
     });
 
     dialog.present(Some(&ui.window));
+}
+
+async fn connect_external_provider(
+    ui: &Rc<WindowUi>,
+    backend: &Rc<Backend>,
+    dialog: &adw::Dialog,
+    provider: Provider,
+    permissions: RemotePermissions,
+) -> Option<Result<()>> {
+    if reqwest::Url::parse(&provider.base_url).is_ok_and(|url| url.scheme() == "https") {
+        if let Err(error) =
+            provider_connection::verify(dialog, backend, provider.clone(), true).await?
+        {
+            return Some(Err(error));
+        }
+        if let Err(error) = backend.network_policy.check(&provider) {
+            return Some(Err(error));
+        }
+    }
+    if provider_change_is_blocked(ui, backend) {
+        return None;
+    }
+    Some((|| {
+        super::workspace::save(ui, backend)?;
+        let provider = backend.repository.insert_remote(provider, permissions)?;
+        backend.network_policy.set_local_only(false);
+        apply_active_provider(ui, backend, provider);
+        show_chat(ui);
+        ui.toast_overlay
+            .add_toast(adw::Toast::new(&gettext("Provider added")));
+        Ok(())
+    })())
 }
 
 pub(super) fn confirm_provider_delete(ui: &Rc<WindowUi>, backend: &Rc<Backend>, provider_id: &str) {
@@ -654,42 +738,6 @@ pub(super) fn next_managed_port(backend: &Backend) -> u16 {
 
 fn managed_port_is_available(port: u16) -> bool {
     managed_ollama_port_is_available(port).unwrap_or(false)
-}
-
-fn add_provider_from_sidebar(
-    ui: &Rc<WindowUi>,
-    backend: &Rc<Backend>,
-    name: String,
-    base_url: String,
-    permissions: RemotePermissions,
-) -> bool {
-    if provider_change_is_blocked(ui, backend) {
-        return false;
-    }
-
-    match (NewProvider {
-        kind: ProviderKind::Ollama,
-        name,
-        base_url,
-        is_managed: false,
-        is_default: true,
-    })
-    .into_provider()
-    .and_then(|provider| backend.repository.insert_remote(provider, permissions))
-    {
-        Ok(provider) => {
-            backend.network_policy.set_local_only(false);
-            apply_active_provider(ui, backend, provider);
-            show_chat(ui);
-            ui.toast_overlay
-                .add_toast(adw::Toast::new(&gettext("Provider added")));
-            true
-        }
-        Err(error) => {
-            show_error(&ui.window, &gettext("Provider could not be added"), &error);
-            false
-        }
-    }
 }
 
 fn delete_provider_from_sidebar(ui: &Rc<WindowUi>, backend: &Rc<Backend>, provider_id: &str) {

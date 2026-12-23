@@ -6,7 +6,7 @@ use crate::{
     error::{MooseError, Result},
 };
 use oo7::{Keyring, Secret};
-use std::collections::HashMap;
+use std::{borrow::Cow, collections::HashMap};
 use zeroize::Zeroizing;
 
 static STORE_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
@@ -43,28 +43,34 @@ fn validate(value: &[u8]) -> Result<()> {
     Ok(())
 }
 
-fn attributes(provider: &Provider) -> Result<HashMap<&str, &str>> {
+fn attributes(provider: &Provider) -> Result<HashMap<&str, Cow<'_, str>>> {
     provider.kind.validate_url(&provider.base_url)?;
     if !provider.kind.requires_key() {
         return Err(MooseError::InvalidProviderUrl);
     }
     let mut attributes = HashMap::from([
-        ("application", APPLICATION_ID),
-        ("provider-id", provider.id.as_str()),
-        ("provider-kind", provider.kind.as_str()),
-        ("destination", provider.base_url.as_str()),
+        ("application", Cow::Borrowed(APPLICATION_ID)),
+        ("provider-id", Cow::Borrowed(provider.id.as_str())),
+        ("provider-kind", Cow::Borrowed(provider.kind.as_str())),
+        (
+            "destination",
+            match &provider.ca_certificate {
+                Some(certificate) => Cow::Owned(certificate.scoped_destination(&provider.base_url)),
+                None => Cow::Borrowed(provider.base_url.as_str()),
+            },
+        ),
     ]);
     if let Some(config) = &provider.custom_config {
-        attributes.insert("protocol", config.protocol.as_str());
+        attributes.insert("protocol", Cow::Borrowed(config.protocol.as_str()));
         let authentication = match &config.authentication {
             CustomAuthentication::Bearer => "bearer",
             CustomAuthentication::Header(name) => {
-                attributes.insert("header", name.as_str());
+                attributes.insert("header", Cow::Borrowed(name.as_str()));
                 "header"
             }
             CustomAuthentication::None => "none",
         };
-        attributes.insert("authentication", authentication);
+        attributes.insert("authentication", Cow::Borrowed(authentication));
     }
     Ok(attributes)
 }

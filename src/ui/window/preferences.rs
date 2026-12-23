@@ -6,14 +6,14 @@ use adw::prelude::*;
 use gtk::{Align, Orientation};
 
 use crate::providers::{
-    MANAGED_OLLAMA_DEFAULT_PORT, ProviderUpdate, managed_ollama_base_url,
+    MANAGED_OLLAMA_DEFAULT_PORT, ProviderKind, ProviderUpdate, managed_ollama_base_url,
     managed_ollama_port_from_base_url, validate_managed_ollama_port,
 };
 
 use super::{
     Backend, WindowUi, active_provider, managed_acceleration_label, managed_gpu_enabled,
-    provider_change_is_blocked, refresh_models, save_managed_gpu_acceleration, show_error,
-    update_provider_summary, widgets,
+    provider_change_is_blocked, provider_connection, refresh_models, save_managed_gpu_acceleration,
+    show_error, update_provider_summary, widgets,
 };
 
 mod shortcuts;
@@ -99,6 +99,19 @@ pub(super) fn dialog(
         provider_group.add(port_row);
     }
     provider_group.add(&url_row);
+    let certificate = provider
+        .as_ref()
+        .filter(|provider| provider.kind == ProviderKind::Ollama && !provider.is_managed)
+        .map(|provider| {
+            let controls = provider_connection::CertificateControls::new(
+                &url_row,
+                ProviderKind::Ollama,
+                provider.ca_certificate.clone(),
+                || {},
+            );
+            provider_group.add(&controls.row);
+            controls
+        });
     provider_group.add(&action_box);
     provider_page.add(&provider_group);
     if let Some(provider) = provider.as_ref()
@@ -301,9 +314,22 @@ pub(super) fn dialog(
     let target_port_row = port_row.clone();
     let target_privacy_page = privacy_page.clone();
     let target_sharing_group = Rc::clone(&sharing_group);
+    let target_dialog = dialog.downgrade();
+    let target_provider_page = provider_page.downgrade();
     let expected_provider_id = provider.as_ref().map(|provider| provider.id.clone());
     save_button.connect_clicked(move |_| {
+        let (Some(dialog), Some(provider_page)) =
+            (target_dialog.upgrade(), target_provider_page.upgrade())
+        else {
+            return;
+        };
         if provider_change_is_blocked(&target_ui, &target_backend) {
+            return;
+        }
+        if certificate
+            .as_ref()
+            .is_some_and(|certificate| certificate.is_loading())
+        {
             return;
         }
 
@@ -336,46 +362,93 @@ pub(super) fn dialog(
         } else {
             target_url_row.text().to_string()
         };
-        match target_backend.repository.update(ProviderUpdate {
-            id: current.id,
+        let update = ProviderUpdate {
+            id: current.id.clone(),
             name: target_name_row.text().to_string(),
+            ca_certificate: certificate
+                .as_ref()
+                .and_then(|certificate| certificate.certificate_for(&base_url)),
             base_url,
             is_default: true,
-        }) {
-            Ok(provider) => {
-                *target_backend.provider.borrow_mut() = Some(provider.clone());
-                target_url_row.set_text(&provider.base_url);
-                if let Some(port_row) = target_port_row.as_ref()
-                    && let Ok(port) = managed_ollama_port_from_base_url(&provider.base_url)
-                {
-                    port_row.set_text(&port.to_string());
-                }
-                update_provider_summary(&target_ui, &provider);
-                if let Some(group) = target_sharing_group.borrow_mut().take() {
-                    target_privacy_page.remove(&group);
-                }
-                match super::privacy::sharing_group(&target_ui, &target_backend) {
-                    Ok(group) => {
-                        target_privacy_page.add(&group);
-                        *target_sharing_group.borrow_mut() = Some(group);
-                    }
-                    Err(error) => show_error(
-                        &target_parent,
-                        &gettext("Sharing permissions could not be loaded"),
-                        &error,
-                    ),
-                }
-                refresh_models(&target_ui, &target_backend);
-                target_ui
-                    .toast_overlay
-                    .add_toast(adw::Toast::new(&gettext("Provider saved")));
+        };
+        let candidate = match update.apply_to(&current) {
+            Ok(provider) => provider,
+            Err(error) => {
+                show_error(&dialog, &gettext("Provider could not be saved"), &error);
+                return;
             }
-            Err(error) => show_error(
-                &target_parent,
-                &gettext("Provider could not be saved"),
-                &error,
-            ),
-        }
+        };
+        let verify_certificate = candidate.ca_certificate.is_some()
+            && (candidate.ca_certificate != current.ca_certificate
+                || candidate.base_url != current.base_url);
+        let target_ui = target_ui.clone();
+        let target_backend = target_backend.clone();
+        let target_url_row = target_url_row.clone();
+        let target_port_row = target_port_row.clone();
+        let target_privacy_page = target_privacy_page.clone();
+        let target_sharing_group = target_sharing_group.clone();
+        provider_page.set_sensitive(false);
+        gtk::glib::spawn_future_local(async move {
+            if verify_certificate {
+                let Some(result) =
+                    provider_connection::verify(&dialog, &target_backend, candidate.clone(), false)
+                        .await
+                else {
+                    return;
+                };
+                if let Err(error) =
+                    result.and_then(|()| target_backend.network_policy.check(&candidate))
+                {
+                    provider_page.set_sensitive(true);
+                    show_error(&dialog, &gettext("Ollama could not be connected"), &error);
+                    return;
+                }
+            }
+            provider_page.set_sensitive(true);
+            if provider_change_is_blocked(&target_ui, &target_backend) {
+                return;
+            }
+            if active_provider(&target_backend).as_ref() != Some(&current) {
+                dialog.add_toast(adw::Toast::new(&gettext(
+                    "The active provider changed. Reopen Preferences to edit it.",
+                )));
+                return;
+            }
+            match target_backend
+                .repository
+                .update_if_current(&current, update)
+            {
+                Ok(provider) => {
+                    *target_backend.provider.borrow_mut() = Some(provider.clone());
+                    target_url_row.set_text(&provider.base_url);
+                    if let Some(port_row) = target_port_row.as_ref()
+                        && let Ok(port) = managed_ollama_port_from_base_url(&provider.base_url)
+                    {
+                        port_row.set_text(&port.to_string());
+                    }
+                    update_provider_summary(&target_ui, &provider);
+                    if let Some(group) = target_sharing_group.borrow_mut().take() {
+                        target_privacy_page.remove(&group);
+                    }
+                    match super::privacy::sharing_group(&target_ui, &target_backend) {
+                        Ok(group) => {
+                            target_privacy_page.add(&group);
+                            *target_sharing_group.borrow_mut() = Some(group);
+                        }
+                        Err(error) => show_error(
+                            &dialog,
+                            &gettext("Sharing permissions could not be loaded"),
+                            &error,
+                        ),
+                    }
+                    refresh_models(&target_ui, &target_backend);
+                    target_ui
+                        .toast_overlay
+                        .add_toast(adw::Toast::new(&gettext("Provider saved")));
+                }
+                Err(error) => show_error(&dialog, &gettext("Provider could not be saved"), &error),
+            }
+        });
     });
 
     let target_ui = Rc::clone(ui);

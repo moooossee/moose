@@ -4,7 +4,7 @@ use super::{ConversationRepository, ProviderRepository};
 use crate::{
     error::{MooseError, Result},
     providers::{
-        Provider,
+        Provider, ProviderCaCertificate,
         policy::{RemotePermissions, destination},
     },
 };
@@ -25,9 +25,10 @@ fn save_provider_permissions(
 ) -> Result<()> {
     let updated = connection.execute(
         "INSERT INTO provider_remote_permissions (provider_id, destination, allow_messages, allow_files)
-         SELECT id, ?1, ?2, ?3 FROM providers WHERE id = ?4 AND kind = ?5 AND base_url = ?6 AND is_managed = 0
+         SELECT id, ?1, ?2, ?3 FROM providers
+         WHERE id = ?4 AND kind = ?5 AND base_url = ?6 AND is_managed = 0 AND ca_certificate IS ?7
          ON CONFLICT(provider_id) DO UPDATE SET destination = excluded.destination, allow_messages = excluded.allow_messages, allow_files = excluded.allow_files",
-        params![destination(provider), permissions.messages, permissions.files, provider.id, provider.kind.as_str(), provider.base_url],
+        params![destination(provider), permissions.messages, permissions.files, provider.id, provider.kind.as_str(), provider.base_url, provider.ca_certificate.as_ref().map(ProviderCaCertificate::der)],
     )?;
     if updated == 0 {
         return Err(MooseError::ProviderRequest(gettext(
@@ -168,8 +169,9 @@ impl ConversationRepository {
             "INSERT INTO conversation_remote_permissions (conversation_id, destination, allow_messages, allow_files)
              SELECT conversations.id, ?1, ?2, ?3 FROM conversations JOIN providers ON providers.id = conversations.provider_id
              WHERE conversations.id = ?4 AND providers.id = ?5 AND providers.kind = ?6 AND providers.base_url = ?7
+             AND providers.ca_certificate IS ?8
              ON CONFLICT(conversation_id) DO UPDATE SET destination = excluded.destination, allow_messages = excluded.allow_messages, allow_files = excluded.allow_files",
-            params![destination(provider), permissions.messages, permissions.files, conversation, provider.id, provider.kind.as_str(), provider.base_url],
+            params![destination(provider), permissions.messages, permissions.files, conversation, provider.id, provider.kind.as_str(), provider.base_url, provider.ca_certificate.as_ref().map(ProviderCaCertificate::der)],
         )?;
         if updated == 0 {
             return Err(MooseError::ProviderRequest(gettext(

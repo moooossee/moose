@@ -74,6 +74,7 @@ mod model_download;
 mod model_manager;
 mod preferences;
 mod privacy;
+mod provider_connection;
 mod provider_controls;
 mod reasoning;
 mod shortcuts;
@@ -1705,6 +1706,7 @@ fn start_authorized_chat(ui: &Rc<WindowUi>, backend: &Rc<Backend>, pending: Pend
                 || p.kind != provider.kind
                 || p.base_url != provider.base_url
                 || p.custom_config != provider.custom_config
+                || p.ca_certificate != provider.ca_certificate
         })
         || backend.active_conversation_id.borrow().as_deref() != Some(&conversation_id)
     {

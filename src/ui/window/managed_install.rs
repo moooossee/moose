@@ -412,6 +412,7 @@ fn create_managed_provider(backend: &Backend, name: String, port: u16) -> Result
             name,
             base_url,
             is_default: true,
+            ca_certificate: None,
         })
     } else {
         backend.repository.create(NewProvider {
