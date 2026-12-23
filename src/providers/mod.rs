@@ -13,10 +13,12 @@ pub mod credentials;
 mod custom;
 pub mod policy;
 mod stream;
+pub(crate) mod tls;
 mod tool_stream;
 mod wire;
 
 pub use custom::{ApiProtocol, CustomAuthentication, CustomModel, CustomProviderConfig};
+pub use tls::ProviderCaCertificate;
 
 pub use crate::ollama::service::{
     MANAGED_OLLAMA_BASE_URL, MANAGED_OLLAMA_BIND_ADDRESS, MANAGED_OLLAMA_DEFAULT_PORT,
@@ -201,6 +203,7 @@ pub struct Provider {
     pub created_at: String,
     pub updated_at: String,
     pub custom_config: Option<CustomProviderConfig>,
+    pub ca_certificate: Option<ProviderCaCertificate>,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -218,6 +221,26 @@ pub struct ProviderUpdate {
     pub name: String,
     pub base_url: String,
     pub is_default: bool,
+    pub ca_certificate: Option<ProviderCaCertificate>,
+}
+
+impl ProviderUpdate {
+    pub(crate) fn apply_to(&self, current: &Provider) -> Result<Provider> {
+        if self.id != current.id {
+            return Err(MooseError::ProviderNotConfigured);
+        }
+        let mut provider = current.clone();
+        provider.name = validate_provider_name(&self.name)?;
+        provider.base_url = if current.is_managed {
+            validate_managed_provider_base_url(&self.base_url)?
+        } else {
+            current.kind.validate_url(&self.base_url)?
+        };
+        provider.is_default = self.is_default;
+        provider.ca_certificate = self.ca_certificate.clone();
+        provider.validate_configuration()?;
+        Ok(provider)
+    }
 }
 
 impl NewProvider {
@@ -272,6 +295,7 @@ impl NewProvider {
             created_at: timestamp.clone(),
             updated_at: timestamp,
             custom_config: (self.kind == ProviderKind::Custom).then(CustomProviderConfig::default),
+            ca_certificate: None,
         })
     }
 }
@@ -298,6 +322,15 @@ impl Provider {
     pub fn validate_configuration(&self) -> Result<()> {
         if self.is_managed && self.kind != ProviderKind::Ollama {
             return Err(MooseError::InvalidProviderUrl);
+        }
+        if self.ca_certificate.is_some()
+            && (!matches!(self.kind, ProviderKind::Ollama | ProviderKind::Custom)
+                || self.is_managed
+                || reqwest::Url::parse(&self.base_url)?.scheme() != "https")
+        {
+            return Err(MooseError::ProviderRequest(gettext(
+                "A custom CA certificate requires an external Ollama or custom provider with an HTTPS URL.",
+            )));
         }
         match (self.kind, &self.custom_config) {
             (ProviderKind::Custom, Some(config)) => config.validate(),

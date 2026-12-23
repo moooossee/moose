@@ -2,7 +2,7 @@ use crate::i18n::{gettext, gettext_f, gettext_noop};
 
 use super::{
     CustomAuthentication, Provider, ProviderKind, credentials, is_loopback_url,
-    policy::NetworkPolicy, stream::Decoder, validate_model_id, validate_model_name, wire,
+    policy::NetworkPolicy, stream::Decoder, tls, validate_model_id, validate_model_name, wire,
 };
 use crate::{
     chat::{ChatRequest, ChatStreamEvent, ThinkingValue},
@@ -41,7 +41,11 @@ impl ProviderClient {
         policy.check(&provider)?;
         provider.validate_configuration()?;
         let transport = if provider.kind == ProviderKind::Ollama {
-            Transport::Ollama(OllamaClient::new(&provider.base_url)?)
+            let client = match &provider.ca_certificate {
+                Some(certificate) => OllamaClient::with_ca(&provider.base_url, certificate)?,
+                None => OllamaClient::new(&provider.base_url)?,
+            };
+            Transport::Ollama(client)
         } else {
             let key = if provider.requires_key() {
                 Some(credentials::load(&provider).await?)
@@ -60,6 +64,33 @@ impl ProviderClient {
 
     fn check(&self) -> Result<()> {
         self.policy.check(&self.provider)
+    }
+
+    #[cfg(feature = "gui")]
+    pub(crate) async fn verify_connection(provider: Provider, policy: NetworkPolicy) -> Result<()> {
+        policy.check(&provider)?;
+        match provider.kind {
+            ProviderKind::Ollama => {
+                let connection = Self::new(provider, policy).await?;
+                let Transport::Ollama(client) = &connection.transport else {
+                    return Err(MooseError::InvalidProviderUrl);
+                };
+                client.version().await?;
+                connection.check()
+            }
+            ProviderKind::Custom if provider.ca_certificate.is_some() => {
+                provider.validate_configuration()?;
+                let client = connection_client(&provider, HeaderMap::new())?;
+                let response = client
+                    .get(provider.base_url.as_str())
+                    .send()
+                    .await
+                    .map_err(network_error)?;
+                drop(response);
+                policy.check(&provider)
+            }
+            _ => Err(MooseError::InvalidProviderUrl),
+        }
     }
 
     pub async fn health(&self) -> OllamaHealth {
@@ -677,7 +708,12 @@ fn http_client(provider: &Provider, key: Option<&credentials::ApiKey>) -> Result
     } else if provider.requires_key() {
         return Err(MooseError::MissingApiKey);
     }
-    let loopback = is_loopback_url(&reqwest::Url::parse(&provider.base_url)?);
+    connection_client(provider, headers)
+}
+
+fn connection_client(provider: &Provider, headers: HeaderMap) -> Result<Client> {
+    let url = reqwest::Url::parse(&provider.base_url)?;
+    let loopback = is_loopback_url(&url);
     let mut builder = Client::builder()
         .default_headers(headers)
         .redirect(reqwest::redirect::Policy::none())
@@ -688,13 +724,21 @@ fn http_client(provider: &Provider, key: Option<&credentials::ApiKey>) -> Result
     if loopback {
         builder = builder.no_proxy();
     }
+    if let Some(certificate) = &provider.ca_certificate {
+        if url.scheme() != "https" {
+            return Err(MooseError::InvalidProviderUrl);
+        }
+        builder = certificate.configure_client(builder)?;
+    }
     builder.build().map_err(network_error)
 }
 
-fn network_error(_: reqwest::Error) -> MooseError {
-    MooseError::ProviderRequest(gettext(
-        "The secure connection failed. Check your network and try again.",
-    ))
+fn network_error(error: reqwest::Error) -> MooseError {
+    tls::certificate_error(&error).unwrap_or_else(|| {
+        MooseError::ProviderRequest(gettext(
+            "The secure connection failed. Check your network and try again.",
+        ))
+    })
 }
 fn check_status(response: &Response) -> Result<()> {
     let status = response.status();

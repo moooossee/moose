@@ -34,6 +34,7 @@ src/providers/credentials.rs
 src/providers/custom.rs
 src/providers/mod.rs
 src/providers/stream.rs
+src/providers/tls.rs
 src/providers/wire.rs
 src/storage/attachment_repository.rs
 src/storage/document_repository.rs
@@ -94,6 +95,7 @@ src/ui/window/model_manager.rs
 src/ui/window/preferences.rs
 src/ui/window/preferences/shortcuts.rs
 src/ui/window/privacy.rs
+src/ui/window/provider_connection.rs
 src/ui/window/provider_controls.rs
 src/ui/window/reasoning.rs
 src/ui/window/shortcuts.rs

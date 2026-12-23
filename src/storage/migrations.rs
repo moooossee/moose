@@ -69,6 +69,14 @@ const MIGRATIONS: &[(i64, &str)] = &[
     (23, include_str!("../../migrations/0023_document_ocr.sql")),
     (24, include_str!("../../migrations/0024_numeric_review.sql")),
     (25, include_str!("../../migrations/0025_local_images.sql")),
+    (
+        26,
+        include_str!("../../migrations/0026_ollama_ca_certificate.sql"),
+    ),
+    (
+        27,
+        include_str!("../../migrations/0027_provider_ca_certificate.sql"),
+    ),
 ];
 
 pub fn run_migrations(connection: &mut Connection) -> Result<()> {
@@ -208,7 +216,8 @@ mod tests {
         assert_eq!(destination, "saved-destination");
         for kind in ["nvidia", "cloudflare"] {
             connection.execute(
-                "INSERT INTO providers VALUES (?1, ?1, ?1, 'https://example.com', 0, 0, '2026-01-01', '2026-01-01', NULL)",
+                "INSERT INTO providers (id, kind, name, base_url, is_managed, is_default, created_at, updated_at)
+                 VALUES (?1, ?1, ?1, 'https://example.com', 0, 0, '2026-01-01', '2026-01-01')",
                 [kind],
             ).unwrap();
         }

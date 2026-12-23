@@ -42,12 +42,16 @@ pub fn destination(provider: &Provider) -> String {
         provider.kind.as_str(),
         provider.base_url
     );
-    match &provider.custom_config {
+    let destination = match &provider.custom_config {
         Some(config) => format!(
             "{destination}|{}|{}",
             config.protocol.as_str(),
             config.authentication.destination_key()
         ),
+        None => destination,
+    };
+    match &provider.ca_certificate {
+        Some(certificate) => certificate.scoped_destination(&destination),
         None => destination,
     }
 }

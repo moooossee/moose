@@ -13,7 +13,9 @@ pub mod update;
 use crate::{
     chat::{ChatRequest, ChatStreamEvent, ThinkingValue},
     error::{MooseError, Result},
-    providers::{validate_base_url, validate_model_name},
+    providers::{
+        ProviderCaCertificate, is_loopback_url, tls, validate_base_url, validate_model_name,
+    },
 };
 
 pub const DEFAULT_CONTEXT_WINDOW: i64 = 16_384;
@@ -147,15 +149,35 @@ impl OllamaClient {
     }
 
     pub fn with_timeout(base_url: &str, timeout: Duration) -> Result<Self> {
+        Self::build(base_url, timeout, None)
+    }
+
+    pub(crate) fn with_ca(base_url: &str, certificate: &ProviderCaCertificate) -> Result<Self> {
+        Self::build(base_url, Duration::from_secs(30), Some(certificate))
+    }
+
+    fn build(
+        base_url: &str,
+        timeout: Duration,
+        certificate: Option<&ProviderCaCertificate>,
+    ) -> Result<Self> {
         let normalized_url = validate_base_url(base_url)?;
         let stream_timeout = Duration::from_secs(300);
         let base_url = reqwest::Url::parse(&normalized_url)?;
+        let https = base_url.scheme() == "https";
         let mut builder = reqwest::Client::builder()
             .redirect(reqwest::redirect::Policy::none())
+            .https_only(https)
             .connect_timeout(timeout)
             .read_timeout(stream_timeout);
-        if crate::providers::is_loopback_url(&base_url) {
+        if is_loopback_url(&base_url) {
             builder = builder.no_proxy();
+        }
+        if let Some(certificate) = certificate {
+            if !https {
+                return Err(MooseError::InvalidProviderUrl);
+            }
+            builder = certificate.configure_client(builder)?;
         }
         let client = builder.build()?;
         Ok(Self {
@@ -208,7 +230,8 @@ impl OllamaClient {
             .post(self.endpoint("pull")?)
             .json(&request)
             .send()
-            .await?;
+            .await
+            .map_err(request_error)?;
 
         if !response.status().is_success() {
             return Err(response_error(response).await);
@@ -241,7 +264,8 @@ impl OllamaClient {
             .timeout(self.request_timeout)
             .json(&request)
             .send()
-            .await?;
+            .await
+            .map_err(request_error)?;
 
         if !response.status().is_success() {
             return Err(response_error(response).await);
@@ -344,7 +368,8 @@ impl OllamaClient {
             .post(self.endpoint("chat")?)
             .json(&body)
             .send()
-            .await?;
+            .await
+            .map_err(request_error)?;
         if !response.status().is_success() {
             return Err(response_error(response).await);
         }
@@ -404,7 +429,8 @@ impl OllamaClient {
             .post(self.endpoint("chat")?)
             .json(&body)
             .send()
-            .await?;
+            .await
+            .map_err(request_error)?;
 
         if !response.status().is_success() {
             return Err(response_error(response).await);
@@ -445,7 +471,8 @@ impl OllamaClient {
             .timeout(self.request_timeout)
             .json(&serde_json::json!({"model": validate_model_name(model)?}))
             .send()
-            .await?;
+            .await
+            .map_err(request_error)?;
         if !response.status().is_success() {
             return Err(response_error(response).await);
         }
@@ -470,7 +497,8 @@ impl OllamaClient {
             .timeout(self.request_timeout)
             .json(&serde_json::json!({"model": validate_model_name(model)?}))
             .send()
-            .await?;
+            .await
+            .map_err(request_error)?;
         if !response.status().is_success() {
             return Err(response_error(response).await);
         }
@@ -488,7 +516,8 @@ impl OllamaClient {
             .get(self.endpoint(endpoint)?)
             .timeout(self.request_timeout)
             .send()
-            .await?;
+            .await
+            .map_err(request_error)?;
         if !response.status().is_success() {
             return Err(response_error(response).await);
         }
@@ -650,6 +679,10 @@ pub fn parse_pull_stream_line(line: &str) -> Result<Option<OllamaPullProgress>> 
         total_bytes: response.total,
         completed_bytes: response.completed,
     }))
+}
+
+fn request_error(error: reqwest::Error) -> MooseError {
+    tls::certificate_error(&error).unwrap_or_else(|| error.without_url().into())
 }
 
 async fn response_error(response: reqwest::Response) -> MooseError {
