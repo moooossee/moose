@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: moose 0.8.5\n"
 "Report-Msgid-Bugs-To: https://github.com/moooossee/moose/issues\n"
 "POT-Creation-Date: 2026-12-02 00:27-0600\n"
-"PO-Revision-Date: 2026-12-23 17:51+0000\n"
+"PO-Revision-Date: 2027-01-01 16:52+0000\n"
 "Last-Translator: \"David D.\" <dadu042@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/moose/moose/fr/>\n"
 "Language: fr\n"
@@ -3808,7 +3808,7 @@ msgstr "Les tchats n’ont pas pu être chargés : {error}"
 
 #: src/ui/window/attachments/library_actions.rs
 msgid "File Chats"
-msgstr ""
+msgstr "Fichier tchats"
 
 #: src/ui/window/attachments/library_actions.rs
 msgid "Not Used in a Chat Yet"
@@ -4072,7 +4072,7 @@ msgstr "Ce fichier a pris trop de temps à lire ou à traiter"
 msgid "This file could not be opened. Select it again using Attach Files."
 msgstr ""
 "Ce fichier n’a pas pu être ouvert. Sélectionnez-le à nouveau en utilisant "
-"Joindre des fichiers."
+"\"Joindre fichiers\"."
 
 #: src/ui/window/attachments.rs
 msgid "This file could not be read"
@@ -4507,7 +4507,7 @@ msgstr "Ajouter instructions pour ce tchat"
 
 #: src/ui/window/chat_settings.rs
 msgid "Calculator · Web"
-msgstr ""
+msgstr "Calculatrice · Web"
 
 #: src/ui/window/chat_settings.rs
 msgid "None enabled"
@@ -9678,7 +9678,7 @@ msgid ""
 msgstr ""
 "\n"
 "\n"
-"Le calculateur fonctionne sur cet appareil. Ses résultats sont également "
+"La calculatrice fonctionne sur cet appareil. Ses résultats sont également "
 "envoyés à ce fournisseur pour compléter la réponse."
 
 #: src/ui/window/privacy.rs
